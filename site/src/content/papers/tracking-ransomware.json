@@ -1,0 +1,22 @@
+{
+  "id": "tracking-ransomware",
+  "title": "Tracking Ransomware End-to-end",
+  "authors": [
+    "Danny Yuxing Huang",
+    "Maxwell Matthaios Aliapoulios",
+    "Vector Guo Li",
+    "Luca Invernizzi",
+    "Elie Bursztein",
+    "Kylie McRoberts",
+    "Jonathan Levin",
+    "Kirill Levchenko",
+    "Alex C. Snoeren",
+    "Damon McCoy"
+  ],
+  "publisher": "IEEE Symposium on Security and Privacy",
+  "year": 2018,
+  "url": "https://research.google/pubs/tracking-ransomware-end-to-end/",
+  "topics": ["ransomware", "economics"],
+  "families": [],
+  "summary": "Follows ransom money from the moment victims buy bitcoin to the moment criminals cash it out. Traces over 16 million US dollars in likely payments from 19,750 potential victims over two years."
+}

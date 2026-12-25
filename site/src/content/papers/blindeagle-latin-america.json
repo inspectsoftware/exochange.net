@@ -1,0 +1,11 @@
+{
+  "id": "blindeagle-latin-america",
+  "title": "BlindEagle flying high in Latin America",
+  "authors": ["Kaspersky GReAT"],
+  "publisher": "Kaspersky Securelist",
+  "year": 2024,
+  "url": "https://securelist.com/blindeagle-apt/113414/",
+  "topics": ["remote access", "stealer"],
+  "families": ["njrat", "quasar"],
+  "summary": "Profile of a group that switches between spying and theft in Latin America with public tools such as njRAT and Quasar. One of its altered Quasar builds watched window titles for the names of ten Colombian financial institutions."
+}

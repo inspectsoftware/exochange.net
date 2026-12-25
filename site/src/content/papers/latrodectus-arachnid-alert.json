@@ -1,0 +1,11 @@
+{
+  "id": "latrodectus-arachnid-alert",
+  "title": "Arachnid alert: Latrodectus loader crawls through defences",
+  "authors": ["Albert Zsigovits"],
+  "publisher": "Virus Bulletin",
+  "year": 2025,
+  "url": "https://virusbulletin.com/uploads/pdf/conference/vb2025/papers/Arachnid-alert-Latrodectus-loader-crawls-through-defences.pdf",
+  "topics": ["loader", "evasion", "reverse engineering"],
+  "families": ["latrodectus"],
+  "summary": "Conference paper on Latrodectus from version 1.1 to 2.1. Explains its sandbox checks, self-deletion and settings, and how campaign names can be recovered from their hashes with a word list."
+}

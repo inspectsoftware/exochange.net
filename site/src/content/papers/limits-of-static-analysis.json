@@ -1,0 +1,11 @@
+{
+  "id": "limits-of-static-analysis",
+  "title": "Limits of Static Analysis for Malware Detection",
+  "authors": ["Andreas Moser", "Christopher Kruegel", "Engin Kirda"],
+  "publisher": "Annual Computer Security Applications Conference",
+  "year": 2007,
+  "url": "https://sites.cs.ucsb.edu/~chris/research/doc/acsac07_limits.pdf",
+  "topics": ["evasion", "detection", "theory"],
+  "families": [],
+  "summary": "Shows that values can be hidden in code so that working them out without running it is provably hard, which defeats even detectors that reason about meaning. Explains what a static scanner like ours can miss."
+}

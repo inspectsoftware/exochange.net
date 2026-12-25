@@ -1,0 +1,11 @@
+{
+  "id": "remus-lumma-64-bit",
+  "title": "Remus: Unmasking The 64-bit Variant of the Infamous Lumma Stealer",
+  "authors": ["Vojtěch Krejsa", "Jan Rubín"],
+  "publisher": "Gen Digital",
+  "year": 2026,
+  "url": "https://www.gendigital.com/blog/insights/research/remus-64bit-variant-of-lumma-stealer",
+  "topics": ["stealer", "evasion", "reverse engineering"],
+  "families": ["lumma"],
+  "summary": "Lays out the code evidence that ties the 64-bit stealer Remus to Lumma, including a shared bypass of Chrome's App-Bound Encryption. Also covers its move from Steam and Telegram dead drops to EtherHiding."
+}

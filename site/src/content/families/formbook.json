@@ -1,0 +1,428 @@
+{
+  "slug": "formbook",
+  "aliases": ["XLoader", "Formbook"],
+  "oneLine": "FormBook, now sold as XLoader, steals passwords, login cookies and typed text from a Windows computer. It arrives in fake order emails.",
+  "firstSeen": {
+    "year": 2016,
+    "sources": ["mandiant", "cisa", "attack"]
+  },
+  "status": {
+    "short": "Active as XLoader",
+    "text": "Active under its newer name XLoader. The security company Zscaler described version 8.7 in March 2026. ANY.RUN, a service that tests suspicious files, analyzed fake order emails that spread it in October 2026, and the security company Morphisec reported more XLoader activity on November 1, 2026.",
+    "sources": ["zscaler-2026", "morphisec", "anyrun"]
+  },
+  "whatItIs": [
+    {
+      "text": "FormBook is a password stealer. It takes passwords, cookies and other private data from Windows computers and sends them to criminals.",
+      "sources": ["zscaler-2026", "fortinet-part2"]
+    },
+    {
+      "text": "Many unrelated criminals can use it, because it is rented out. In 2021 the security company Acronis listed $59 a month for the Windows version.",
+      "sources": ["acronis"]
+    },
+    {
+      "text": "The name changed to XLoader in 2020, and reports use both names for the same family. A version for Mac computers exists too.",
+      "sources": ["zscaler-2026", "acronis", "hackernews"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "It usually arrives as an email attachment about an order, a price request or a payment. The text is short and asks you to check the file and reply soon.",
+      "sources": ["cisa", "morphisec", "malware-traffic"]
+    },
+    {
+      "text": "The attachment is often a compressed file (.zip, .rar or .7z), a package that holds other files. Inside is a script, a small program written as text, where you would expect a document. Opening it starts the infection in the background.",
+      "sources": ["morphisec", "anyrun", "malware-traffic"]
+    },
+    {
+      "text": "The emails are often adapted to the country they target. Cases from autumn 2026 used Greek and Slovenian messages and a file name in Croatian or Bosnian.",
+      "sources": ["morphisec", "anyrun"]
+    },
+    {
+      "text": "Some messages contain a link in place of a file. In 2024 a fake notice from SharePoint, Microsoft's service for sharing files, led to a compressed file with a program called document.exe.",
+      "sources": ["sublime"]
+    },
+    {
+      "text": "In 2025 a fake sales order came as a Word file that used a security flaw from 2017. Opening it in a Microsoft Office without that old update was enough.",
+      "sources": ["fortinet-part1"]
+    },
+    {
+      "text": "On Macs it was found in 2023 inside a fake office program called OfficeNote. That app showed an error message while it installed itself.",
+      "sources": ["hackernews"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies saved logins, cookies (small files that keep you signed in to websites) and autofill details (what your browser fills in for you) from dozens of browsers. From the email programs Outlook, Thunderbird and Foxmail it takes account details.",
+      "sources": ["fortinet-part2"]
+    },
+    {
+      "text": "While you work, it records what you type and copy, and it can take a picture of your screen.",
+      "sources": ["mandiant", "fortinet-part1"]
+    },
+    {
+      "text": "It can read what you enter into forms on websites at the moment your browser sends it. It has been advertised as a form grabber since 2016.",
+      "sources": ["mandiant"]
+    },
+    {
+      "text": "More malware can follow, because it can download and start other programs. An infected computer may have more than one problem.",
+      "sources": ["zscaler-2026"]
+    },
+    {
+      "text": "Its operator can also delete your browser cookies, restart the computer or shut it down.",
+      "sources": ["zscaler-2026"]
+    },
+    {
+      "text": "It hides inside normal Windows programs, so a look at the list of running programs may show nothing unusual.",
+      "sources": ["zscaler-2025-part1", "morphisec"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and versions",
+      "claims": [
+        {
+          "text": "FormBook was advertised on forums from early 2016. The author sold only the panel and generated the executables as a service. Zscaler dates the change to XLoader to early 2020, while Acronis gives October 23, 2020.",
+          "sources": ["mandiant", "zscaler-2026", "acronis"]
+        },
+        {
+          "text": "Check Point considers FormBook itself discontinued after version 4.1 and XLoader its successor. XLoader went through 2.x and 4.3, reached versions 6 and 7 by January 2025 and stood at 8.7 in March 2026.",
+          "sources": ["checkpoint", "zscaler-2025-part1", "zscaler-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chains",
+      "claims": [
+        {
+          "text": "April 2026: an email with the subject Quotation Reconfirmation Request carried a RAR file named .7z with a 2 MB JS file. The script wrote C:\\Temp\\ps_<random>_<number>.ps1 and deleted it again, and 29 domains were contacted afterwards.",
+          "sources": ["malware-traffic"]
+        },
+        {
+          "text": "The PowerShell stage in such chains decrypts its payload with AES-256-CBC. It then loads a .NET injector protected with ConfuserEx, which hollows aspnet_compiler.exe. The same loader also delivers VIP Keylogger, AsyncRAT and Agent Tesla.",
+          "sources": ["d01a", "anyrun"]
+        },
+        {
+          "text": "ANY.RUN found a watchdog in this loader that checks every five seconds whether aspnet_compiler.exe still runs and injects again if not. It saw 15 instances in one session before FormBook moved on to rekeywiz.exe.",
+          "sources": ["anyrun"]
+        },
+        {
+          "text": "Morphisec's chain of November 2026 downloads nothing at first. The JScript carries a LuaJIT interpreter and a Lua script, writes both to the Documents folder, and the Lua code maps a packed PE into the interpreter's own memory.",
+          "sources": ["morphisec"]
+        },
+        {
+          "text": "Fortinet's chain of 2025 exploits CVE-2017-11882 through an RTF file that a Word document loads. A DLL posing as AdobeID.pdf then downloads FormBook as an encrypted fake PNG and hollows ImagingDevices.exe.",
+          "sources": ["fortinet-part1"]
+        }
+      ]
+    },
+    {
+      "heading": "Injection chain",
+      "claims": [
+        {
+          "text": "In versions 6 and 7 XLoader hollows a new copy of itself, then queues x64 shellcode into explorer.exe with NtQueueApcThread. After that a program from SysWOW64 is started and injected as well. The two injected parts talk through shared memory.",
+          "sources": ["zscaler-2025-part1"]
+        },
+        {
+          "text": "Host programs vary by sample. Published lists include nslookup.exe, runonce.exe and mountvol.exe for 7.5, and cleanmgr.exe, getmac.exe and mobsync.exe for the sample from November 2026.",
+          "sources": ["zscaler-2025-part1", "morphisec"]
+        },
+        {
+          "text": "Morphisec notes that the final step in its sample is not process hollowing. A shared section is mapped into the target and a thread's context is redirected, while the original image stays in place and WriteProcessMemory is not used for the stage.",
+          "sources": ["morphisec"]
+        },
+        {
+          "text": "The variant Fortinet studied in 2025 switches from 32-bit to 64-bit code with the Heaven's Gate technique to take over a child process of explorer.exe, which a 32-bit debugger cannot follow.",
+          "sources": ["fortinet-part2"]
+        }
+      ]
+    },
+    {
+      "heading": "Obfuscation and analysis checks",
+      "claims": [
+        {
+          "text": "Functions stay encrypted and are decrypted only for the call, then encrypted again. The routine combines RC4 with two rounds of subtraction on neighboring bytes. Fortinet counted more than 100 such functions in a 2025 variant.",
+          "sources": ["zscaler-2025-part1", "fortinet-part2"]
+        },
+        {
+          "text": "Since version 8.1 the markers around each function are built on the stack out of order and in varying sizes, the function prologue bytes are XORed, and the decryption routine itself is obfuscated. This breaks simple pattern matching.",
+          "sources": ["zscaler-2026"]
+        },
+        {
+          "text": "It loads a second copy of ntdll.dll and calls that one, which bypasses hooks set by security tools. FormBook did this in 2017 already; its author called it the Lagos Island method.",
+          "sources": ["zscaler-2025-part1", "mandiant"]
+        },
+        {
+          "text": "Checks cover hashed names of analysis tools and virtual machine processes, folder names such as \\cuckoo\\ and \\sandbox\\, user names and both kernel and user debuggers.",
+          "sources": ["fortinet-part2"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 selection and decoys",
+      "claims": [
+        {
+          "text": "A sample holds about 64 decoy hosts plus the real one, and contacts them in groups of 16. Many decoys are legitimate websites, so the extracted list must not be used as a block list without checking.",
+          "sources": ["checkpoint", "zscaler-2026", "morphisec"]
+        },
+        {
+          "text": "In 2022 Check Point examined over 100,000 domains from samples and found only 120 real C2 servers, about 0.12%. The real ones often showed fake parking pages in the style of Hostinger and Namecheap.",
+          "sources": ["checkpoint"]
+        },
+        {
+          "text": "Version 2.5 re-rolled half of the list in every round, so a short sandbox run could miss the real server. Zscaler says of 8.x that only contacting each host and checking its reply identifies the C2.",
+          "sources": ["checkpoint", "zscaler-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Protocol and commands",
+      "claims": [
+        {
+          "text": "The check-in is an HTTP GET with the magic XLNG, an 8-digit hexadecimal bot ID, the version, the Windows version and Base64 host and user names. It is wrapped in several RC4 layers, two of them keyed from the C2 URL. FormBook 2.9 used FBNG.",
+          "sources": ["zscaler-2026", "mandiant"]
+        },
+        {
+          "text": "Stolen data goes out in POST requests of the form dat=...&un=...&br=9. The code uses raw sockets with a browser-like User-Agent or WinINet with the User-Agent Windows Explorer.",
+          "sources": ["zscaler-2026"]
+        },
+        {
+          "text": "Commands: 1 run a file, 2 update, 3 uninstall, 4 run a command or download and run a file, 5 delete cookies, 6 steal credentials, 7 reboot, 8 shut down. Command 9 has no function in recent versions.",
+          "sources": ["zscaler-2026"]
+        },
+        {
+          "text": "Sources disagree on the options of command 4. Zscaler says RMTD fetches a PowerShell script and RMTU an EXE; Fortinet describes it the other way round for the variant it analyzed.",
+          "sources": ["zscaler-2026", "fortinet-part2"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence and detection notes",
+      "claims": [
+        {
+          "text": "XLoader copies itself to a randomly named folder under %APPDATA%, or %PROGRAMFILES% with enough rights, and adds a value to the Run key or to Policies\\Explorer\\Run. The value name has 5 to 12 uppercase letters and digits.",
+          "sources": ["zscaler-2025-part1"]
+        },
+        {
+          "text": "The loader seen in October 2026 leaves its own traces: Run values and a Startup shortcut named SystemUpdate_ps_*, scripts at C:\\Temp\\ps_*.ps1, and the chain wscript.exe, powershell.exe, aspnet_compiler.exe.",
+          "sources": ["anyrun"]
+        },
+        {
+          "text": "An outdated mobile User-Agent from a Windows host is a useful sign. ANY.RUN's sample claimed to be a tablet with Android 4.1.1.",
+          "sources": ["anyrun"]
+        }
+      ]
+    },
+    {
+      "heading": "macOS version",
+      "claims": [
+        {
+          "text": "The first Mac version of July 2021 was a Java program. In 2023 SentinelOne reported a native one in C and Objective-C, shipped as OfficeNote.dmg with a developer signature that Apple later revoked.",
+          "sources": ["hackernews"]
+        },
+        {
+          "text": "That version installs a LaunchAgent and targets the clipboard, Chrome and Firefox but not Safari. It was rented for $199 a month, more than three times the price of the Windows version.",
+          "sources": ["hackernews"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "Fake orders and price requests carry an archive with a script, or a document that exploits Office.",
+      "sources": ["morphisec", "fortinet-part1", "attack"]
+    },
+    {
+      "id": "T1203",
+      "name": "Exploitation for Client Execution",
+      "use": "A Word document loads an RTF file that exploits CVE-2017-11882 in the Office equation editor.",
+      "sources": ["fortinet-part1", "attack"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "Loaders hollow aspnet_compiler.exe or ImagingDevices.exe, and XLoader 6 and 7 hollows a copy of itself.",
+      "sources": ["d01a", "fortinet-part1", "zscaler-2025-part1", "attack"]
+    },
+    {
+      "id": "T1055.004",
+      "name": "Asynchronous Procedure Call",
+      "use": "Shellcode is queued into explorer.exe through the native function NtQueueApcThread.",
+      "sources": ["zscaler-2025-part1", "attack"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "It calls a freshly loaded copy of ntdll.dll so that hooks from security products see nothing.",
+      "sources": ["zscaler-2025-part1", "attack"]
+    },
+    {
+      "id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "use": "Functions, strings, API hashes and C2 addresses are encrypted in layers with modified RC4.",
+      "sources": ["zscaler-2025-part1", "attack"]
+    },
+    {
+      "id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "use": "Decoy domains and rotating lists keep short sandbox runs from reaching the real server.",
+      "sources": ["checkpoint", "attack"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "It runs SQL queries through winsqlite3.dll on the login database of Chrome and similar browsers.",
+      "sources": ["fortinet-part2", "attack"]
+    },
+    {
+      "id": "T1185",
+      "name": "Browser Session Hijacking",
+      "use": "Hooks in the browser read form data and requests before they are encrypted and sent.",
+      "sources": ["mandiant", "attack"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "Hooks on Windows message functions record keystrokes and clipboard text.",
+      "sources": ["mandiant", "attack"]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "use": "Check-ins use HTTP GET and stolen data leaves in HTTP POST requests, mixed with traffic to decoys.",
+      "sources": ["zscaler-2026", "attack"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "A randomly named value under the Run or Policies\\Explorer\\Run key starts the copied file.",
+      "sources": ["zscaler-2025-part1", "attack"]
+    }
+  ],
+  "papers": ["formbook-campaigns-2017", "xloader-find-me", "xloader-protocol-2026"],
+  "sources": [
+    {
+      "id": "anyrun",
+      "title": "Formbook Targets European Manufacturing and Technology Businesses with Localized Order Lures",
+      "publisher": "ANY.RUN on HackerNoon",
+      "url": "https://hackernoon.com/formbook-targets-european-manufacturing-and-technology-businesses-with-localized-order-lures",
+      "published": "2026-11-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "morphisec",
+      "title": "From Business Emails to XLoader: An Order Lure That Led to In-Memory Injection",
+      "publisher": "Morphisec",
+      "url": "https://www.morphisec.com/blog/from-business-emails-to-xloader-an-order-lure-that-led-to-in-memory-injection/",
+      "published": "2026-11-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "d01a",
+      "title": "The road to Xloader",
+      "publisher": "d01a (Mohamed Adel)",
+      "url": "https://d01a.github.io/xloader/",
+      "published": "2026-09-05",
+      "kind": "research"
+    },
+    {
+      "id": "malware-traffic",
+      "title": "2026-04-13: XLoader (Formbook) Infection",
+      "publisher": "Malware-Traffic-Analysis.net",
+      "url": "https://malware-traffic-analysis.net/2026/04/13/index.html",
+      "published": "2026-04-13",
+      "kind": "research"
+    },
+    {
+      "id": "zscaler-2026",
+      "title": "Latest Xloader Obfuscation Methods and Network Protocol",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/latest-xloader-obfuscation-methods-and-network-protocol",
+      "published": "2026-03-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet-part2",
+      "title": "Infostealer Malware FormBook Spread via Phishing Campaign - Part II",
+      "publisher": "Fortinet FortiGuard Labs",
+      "url": "https://www.fortinet.com/blog/threat-research/infostealer-malware-formbook-spread-via-phishing-campaign",
+      "published": "2025-05-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet-part1",
+      "title": "Infostealer Malware FormBook Spread via Phishing Campaign - Part I",
+      "publisher": "Fortinet FortiGuard Labs",
+      "url": "https://www.fortinet.com/blog/threat-research/infostealer-malware-formbook-spread-via-phishing-campaign-part-i",
+      "published": "2025-04-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "zscaler-2025-part1",
+      "title": "Technical Analysis of Xloader Versions 6 and 7 | Part 1",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/technical-analysis-xloader-versions-6-and-7-part-1",
+      "published": "2025-01-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "sublime",
+      "title": "Xloader deep dive: Link-based malware delivery via SharePoint impersonation",
+      "publisher": "Sublime Security",
+      "url": "https://sublime.security/blog/xloader-deep-dive-link-based-malware-delivery-via-sharepoint-impersonation/",
+      "published": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "hackernews",
+      "title": "New Variant of XLoader macOS Malware Disguised as 'OfficeNote' Productivity App",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2023/08/new-variant-of-xloader-macos-malware.html",
+      "published": "2023-08-22",
+      "kind": "press"
+    },
+    {
+      "id": "cisa",
+      "title": "2021 Top Malware Strains (AA22-216A)",
+      "publisher": "CISA and ACSC",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-216a",
+      "published": "2022-08-04",
+      "kind": "government"
+    },
+    {
+      "id": "checkpoint",
+      "title": "XLoader Botnet: Find Me If You Can",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2022/xloader-botnet-find-me-if-you-can/",
+      "published": "2022-05-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "acronis",
+      "title": "Trojan-as-a-service: From Formbook to XLoader",
+      "publisher": "Acronis Threat Research Unit",
+      "url": "https://www.acronis.com/en/tru/posts/trojan-as-a-service-from-formbook-to-xloader/",
+      "published": "2021-11-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "mandiant",
+      "title": "Significant FormBook Distribution Campaigns Impacting the U.S. and South Korea",
+      "publisher": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/formbook-malware-distribution-campaigns",
+      "published": "2017-10-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "XLoader (S1207)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1207/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

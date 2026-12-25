@@ -1,0 +1,11 @@
+{
+  "id": "xworm-v6-plugins",
+  "title": "XWorm V6: Exploring Pivotal Plugins",
+  "authors": ["Niranjan Hegde", "Sijo Jacob"],
+  "publisher": "Trellix",
+  "year": 2025,
+  "url": "https://www.trellix.com/blogs/research/xworm-v6-exploring-pivotal-plugins/",
+  "topics": ["remote access", "reverse engineering"],
+  "families": ["xworm"],
+  "summary": "Tells how XWorm came back in June 2025 after its developer vanished, then takes apart its plugins one by one, including remote desktop, browser theft, file encryption and a script that survives a Windows reset."
+}

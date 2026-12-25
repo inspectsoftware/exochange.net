@@ -1,0 +1,11 @@
+{
+  "id": "heavens-gate-loader",
+  "title": "RATs and stealers rush through \"Heaven's Gate\" with new loader",
+  "authors": ["Holger Unterbrink", "Edmund Brumaghin"],
+  "publisher": "Cisco Talos",
+  "year": 2019,
+  "url": "https://blog.talosintelligence.com/rats-and-stealers-rush-through-heavens/",
+  "topics": ["loader", "evasion", "injection"],
+  "families": ["remcos"],
+  "summary": "Takes apart a loader that switches from 32-bit to 64-bit code to hide its calls to Windows functions, the trick known as Heaven's Gate. The same loader carried HawkEye Reborn, Remcos and coin miners."
+}

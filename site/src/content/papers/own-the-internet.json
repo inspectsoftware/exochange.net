@@ -1,0 +1,11 @@
+{
+  "id": "own-the-internet",
+  "title": "How to 0wn the Internet in Your Spare Time",
+  "authors": ["Stuart Staniford", "Vern Paxson", "Nicholas Weaver"],
+  "publisher": "USENIX Security Symposium",
+  "year": 2002,
+  "url": "https://www.icir.org/vern/papers/cdc-usenix-sec02/",
+  "topics": ["theory", "history"],
+  "families": [],
+  "summary": "Models the spread of Code Red from real data, then works out how much faster or quieter a better planned worm could be. Known for its scenarios of a Warhol worm and a flash worm."
+}

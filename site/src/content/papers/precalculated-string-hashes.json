@@ -1,0 +1,11 @@
+{
+  "id": "precalculated-string-hashes",
+  "title": "Using Precalculated String Hashes when Reverse Engineering Shellcode",
+  "authors": ["Jay Smith"],
+  "publisher": "Mandiant",
+  "year": 2012,
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/precalculated-string-hashes-reverse-engineering-shellcode",
+  "topics": ["reverse engineering", "evasion"],
+  "families": [],
+  "summary": "Explains why shellcode looks up Windows functions by hash instead of by name, and how a database of known hashes turns those numbers back into readable function names during analysis."
+}

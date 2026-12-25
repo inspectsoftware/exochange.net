@@ -1,0 +1,381 @@
+{
+  "slug": "clop",
+  "aliases": ["Cl0p", "CL0P"],
+  "oneLine": "Clop mostly steals data from companies through flaws in their servers and threatens to publish it. It began by locking files for money.",
+  "firstSeen": {
+    "year": 2019,
+    "sources": ["cisa-2023", "mcafee-2019", "attack"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active. In August 2026 the group named more than 40 organizations it says it robbed through a flaw in PTC Windchill, a program for product designs. In September 2026 a rival gang, ShinyHunters, broke into Clop's own leak site, where stolen files are published, and Clop moved it to a new address. We found no newer campaign as of December 2026.",
+    "sources": ["securityweek-2026", "bleeping-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "Clop is the name of a ransomware program, which locks files and demands money, and of the group behind it. The first samples were found in February 2019.",
+      "sources": ["mcafee-2019", "cisa-2023"]
+    },
+    {
+      "text": "Since 2021 the group has relied more on stealing data than on locking files. The victims are organizations, but the stolen files can hold personal details of their customers, patients or staff.",
+      "sources": ["cisa-2023", "emsisoft-2024"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "The campaigns of recent years aimed at companies, not at home computers. The group gets hold of flaws, often ones that nobody has fixed yet, in servers that companies use to send or store files. Then it breaks into many of them at once.",
+      "sources": ["google-2025", "coveware-2026"]
+    },
+    {
+      "text": "You can be affected without clicking anything. The 2023 attack on MOVEit, a file transfer program, touched 2,773 organizations and about 95.8 million people. The security company Emsisoft made this count in June 2024, and some people were counted more than once.",
+      "sources": ["emsisoft-2024"]
+    },
+    {
+      "text": "Earlier attacks started with email. In 2019, messages with a document asked the reader to allow macros, which are small programs inside the file. These brought in the tools that led to Clop.",
+      "sources": ["cisa-2023", "unit42-2021"]
+    },
+    {
+      "text": "Fake installers were used as well. A list of files published by the FBI and the US cyber agency CISA includes a fake Zoom installer that carried Truebot, a program that downloads other malware.",
+      "sources": ["cisa-2023"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "The group copies large amounts of data. By its own account, the files from the 2026 campaign include databases, engineering documents, photos and backups.",
+      "sources": ["securityweek-2026"]
+    },
+    {
+      "text": "Company leaders receive threatening emails, and in 2026 so did hundreds of employees at affected organizations.",
+      "sources": ["google-2025", "bleeping-windchill-2026"]
+    },
+    {
+      "text": "If nobody pays, the group publishes the stolen files on its website for anyone to download.",
+      "sources": ["bleeping-gladinet-2025", "unit42-2021"]
+    },
+    {
+      "text": "Leaked details can be used for later scams. Be careful with messages that mention real facts about you after a company tells you about a data breach.",
+      "sources": ["emsisoft-2024"]
+    },
+    {
+      "text": "When the locking program is used, it adds an ending such as .clop to files, stops backup and security programs, and deletes the backup copies kept by Windows.",
+      "sources": ["unit42-2021", "mcafee-2019"]
+    },
+    {
+      "text": "Paying is no guarantee that stolen data is gone. Coveware, a company that handles such cases, says criminals have kept, leaked or reused data after payment.",
+      "sources": ["coveware-2026"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and attribution",
+      "claims": [
+        {
+          "text": "Clop evolved from the CryptoMix ransomware. CISA and the FBI equate the gang with TA505, while Google attributes most activity to FIN11 and suspected FIN11 clusters and notes that the brand is not used by FIN11 alone.",
+          "sources": ["cisa-2023", "google-2025"]
+        },
+        {
+          "text": "Google did not formally attribute the 2025 Oracle campaign to a tracked group, although the contact addresses matched those on the leak site and one sending account had been used by FIN11 before.",
+          "sources": ["google-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline of mass campaigns",
+      "claims": [
+        {
+          "text": "Accellion FTA in 2020 and 2021 with the DEWMODE web shell, GoAnywhere MFT in January 2023 through CVE-2023-0669, and MOVEit Transfer from May 27, 2023 through the SQL injection flaw CVE-2023-34362.",
+          "sources": ["cisa-2023"]
+        },
+        {
+          "text": "Cleo products followed in December 2024. Oracle E-Business Suite was exploited as early as August 9, 2025, weeks before a patch, and extortion emails began on September 29, 2025.",
+          "sources": ["google-2025"]
+        },
+        {
+          "text": "In December 2025 incident responders reported Clop extortion notes on internet-facing Gladinet CentreStack servers. The flaw used had not been identified at that time.",
+          "sources": ["bleeping-gladinet-2025"]
+        },
+        {
+          "text": "PTC Windchill and FlexPLM were attacked through CVE-2026-12569. PTC began releasing fixes on June 17, 2026. ZeroFox counted 43 organizations posted between August 14 and 19 and sees a shift from personal data to engineering files.",
+          "sources": ["bleeping-windchill-2026", "zerofox-2026"]
+        },
+        {
+          "text": "The September 2026 breach of the leak site used CVE-2026-42608, a path traversal flaw in Grav CMS. ShinyHunters claims it took source code, logs and onion service keys. Clop says the server held nothing but site content.",
+          "sources": ["bleeping-2026"]
+        },
+        {
+          "text": "Ukrainian police arrested six suspects in June 2021. According to Interpol, they helped the gang move and cash out more than $500 million. Intel 471 believed that no core members were caught, and SentinelLABS saw little if any slowdown afterward.",
+          "sources": ["securityweek-2021", "bleeping-2021", "sentinelone-2023"]
+        },
+        {
+          "text": "On December 25, 2026 a Ukrainian man was extradited from Georgia to South Korea. Police there accuse him of laundering money for the group after attacks on four Korean universities and companies in February 2019. This is an allegation, not a verdict.",
+          "sources": ["koreatimes-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Implants on breached servers",
+      "claims": [
+        {
+          "text": "LEMURLOOT is a C# web shell first seen as human2.aspx on MOVEit. It expects a password in the X-siLock-Comment header and can list files, read Azure Blob settings and create an administrator named Health Check Service.",
+          "sources": ["cisa-2023"]
+        },
+        {
+          "text": "The Oracle chain sent a POST to /OA_HTML/SyncServlet and stored an XSL payload as a template whose code starts with TMP or DEF. It led to GOLDVEIN.JAVA or to the in-memory chain SAGEGIFT, SAGELEAF and SAGEWAVE.",
+          "sources": ["google-2025"]
+        },
+        {
+          "text": "The Windchill JSP shell takes one-letter commands in the X-windchill-req header. It decrypts keystore credentials, writes a file inventory to flst.txt, loads extra Java classes in memory and compresses replies with GZIP.",
+          "sources": ["reliaquest-2026", "bleeping-windchill-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Encryption scheme",
+      "claims": [
+        {
+          "text": "McAfee's 2019 sample encrypts each file with a random AES key, appends the mark Clop^_ and then the key wrapped with an RSA public key. SentinelLABS describes RC4 in Windows versions, with a 0x75-byte key from a Mersenne Twister generator.",
+          "sources": ["mcafee-2019", "sentinelone-2023"]
+        },
+        {
+          "text": "The Linux variant found on December 26, 2022 protects file keys with a hardcoded RC4 master key instead of RSA, so SentinelLABS could publish a free decryptor. It targets /opt, /home, /root and Oracle paths /u01 to /u04.",
+          "sources": ["sentinelone-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and packing",
+      "claims": [
+        {
+          "text": "Early Windows samples were packed and signed; the first certificate was revoked within days and another one followed. The first version tried to run as a service, and a loop repeats failing API calls 666,000 times, perhaps to disturb emulators.",
+          "sources": ["mcafee-2019"]
+        },
+        {
+          "text": "The ransom note and a batch file sit in resources encrypted with a simple XOR string. The batch file runs vssadmin and bcdedit, resizes shadow storage and, in the second version, stops a long list of services with net stop.",
+          "sources": ["mcafee-2019"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Mutex names changed between 2019 samples, for example CLOP#666, MoneyP#666 and HappyLife^_-, so they are weak indicators. The same applies to the extensions, which include .CIIp, .Cllp and .C_L_O_P.",
+          "sources": ["mcafee-2019", "unit42-2021"]
+        },
+        {
+          "text": "On Oracle servers, Google advises checking XDO_TEMPLATES_B for templates starting with TMP or DEF, and shells started by Java under the account applmgr.",
+          "sources": ["google-2025"]
+        },
+        {
+          "text": "On Windchill servers, database logs can show the shell's queries as normal service activity. ReliaQuest suggests looking for unexpected JSP files under windchill/codebase/login and logging unusual headers.",
+          "sources": ["reliaquest-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Economics",
+      "claims": [
+        {
+          "text": "Coveware estimates that close to 25% of victims paid after Accellion, about 2.5% after MOVEit and none of its own cases after Cleo. It saw one of the lowest levels of payment for any Clop campaign with Oracle EBS.",
+          "sources": ["coveware-2026"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "use": "Clop's main way in is the mass use of flaws in file transfer and business servers such as MOVEit and Oracle E-Business Suite.",
+      "sources": ["cisa-2023", "google-2025"]
+    },
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "use": "Custom web shells such as DEWMODE and LEMURLOOT are placed on the breached server to list and steal files.",
+      "sources": ["cisa-2023"]
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "In 2019 campaigns, a document with macros installed the Get2 downloader, which later led to Clop.",
+      "sources": ["cisa-2023", "unit42-2021"]
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "use": "The encryptor locks files on local drives and network shares and adds an extension such as .clop.",
+      "sources": ["attack", "mcafee-2019"]
+    },
+    {
+      "id": "T1490",
+      "name": "Inhibit System Recovery",
+      "use": "A batch file deletes shadow copies with vssadmin and turns off boot recovery with bcdedit.",
+      "sources": ["attack", "mcafee-2019"]
+    },
+    {
+      "id": "T1489",
+      "name": "Service Stop",
+      "use": "It ends processes and services for backup, databases and security software so that their files can be locked.",
+      "sources": ["attack", "unit42-2021"]
+    },
+    {
+      "id": "T1553.002",
+      "name": "Code Signing",
+      "use": "Several early samples carried a digital signature to look trustworthy. The first certificate was revoked within days.",
+      "sources": ["attack", "mcafee-2019"]
+    },
+    {
+      "id": "T1614.001",
+      "name": "System Language Discovery",
+      "use": "It checks the keyboard layout and character set and does not encrypt on Russian and similar systems.",
+      "sources": ["attack", "mcafee-2019"]
+    },
+    {
+      "id": "T1135",
+      "name": "Network Share Discovery",
+      "use": "A separate thread lists network shares through MPR.DLL and encrypts the files it can reach there.",
+      "sources": ["attack", "mcafee-2019"]
+    }
+  ],
+  "papers": ["clop-linux-flaw", "clop-oracle-ebs", "clop-moveit-cisa"],
+  "sources": [
+    {
+      "id": "cisa-2023",
+      "title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability (AA23-158A)",
+      "publisher": "CISA and FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "published": "2023-06-07",
+      "kind": "government"
+    },
+    {
+      "id": "attack",
+      "title": "Clop, Software S0611",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0611/",
+      "kind": "attack"
+    },
+    {
+      "id": "google-2025",
+      "title": "Oracle E-Business Suite Zero-Day Exploited in Widespread Extortion Campaign",
+      "publisher": "Google Threat Intelligence Group and Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation",
+      "published": "2025-10-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "reliaquest-2026",
+      "title": "Clop Returns with Custom Implant in Mass-Extortion Campaign",
+      "publisher": "ReliaQuest",
+      "url": "https://reliaquest.com/threat-research/threat-report/clop-returns-with-custom-implant-in-mass-extortion-campaign/",
+      "published": "2026-08-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "zerofox-2026",
+      "title": "Flash Report: Cl0p Shifts from Personal Data to Intellectual Property Theft",
+      "publisher": "ZeroFox Intelligence",
+      "url": "https://www.zerofox.com/intelligence/flash-report-cl0p-shifts-from-personal-data-to-intellectual-property-theft/",
+      "published": "2026-08-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "mcafee-2019",
+      "title": "Clop Ransomware",
+      "publisher": "McAfee Labs",
+      "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/clop-ransomware/",
+      "published": "2019-08-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42-2021",
+      "title": "Threat Assessment: Clop Ransomware",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/clop-ransomware/",
+      "published": "2021-04-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "sentinelone-2023",
+      "title": "Cl0p Ransomware Targets Linux Systems with Flawed Encryption | Decryptor Available",
+      "publisher": "SentinelLABS",
+      "url": "https://www.sentinelone.com/labs/cl0p-ransomware-targets-linux-systems-with-flawed-encryption-decryptor-available/",
+      "published": "2023-02-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "coveware-2026",
+      "title": "Why Zero-Day Downstream Mass Data Extortion Campaigns are Losing Their Bite",
+      "publisher": "Coveware",
+      "url": "https://coveware.com/2026/02/why-zero-day-downstream-mass-data-extortion-campaigns-are-losing-their-bite/",
+      "published": "2026-02-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "emsisoft-2024",
+      "title": "Unpacking the MOVEit Breach: Statistics and Analysis",
+      "publisher": "Emsisoft",
+      "url": "https://www.emsisoft.com/en/blog/44123/unpacking-the-moveit-breach-statistics-and-analysis/",
+      "published": "2023-07-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "securityweek-2021",
+      "title": "Six Arrested for Roles in Clop Ransomware Operation",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/six-arrested-roles-clop-ransomware-operation/",
+      "published": "2021-11-08",
+      "kind": "press"
+    },
+    {
+      "id": "bleeping-2021",
+      "title": "Ukraine arrests Clop ransomware gang members, seizes servers",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ukraine-arrests-clop-ransomware-gang-members-seizes-servers/",
+      "published": "2021-06-16",
+      "kind": "press"
+    },
+    {
+      "id": "securityweek-2026",
+      "title": "Cl0p Ransomware Group Names Over 40 Victims of PTC Windchill Campaign",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/cl0p-ransomware-group-names-over-40-victims-of-ptc-windchill-campaign/",
+      "published": "2026-08-19",
+      "kind": "press"
+    },
+    {
+      "id": "bleeping-2026",
+      "title": "ShinyHunters hacked Clop leak site using Grav CMS path traversal flaw",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-hacked-clop-leak-site-using-grav-cms-path-traversal-flaw/",
+      "published": "2026-09-25",
+      "kind": "press"
+    },
+    {
+      "id": "bleeping-windchill-2026",
+      "title": "Clop created custom web shell for Windchill data theft attacks",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/clop-created-custom-web-shell-for-windchill-data-theft-attacks/",
+      "published": "2026-08-18",
+      "kind": "press"
+    },
+    {
+      "id": "bleeping-gladinet-2025",
+      "title": "Clop ransomware targets Gladinet CentreStack in data theft attacks",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/clop-ransomware-targets-gladinet-centrestack-servers-for-extortion/",
+      "published": "2025-12-18",
+      "kind": "press"
+    },
+    {
+      "id": "koreatimes-2026",
+      "title": "Ukrainian money laundering suspect in ransomware case extradited to Korea",
+      "publisher": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/southkorea/law-crime/20261225/ukrainian-money-laundering-suspect-in-ransomware-case-extradited-to-korea",
+      "published": "2026-12-25",
+      "kind": "press"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

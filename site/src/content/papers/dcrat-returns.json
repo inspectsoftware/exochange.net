@@ -1,0 +1,11 @@
+{
+  "id": "dcrat-returns",
+  "title": "DCRat backdoor returns",
+  "authors": ["Kaspersky AMR"],
+  "publisher": "Kaspersky Securelist",
+  "year": 2025,
+  "url": "https://securelist.com/new-wave-of-attacks-with-dcrat-backdoor-distributed-by-maas/115850/",
+  "topics": ["remote access", "economics"],
+  "families": ["dcrat"],
+  "summary": "Describes a 2025 wave of rented Dark Crystal RAT that spread through YouTube videos about cheats and cracks. Sums up what 34 collected plugins can do, from key logging to webcam access."
+}

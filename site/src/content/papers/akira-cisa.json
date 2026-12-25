@@ -1,0 +1,21 @@
+{
+  "id": "akira-cisa",
+  "title": "#StopRansomware: Akira Ransomware",
+  "authors": [
+    "FBI",
+    "CISA",
+    "DC3",
+    "HHS",
+    "Europol EC3",
+    "Office Anti-Cybercriminalité",
+    "Generalstaatsanwaltschaft Karlsruhe",
+    "Landeskriminalamt Baden-Württemberg",
+    "NCSC-NL"
+  ],
+  "publisher": "CISA",
+  "year": 2024,
+  "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a",
+  "topics": ["ransomware", "detection"],
+  "families": ["akira"],
+  "summary": "Joint advisory from April 2024, updated in November 2025. Describes how Akira gets in through VPN products, steals data and then encrypts Windows and virtual machine systems, and puts its takings at about 244 million dollars by late September 2025."
+}

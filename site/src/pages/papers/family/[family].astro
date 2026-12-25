@@ -1,0 +1,15 @@
+---
+import { hasPage, papers } from "../../../knowledge/library.ts";
+import { byFamily, type FamilyShelf } from "../../../knowledge/paper-index.ts";
+import PaperShelfPage from "../../../layouts/PaperShelf.astro";
+
+export const getStaticPaths = () =>
+  byFamily(papers).map((shelf) => ({ params: { family: shelf.slug }, props: { shelf } }));
+
+type Props = { shelf: FamilyShelf };
+const { shelf } = Astro.props;
+---
+
+<PaperShelfPage shelf={shelf} title={`Papers about ${shelf.name}`}>
+  {hasPage(shelf.slug) && <p><a href={`/families/${shelf.slug}/`}>What {shelf.name} is and what to do about it</a></p>}
+</PaperShelfPage>

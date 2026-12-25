@@ -1,0 +1,11 @@
+{
+  "id": "cryptovirology",
+  "title": "Cryptovirology: extortion-based security threats and countermeasures",
+  "authors": ["Adam Young", "Moti Yung"],
+  "publisher": "IEEE Symposium on Security and Privacy",
+  "year": 1996,
+  "url": "https://www.ieee-security.org/TC/SP2020/tot-papers/young-1996.pdf",
+  "topics": ["ransomware", "theory", "history"],
+  "families": [],
+  "summary": "Showed in 1996 that malware can turn public-key cryptography against its victims and use lost access to data for extortion, the core idea of ransomware. Includes a tested proof of concept and countermeasures."
+}

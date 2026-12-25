@@ -1,0 +1,11 @@
+{
+  "id": "can-you-run-my-code",
+  "title": "Can You Run My Code? A Close Look at Process Injection in Windows Malware",
+  "authors": ["Giorgia Di Pietro", "Daniele Cono D'Elia", "Leonardo Querzoni"],
+  "publisher": "ACM Asia Conference on Computer and Communications Security",
+  "year": 2025,
+  "url": "https://www.diag.uniroma1.it/~delia/papers/asiaccs25.pdf",
+  "topics": ["injection", "detection"],
+  "families": [],
+  "summary": "Reduces process injection to a few basic steps shared by the known variants, and detects it by linking those steps. Finds injection in 16.5 percent of the malware samples studied, on average."
+}

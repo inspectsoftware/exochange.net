@@ -1,0 +1,11 @@
+{
+  "id": "gootloader-malformed-zip",
+  "title": "Planned failure: Gootloader's malformed ZIP actually works perfectly",
+  "authors": ["Aaron Walton"],
+  "publisher": "Expel",
+  "year": 2026,
+  "url": "https://expel.com/blog/gootloaders-malformed-zip/",
+  "topics": ["loader", "evasion", "detection"],
+  "families": ["gootloader"],
+  "summary": "Hundreds of joined archives and a cut-off end record make Gootloader's ZIP fail in many unpacking tools while Windows Explorer still opens it. Shows how those oddities can be turned into a detection rule."
+}

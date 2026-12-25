@@ -1,0 +1,420 @@
+{
+  "slug": "rhadamanthys",
+  "aliases": [],
+  "oneLine": "Rhadamanthys copies passwords, login cookies and crypto wallets from a Windows computer. It can also read wallet recovery words out of your pictures.",
+  "firstSeen": {
+    "year": 2022,
+    "sources": ["checkpoint-hidden-bee", "rapid7"]
+  },
+  "status": {
+    "short": "Disrupted, November 2025",
+    "text": "Disrupted, but not gone. Police took its servers offline between November 10 and 13, 2025. The seller appears to have tried to return about three weeks later, and data from the security company SpyCloud from the summer of 2026 still shows new infections. Researchers at Fortinet also call it active in 2026 and have seen no major new version since 2025.",
+    "sources": ["endgame", "spycloud-2025", "spycloud-2026", "fortiguard"]
+  },
+  "whatItIs": [
+    {
+      "text": "Rhadamanthys is a password stealer for Windows. It searches a computer for passwords, crypto wallets and other private data, copies them and sends them to criminals.",
+      "sources": ["checkpoint-09", "rapid7"]
+    },
+    {
+      "text": "Many different groups rent it, so the tricks used to spread it depend on who is paying. The security company Check Point saw prices start at $299 a month in 2025.",
+      "sources": ["checkpoint-09", "proofpoint"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake \"prove you are human\" pages and full-screen fake Windows updates. They tell you to press the Windows key and R and to paste something. What you paste is a hidden command that installs the malware. No real check or update asks for this.",
+      "sources": ["huntress", "proofpoint"]
+    },
+    {
+      "text": "The page can be an ordinary website that was hacked. The security company Proofpoint saw this in October 2025, with a fake Cloudflare check that turned into a fake security update.",
+      "sources": ["proofpoint"]
+    },
+    {
+      "text": "YouTube videos that offer game cheats and pirated programs, often from hijacked channels. The download is a compressed file (a package that holds other files) with a password. The instructions often tell you to turn off Windows Defender, the built-in virus protection, first. Check Point reported more than 3,000 such videos, which spread several password stealers.",
+      "sources": ["checkpoint-youtube"]
+    },
+    {
+      "text": "Google ads and phishing emails, which pose as someone you trust. They have led to copies of download pages for well-known programs such as Zoom, AnyDesk and Notepad++.",
+      "sources": ["rapid7"]
+    },
+    {
+      "text": "Emails that claim you broke copyright rules on your Facebook page. They link to a password-protected file with the supposed details. Check Point followed this wave from July 2024; the senders posed as dozens of companies.",
+      "sources": ["checkpoint-copyright"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies passwords, cookies and browsing history from web browsers. Cookies are small files that keep you signed in to websites.",
+      "sources": ["rapid7"]
+    },
+    {
+      "text": "Crypto wallets are a target too: it looks for more than 30 wallet programs and for wallet add-ons in the browser.",
+      "sources": ["checkpoint-09", "rapid7"]
+    },
+    {
+      "text": "Since 2024 it can read text in images and PDF files to find the recovery words of a crypto wallet. Criminals use those words to get at the money, so a photo or screenshot of them is at risk too.",
+      "sources": ["recorded-future", "checkpoint-copyright"]
+    },
+    {
+      "text": "It takes logins from email programs, file transfer tools, the game store Steam, the chat apps Discord and Telegram, the password manager KeePass and VPN programs, which make a private connection to another network.",
+      "sources": ["checkpoint-09"]
+    },
+    {
+      "text": "The criminals also get details about the computer, such as its name and its Windows version, and can get pictures of your screen.",
+      "sources": ["rapid7"]
+    },
+    {
+      "text": "Police said the main suspect behind the stealer had access to more than 100,000 crypto wallets of victims, and that many victims did not know they were infected.",
+      "sources": ["endgame"]
+    },
+    {
+      "text": "The police point people to politie.nl/checkyourhack and haveibeenpwned.com. You can look up your email address there to see whether you were hit and what to do then.",
+      "sources": ["endgame", "shadowserver"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Sellers and lineage",
+      "claims": [
+        {
+          "text": "The first known advertisement dates from September 2022 and came from the handle kingcrete2022. Rapid7 puts the first activity in August 2022.",
+          "sources": ["checkpoint-hidden-bee", "rapid7"]
+        },
+        {
+          "text": "Check Point argues that Rhadamanthys continues the Hidden Bee coin miner, which appeared around 2018. Both share custom executable formats, a virtual file system, exception handling code, steganography and Lua scripts.",
+          "sources": ["checkpoint-hidden-bee"]
+        },
+        {
+          "text": "By 2025 the sellers called themselves RHAD security and Mythical Origin Labs and also sold Elysium Proxy Bot and a crypting service. The price list ran from $299 a month self-hosted to $499 with a rented server, with a negotiated tier above that.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "Sources disagree about Russia and its neighbors. SpyCloud and Proofpoint say forums banned the seller because the malware could infect computers in CIS countries, while most rented malware avoids them. Fortinet passes on the developer's claim that it does not run there.",
+          "sources": ["spycloud-2025", "proofpoint", "fortiguard"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and modules",
+      "claims": [
+        {
+          "text": "The first stage is a .NET program or a native 32-bit or 64-bit one, usually wrapped in a third-party crypter. It unpacks a second stage with modules in the custom XS1 format, and those fetch the third stage with the XS2 stealer modules from the C2.",
+          "sources": ["checkpoint-09", "checkpoint-hidden-bee"]
+        },
+        {
+          "text": "In version 0.9.2 the Netclient module gets stage three as a PNG whose pixels hold the encrypted package. Versions up to 0.4.5 used JPG and later ones WAV. Decoding needs a secret agreed with the C2, so a captured image alone cannot be unpacked.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "The loader starts a legitimate Windows program in a suspended state and plants the next components there. Version 0.9.2 reads the candidates from a package file, among them dllhost.exe, taskhostw.exe, spoolsv.exe, AtBroker.exe and msinfo32.exe.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "An unpacked 0.9.2 sample shows a message box that asks whether to run malware, much like Lumma. Check Point found different code behind it, with MessageBoxW in place of raw system calls, and no proof of a link between the developers.",
+          "sources": ["checkpoint-09"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "The 0.9.x configuration is Base64 with a custom alphabet, then ChaCha20 with key and IV at the start of the blob, then an XOR shuffle in CBC style, then LZO. Version 0.9.2 changed the marker from !RHY to 0xBEEF and accepts several C2 URLs.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "Published C2 URLs use HTTPS on a bare IP address or domain, sometimes with a high port, and a path of the form /gateway/ followed by a random name and extension. The stealer modules then talk to the C2 over WebSocket.",
+          "sources": ["checkpoint-09", "checkpoint-youtube"]
+        },
+        {
+          "text": "Before it contacts the C2, the 0.9.x stealer asks a list of public time servers for the time in random order. The list includes pool.ntp.org, time.google.com and ntp.nict.jp.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "The bot ID is a SHA-1 hash of MachineGuid and the volume serial number. This ties it to the machine and makes it easier for operators to block researchers.",
+          "sources": ["checkpoint-09"]
+        }
+      ]
+    },
+    {
+      "heading": "Checks for analysis systems",
+      "claims": [
+        {
+          "text": "The Strategy module compares running processes with a deny list, hashes the wallpaper to spot the default image of the Triage sandbox, looks for planted files such as foobar.jpg and tests the user name against names common in sandboxes.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "Version 0.9.2 added two lists. It obtains the MAC address through UuidCreateSequential and the hardware ID through a WMI query on Win32_ComputerSystemProduct, and compares both with known sandbox values.",
+          "sources": ["checkpoint-09"]
+        }
+      ]
+    },
+    {
+      "heading": "Collection targets",
+      "claims": [
+        {
+          "text": "Besides its built-in modules it runs Lua plugins. The 0.9.1 set covers FTP and SSH clients, mail, messengers, notes, VPN clients, Steam, Authy, RoboForm, KeePass, TeamViewer, Windows credentials and wallets. Version 0.9.2 added Ledger Live.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "The image reading component from version 0.7 checks recognized text against the word list bip39.txt. The seller advertised it as AI, but Check Point found older machine learning that is typical of ordinary OCR.",
+          "sources": ["checkpoint-copyright"]
+        },
+        {
+          "text": "The 0.9.x packages also carry fingerprint.js, a script that opens in the victim's browser and reports its properties as JSON.",
+          "sources": ["checkpoint-09"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chains",
+      "claims": [
+        {
+          "text": "Proofpoint links Rhadamanthys campaigns to TA571, TA866, TA2541, TA547 and TA585 as well as many unnamed clusters. In October 2025 a fake logistics site led to CastleLoader, which loaded DOILoader and Rhadamanthys.",
+          "sources": ["proofpoint"]
+        },
+        {
+          "text": "Huntress traced fake Windows Update pages to an mshta command whose URL has a hex-encoded second octet. PowerShell and .NET loaders follow, and the last one pulls Donut shellcode out of the color channels of a PNG.",
+          "sources": ["huntress"]
+        },
+        {
+          "text": "The copyright emails of 2024 led through appspot[.]com to Dropbox or Discord and a password-protected archive. A legitimate program inside loaded a malicious DLL from the same folder, and that DLL unpacked version 0.7.",
+          "sources": ["checkpoint-copyright"]
+        },
+        {
+          "text": "Not every user is an ordinary criminal. Check Point says that in 2024 Void Manticore, which it describes as an Iranian actor, spread Rhadamanthys disguised as an F5 update and in later campaigns that imitated Israeli and international companies.",
+          "sources": ["checkpoint-copyright"]
+        },
+        {
+          "text": "On YouTube a hijacked channel with about 129,000 subscribers offered a cracked Photoshop. Its MSI ran HijackLoader, which delivered Rhadamanthys. Check Point saw Rhadamanthys replace Lumma as the preferred stealer there after the action against Lumma in 2025.",
+          "sources": ["checkpoint-youtube"]
+        }
+      ]
+    },
+    {
+      "heading": "Takedown and aftermath",
+      "claims": [
+        {
+          "text": "Operation Endgame took down 1,025 servers and seized 20 domains between November 10 and 13, 2025. These totals cover Rhadamanthys, VenomRAT and Elysium together. The one arrest, made in Greece on November 3, concerned VenomRAT.",
+          "sources": ["endgame", "eurojust"]
+        },
+        {
+          "text": "Shadowserver's second report on the seized data, from December 2025, counts 91,937,512 theft events from 567,215 IP addresses in 228 countries.",
+          "sources": ["shadowserver"]
+        },
+        {
+          "text": "A post by a customer, quoted by SpyCloud, says police had broken into the panel used to install servers and collected credentials for them. Police also suggested that the developer had stolen data from his own customers.",
+          "sources": ["spycloud-2025", "proofpoint"]
+        },
+        {
+          "text": "SpyCloud saw activity fall to almost nothing by December 2025, with customers moving to Vidar. Its July 2026 report shows Rhadamanthys near or above its level from before June 24, 2026, though only 66% of those logs carry a usable date.",
+          "sources": ["spycloud-2025", "spycloud-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Older hunting rules can fail. The SibCode keys under HKCU\\SOFTWARE were removed in 0.9.1, and the mutex, named like MSCTF.Asm.{...}, now depends on a seed in each configuration, so one fixed mutex no longer blocks all samples.",
+          "sources": ["checkpoint-09"]
+        },
+        {
+          "text": "Huntress suggests alerts on explorer.exe starting mshta.exe or powershell.exe with odd command lines, a look at the RunMRU registry list for pasted commands, and turning off the Run box by policy.",
+          "sources": ["huntress"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1566.002",
+      "name": "Spearphishing Link",
+      "use": "Emails about copyright claims or shipments link to an archive or to a page that starts the infection.",
+      "sources": ["checkpoint-copyright", "proofpoint"]
+    },
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Fake human checks and fake Windows updates make the victim paste a command into the Run box.",
+      "sources": ["huntress", "proofpoint"]
+    },
+    {
+      "id": "T1218.005",
+      "name": "Mshta",
+      "use": "The pasted command in the fake update campaign starts mshta.exe, which runs a remote JScript payload.",
+      "sources": ["huntress"]
+    },
+    {
+      "id": "T1574.001",
+      "name": "DLL",
+      "use": "In the 2024 copyright campaign a legitimate program loads the DLL that contains packed Rhadamanthys.",
+      "sources": ["checkpoint-copyright"]
+    },
+    {
+      "id": "T1027.003",
+      "name": "Steganography",
+      "use": "The loader seen by Huntress and the 0.9.2 Netclient module both take the next stage from the pixels of a PNG.",
+      "sources": ["huntress", "checkpoint-09"]
+    },
+    {
+      "id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "use": "The configuration is recovered through Base64 with a custom alphabet, ChaCha20, an XOR shuffle and LZO.",
+      "sources": ["checkpoint-09"]
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "use": "It compares processes, wallpaper, user name, MAC address and hardware ID with values known from sandboxes.",
+      "sources": ["checkpoint-09"]
+    },
+    {
+      "id": "T1055",
+      "name": "Process Injection",
+      "use": "Components for the final stage are planted in a legitimate Windows process that was started suspended.",
+      "sources": ["checkpoint-09"]
+    },
+    {
+      "id": "T1059.011",
+      "name": "Lua",
+      "use": "A built-in Lua runner executes the plugins that steal from individual programs and wallets.",
+      "sources": ["checkpoint-09"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "Saved logins, cookies and browsing history are collected from web browsers.",
+      "sources": ["rapid7"]
+    },
+    {
+      "id": "T1555.005",
+      "name": "Password Managers",
+      "use": "Plugins target KeePass and RoboForm, and the package contains a component named KeePassHax.dll.",
+      "sources": ["checkpoint-09"]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "use": "The stealer modules upload results and receive commands over a WebSocket connection to the C2.",
+      "sources": ["checkpoint-09"]
+    }
+  ],
+  "papers": ["rhadamanthys-0-9", "hidden-bee-to-rhadamanthys", "russian-market-botnets"],
+  "sources": [
+    {
+      "id": "spycloud-2026",
+      "title": "Peers Held, StealC Didn't: Analyzing the June 24 Takedown in SpyCloud's Data",
+      "publisher": "SpyCloud",
+      "url": "https://spycloud.com/blog/stealc-malware-takedown-spycloud-data/",
+      "published": "2026-07-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortiguard",
+      "title": "Rhadamanthys",
+      "publisher": "FortiGuard Labs",
+      "url": "https://www.fortiguard.com/threat-actor/5549/rhadamanthys",
+      "kind": "vendor"
+    },
+    {
+      "id": "spycloud-2025",
+      "title": "Analyzing the Impact of the Operation Endgame Takedown on Rhadamanthys & the MaaS Ecosystem",
+      "publisher": "SpyCloud",
+      "url": "https://spycloud.com/blog/impact-operation-endgame-takedown-on-rhadamanthys-stealer/",
+      "published": "2025-12-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "huntress",
+      "title": "ClickFix Gets Creative: Malware Buried in Images",
+      "publisher": "Huntress",
+      "url": "https://www.huntress.com/blog/clickfix-malware-buried-in-images",
+      "published": "2025-11-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "endgame",
+      "title": "End of the game for cybercrime infrastructure: 1025 servers taken down",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/end-of-game-for-cybercrime-infrastructure-1025-servers-taken-down",
+      "published": "2025-11-13",
+      "kind": "government"
+    },
+    {
+      "id": "eurojust",
+      "title": "Authorities continue to protect citizens from cybercriminals during major malware operation",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/authorities-continue-protect-citizens-cybercriminals-during-major-malware-operation",
+      "published": "2025-11-13",
+      "kind": "government"
+    },
+    {
+      "id": "shadowserver",
+      "title": "Rhadamanthys Historical Bot Infections Special Report",
+      "publisher": "The Shadowserver Foundation",
+      "url": "https://www.shadowserver.org/news/rhadamanthys-historical-bot-infections-special-report/",
+      "published": "2025-11-13",
+      "kind": "research"
+    },
+    {
+      "id": "proofpoint",
+      "title": "Operation Endgame Quakes Rhadamanthys",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/operation-endgame-quakes-rhadamanthys",
+      "published": "2025-11-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-youtube",
+      "title": "Dissecting YouTube's Malware Distribution Network",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2025/youtube-ghost-network/",
+      "published": "2025-10-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "rapid7",
+      "title": "Inside Russian Market: Uncovering the Botnet Empire",
+      "publisher": "Rapid7",
+      "url": "https://www.rapid7.com/blog/post/tr-inside-russian-market-uncovering-the-botnet-empire/",
+      "published": "2025-10-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-09",
+      "title": "Rhadamanthys 0.9.x - walk through the updates",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2025/rhadamanthys-0-9-x-walk-through-the-updates/",
+      "published": "2025-10-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-copyright",
+      "title": "CopyRh(ight)adamantys Campaign: Rhadamantys Exploits Intellectual Property Infringement Baits",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2024/massive-phishing-campaign-deploys-latest-rhadamanthys-version/",
+      "published": "2024-11-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "recorded-future",
+      "title": "Rhadamanthys Stealer Adds Innovative AI Feature in Version 0.7.0",
+      "publisher": "Recorded Future",
+      "url": "https://www.recordedfuture.com/research/rhadamanthys-stealer-adds-innovative-ai-feature-version",
+      "published": "2024-09-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-hidden-bee",
+      "title": "From Hidden Bee to Rhadamanthys - The Evolution of Custom Executable Formats",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2023/from-hidden-bee-to-rhadamanthys-the-evolution-of-custom-executable-formats/",
+      "published": "2023-08-31",
+      "kind": "vendor"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

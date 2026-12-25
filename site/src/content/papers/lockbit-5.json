@@ -1,0 +1,11 @@
+{
+  "id": "lockbit-5",
+  "title": "New LockBit 5.0 Targets Windows, Linux, ESXi",
+  "authors": ["Sarah Pearl Camiling", "Jacob Santos"],
+  "publisher": "TrendAI",
+  "year": 2025,
+  "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/lockbit-5-targets-windows-linux-esxi",
+  "topics": ["ransomware", "evasion", "reverse engineering"],
+  "families": ["lockbit"],
+  "summary": "Early look at the Windows, Linux and ESXi builds of LockBit 5.0. Shared hashing and function lookup code led the authors to see it as a development of version 4.0 and not an imitation."
+}

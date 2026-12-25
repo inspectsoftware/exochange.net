@@ -1,0 +1,11 @@
+{
+  "id": "raccoon-trash-panda",
+  "title": "Trash Panda as a Service: Raccoon Stealer steals cookies, cryptocoins, and more",
+  "authors": ["Yusuf Polat", "Sean Gallagher"],
+  "publisher": "Sophos",
+  "year": 2021,
+  "url": "https://www.sophos.com/en-us/blog/trash-panda-as-a-service-raccoon-stealer-steals-cookies-cryptocoins-and-more",
+  "topics": ["stealer", "economics"],
+  "families": ["raccoon"],
+  "summary": "Follows one Raccoon customer who used search results for cracked software as bait and a Telegram channel to hide the server address. Estimates what the operation cost and what it earned."
+}

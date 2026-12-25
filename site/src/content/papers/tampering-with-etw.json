@@ -1,0 +1,11 @@
+{
+  "id": "tampering-with-etw",
+  "title": "Tampering with Windows Event Tracing: Background, Offense, and Defense",
+  "authors": ["Matt G."],
+  "publisher": "Palantir",
+  "year": 2018,
+  "url": "https://blog.palantir.com/tampering-with-windows-event-tracing-background-offense-and-defense-4be7ac62ac63",
+  "topics": ["evasion", "detection"],
+  "families": [],
+  "summary": "Introduces Event Tracing for Windows, the mechanism Windows uses to record system events, and shows how an intruder can stop events without clearing a log. Lists what each method leaves behind for defenders to find."
+}

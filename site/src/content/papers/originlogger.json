@@ -1,0 +1,11 @@
+{
+  "id": "originlogger",
+  "title": "OriginLogger: A Look at Agent Tesla's Successor",
+  "authors": ["Jeff White"],
+  "publisher": "Palo Alto Networks Unit 42",
+  "year": 2022,
+  "url": "https://unit42.paloaltonetworks.com/originlogger/",
+  "topics": ["stealer", "reverse engineering"],
+  "families": ["agent-tesla"],
+  "summary": "Shows that some malware and reports labeled Agent Tesla were really about its successor OriginLogger. Examines the builder and pulls settings from 1,917 samples to see where stolen data is sent."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "qakbot-disruption-cisa",
+  "title": "Identification and Disruption of QakBot Infrastructure",
+  "authors": ["CISA", "FBI"],
+  "publisher": "CISA",
+  "year": 2023,
+  "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-242a",
+  "topics": ["loader", "takedown", "detection"],
+  "families": ["qakbot"],
+  "summary": "Joint advisory AA23-242A, released after the August 2023 takeover of the QakBot botnet. Explains its tiers of servers, lists traces to look for and warns that other installed malware was not removed."
+}

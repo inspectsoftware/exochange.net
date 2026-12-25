@@ -1,0 +1,388 @@
+{
+  "slug": "akira",
+  "aliases": ["Howling Scorpius", "Storm-1567", "Punk Spider", "Gold Sahara"],
+  "oneLine": "Akira locks the files of companies, schools and hospitals and demands money. It copies the files first and threatens to publish them if nobody pays.",
+  "firstSeen": {
+    "year": 2023,
+    "sources": ["cisa-2025", "avast-2023"]
+  },
+  "status": {
+    "short": "Disrupted, December 2026",
+    "text": "Disrupted, but not gone. On December 9, 2026, police from a dozen countries arrested one suspect in Romania and seized or disrupted more than 300 servers and domains (web addresses). Arete, a company that helps victims of attacks, reported that the group's leak site, where it publishes stolen files, seemed to be working again on December 17, 2026.",
+    "sources": ["eurojust-2026", "doj-2026", "arete-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "Akira is ransomware: it locks files, and its operators demand money to unlock them. It appeared in March 2023. Its main targets are small and medium-sized organizations, though larger ones have been hit too.",
+      "sources": ["cisa-2025", "avast-2023"]
+    },
+    {
+      "text": "The group is run much like a company. The EU justice agency Eurojust says members are hired, vetted and given salaried roles, and counts over 12,000 victims worldwide.",
+      "sources": ["eurojust-2026"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Remote access that staff use to reach the office network. The group signs in with stolen or guessed passwords, or uses flaws in the equipment.",
+      "sources": ["cisa-2025", "arcticwolf-2025"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages. In a case studied by the security researchers of Unit 42, an employee clicked on one on a hacked car dealership website, and the ransomware attack followed 42 days later.",
+      "sources": ["esecurityplanet-2025"]
+    },
+    {
+      "text": "Fake downloads. In July 2025, someone looking for an IT tool on Bing landed on a copycat site, and its installer brought in malware along with the real program.",
+      "sources": ["dfir-2025"]
+    },
+    {
+      "text": "Harmful email attachments and links, which are also on the list of methods seen by the FBI and the US cyber agency CISA.",
+      "sources": ["cisa-2025"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "The attackers copy data first. In some cases the files were gone just over two hours after the break-in.",
+      "sources": ["cisa-2025"]
+    },
+    {
+      "text": "Then the program locks files, usually adding .akira to their names, and leaves a text file such as akira_readme.txt that explains how to contact the criminals.",
+      "sources": ["cisa-2025", "avast-2023"]
+    },
+    {
+      "text": "It deletes the hidden backup copies that Windows keeps, so the built-in restore function no longer helps.",
+      "sources": ["cisa-2025"]
+    },
+    {
+      "text": "The criminals threaten to publish what they stole. They use email and phone calls and put pressure on employees too.",
+      "sources": ["eurojust-2026", "cisa-2025"]
+    },
+    {
+      "text": "If your employer, school or clinic was hit, your own details may be among the stolen files, even if your computer was never infected.",
+      "sources": ["doj-2026", "eurojust-2026"]
+    },
+    {
+      "text": "A few versions could be unlocked without paying. The antivirus company Avast published a free tool in June 2023 for the first version, but the group then changed its method. The police action of December 2026 did not bring a new tool.",
+      "sources": ["avast-2023", "tinyhack-2025", "socradar-2026"]
+    },
+    {
+      "text": "Paying is no guarantee. During the action of December 2026, police warned victims that the group does not delete stolen data after a payment and may still sell it.",
+      "sources": ["bleeping-2026"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and structure",
+      "claims": [
+        {
+          "text": "CISA links the actors to Storm-1567, Howling Scorpius, Punk Spider and Gold Sahara. The ransomware is unrelated to an older family from 2017 that was also called Akira.",
+          "sources": ["cisa-2025", "avast-2023"]
+        },
+        {
+          "text": "Sources differ on the business model. Talos and Unit 42 describe ransomware as a service with affiliates, while Europol said in December 2026 that Akira recruits and vets its own staff instead of leasing the encryptor for a share.",
+          "sources": ["talos-2024", "unit42-2024", "bleeping-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline",
+      "claims": [
+        {
+          "text": "The first encryptor was a 64-bit C++ program for Windows. A Linux version for VMware ESXi followed in April 2023, and the Rust-based Megazord with the .powerranges extension in August 2023. The 2025 advisory says Megazord has probably been out of use since 2024.",
+          "sources": ["avast-2023", "cisa-2025"]
+        },
+        {
+          "text": "Talos saw new C++ samples for Windows and Linux in early September 2024. It suspected that the group was moving away from the Rust-based Akira v2 and back to its older, proven code.",
+          "sources": ["talos-2024"]
+        },
+        {
+          "text": "In a June 2025 incident the group encrypted Nutanix AHV virtual disk files for the first time, after abusing the SonicWall flaw CVE-2024-40766.",
+          "sources": ["cisa-2025"]
+        },
+        {
+          "text": "Operation Dystopia ran on December 9, 2026 and was announced on December 14. Police made copies of more than 750 servers as evidence and seized over 3 million euros in cryptocurrency and cash.",
+          "sources": ["bleeping-2026", "socradar-2026"]
+        },
+        {
+          "text": "The arrested man is a 25-year-old Ukrainian, held in Romania on a Swiss warrant. The Swiss authorities suspect him of providing and running servers for the group, and Romanian prosecutors allege that he joined it in August 2025. No arrest of the group's leaders was reported.",
+          "sources": ["fedpol-2026", "bleeping-2026", "socradar-2026"]
+        },
+        {
+          "text": "BleepingComputer reported on December 14 that the leak site was still online. Arete saw police banners on the leak site and chat pages on December 15 and a leak site that appeared to work again on December 17.",
+          "sources": ["bleeping-2026", "arete-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Initial access",
+      "claims": [
+        {
+          "text": "The advisory lists CVE-2023-20269, CVE-2024-40766, CVE-2023-27532 and CVE-2024-40711 among the exploited flaws, along with password spraying using SharpDomainSpray and brute force against VPN endpoints.",
+          "sources": ["cisa-2025"]
+        },
+        {
+          "text": "In the SonicWall campaign that began on July 21, 2025, Arctic Wolf saw successful logins on accounts that used two-step login with one-time passwords and could not tell how that step was passed. SonicWall suspects credentials taken earlier through CVE-2024-40766, which would keep working after a firmware update.",
+          "sources": ["arcticwolf-2025"]
+        },
+        {
+          "text": "The DFIR Report traced one case from a trojanized ManageEngine OpManager MSI to the Bumblebee loader (msimg32.dll loaded by consent.exe), then an AdaptixC2 beacon, and Akira just under 44 hours after entry. Swisscom saw nine hours in a similar case.",
+          "sources": ["dfir-2025"]
+        },
+        {
+          "text": "In the 42-day case the fake CAPTCHA delivered SectopRAT, a .NET remote access trojan. Nearly 1 TB was packed with WinRAR and sent out with FileZilla Portable, and cloud backups were deleted before encryption.",
+          "sources": ["esecurityplanet-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Encryption scheme",
+      "claims": [
+        {
+          "text": "The 2023 Windows version generated a ChaCha 2008 key with CryptGenRandom, wrapped it with an embedded RSA-4096 public key and appended the result to the file. Files up to 2,000,000 bytes had their first half encrypted, larger files four blocks.",
+          "sources": ["avast-2023"]
+        },
+        {
+          "text": "Akira v2 for ESXi is written in Rust with the rust-crypto 0.2.36 crate. It targets /vmfs/volumes/ by default, needs a specific Build ID to run, and offers vmonly and stopvm options.",
+          "sources": ["talos-2024", "cisa-2025"]
+        },
+        {
+          "text": "A Linux variant seen from late 2023 seeded its keys from four nanosecond timestamps, each passed through 1,500 rounds of SHA-256. A researcher recovered one company's files by brute force on GPUs in 2025. The author notes that a newer version cannot be decrypted this way.",
+          "sources": ["tinyhack-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Defense evasion",
+      "claims": [
+        {
+          "text": "In 2025 attackers ran a repackaged copy of Microsoft's consent.exe from folders named after security products. It loaded a malicious DLL that used the drivers rwdrv.sys and hlpdrv.sys. The second one sets an empty access control list on security processes such as MsMpEng.exe, which disables them.",
+          "sources": ["arcticwolf-2025"]
+        },
+        {
+          "text": "CISA also lists PowerTool with the Zemana driver, the POORTRY and STONESTOP pair, the HeartCrypt packer, and plain removal of endpoint security software.",
+          "sources": ["cisa-2025"]
+        },
+        {
+          "text": "In one S-RM case the endpoint tool blocked the Windows encryptor, so the attackers ran the Linux version from an unsecured webcam and encrypted files over SMB from there.",
+          "sources": ["srm-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Relationship to other groups",
+      "claims": [
+        {
+          "text": "Avast found the same ChaCha implementation, file tail layout and exclusion lists as in the leaked Conti v2 source. US court documents describe a Russia-based group led by former Conti leaders that also used the names Karakurt, Royal, TommyLeaks and SchoolBoys.",
+          "sources": ["avast-2023", "doj-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Early signs from the 2025 campaign: VPN logins from hosting providers, SMBv2 session requests typical of Impacket within minutes, and Active Directory queries with nltest and dsquery. Dwell time was counted in hours.",
+          "sources": ["arcticwolf-2025"]
+        },
+        {
+          "text": "Look for new domain accounts such as itadm, use of AnyDesk, LogMeIn or RustDesk, and shadow copies removed with Get-WmiObject Win32_Shadowcopy piped to Remove-WmiObject.",
+          "sources": ["cisa-2025", "arcticwolf-2025", "talos-2024"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "use": "Akira encrypts files with a ChaCha stream cipher and protects the key with RSA, in full or only in part for large files.",
+      "sources": ["attack", "cisa-2025"]
+    },
+    {
+      "id": "T1490",
+      "name": "Inhibit System Recovery",
+      "use": "The Windows encryptor deletes Volume Shadow Copies through PowerShell so that files cannot be restored from them.",
+      "sources": ["attack", "cisa-2025"]
+    },
+    {
+      "id": "T1059.001",
+      "name": "PowerShell",
+      "use": "PowerShell commands are used to remove the shadow copies before or during encryption.",
+      "sources": ["attack", "cisa-2025"]
+    },
+    {
+      "id": "T1135",
+      "name": "Network Share Discovery",
+      "use": "The encryptor looks for shared folders on the network and can encrypt the files in them as well.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1489",
+      "name": "Service Stop",
+      "use": "Akira v2 can stop running virtual machines on a VMware ESXi server so that their disk files can be locked.",
+      "sources": ["attack-v2", "cisa-2025"]
+    },
+    {
+      "id": "T1480",
+      "name": "Execution Guardrails",
+      "use": "Akira v2 exits when the target path is missing, and it also needs the right Build ID to run.",
+      "sources": ["attack-v2", "cisa-2025"]
+    },
+    {
+      "id": "T1133",
+      "name": "External Remote Services",
+      "use": "Attackers enter through exposed remote access such as VPN gateways and Remote Desktop.",
+      "sources": ["cisa-2025", "arcticwolf-2025"]
+    },
+    {
+      "id": "T1110.003",
+      "name": "Password Spraying",
+      "use": "Tools such as SharpDomainSpray try common passwords against many accounts to find one that works.",
+      "sources": ["cisa-2025"]
+    },
+    {
+      "id": "T1136.002",
+      "name": "Domain Account",
+      "use": "Attackers create new domain accounts, in some cases an administrator named itadm, to keep their access.",
+      "sources": ["cisa-2025"]
+    }
+  ],
+  "papers": ["akira-gpu-bruteforce", "bumblebee-adaptixc2-akira", "akira-cisa"],
+  "sources": [
+    {
+      "id": "eurojust-2026",
+      "title": "Targeted action against Akira: a global ransomware threat",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/targeted-action-against-akira-global-ransomware-threat",
+      "published": "2026-12-14",
+      "kind": "government"
+    },
+    {
+      "id": "doj-2026",
+      "title": "U.S. and Foreign Partners Disrupt One of the World's Largest Ransomware Networks",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks",
+      "published": "2026-12-14",
+      "kind": "government"
+    },
+    {
+      "id": "cisa-2025",
+      "title": "#StopRansomware: Akira Ransomware (AA24-109A)",
+      "publisher": "FBI, CISA and partners",
+      "url": "https://www.ic3.gov/CSA/2025/251113.pdf",
+      "published": "2025-11-13",
+      "kind": "government"
+    },
+    {
+      "id": "attack",
+      "title": "Akira, Software S1129",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1129/",
+      "kind": "attack"
+    },
+    {
+      "id": "attack-v2",
+      "title": "Akira _v2, Software S1194",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1194/",
+      "kind": "attack"
+    },
+    {
+      "id": "arcticwolf-2025",
+      "title": "Smash and Grab: Aggressive Akira Campaign Targets SonicWall VPNs, Deploys Ransomware in an Hour or Less",
+      "publisher": "Arctic Wolf Labs",
+      "url": "https://arcticwolf.com/resources/blog/smash-and-grab-aggressive-akira-campaign-targets-sonicwall-vpns/",
+      "published": "2025-09-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "talos-2024",
+      "title": "Akira ransomware continues to evolve",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/akira-ransomware-continues-to-evolve/",
+      "published": "2024-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42-2024",
+      "title": "Threat Assessment: Howling Scorpius (Akira Ransomware)",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/threat-assessment-howling-scorpius-akira-ransomware/",
+      "published": "2024-12-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "avast-2023",
+      "title": "Decrypted: Akira ransomware",
+      "publisher": "Avast Threat Research (Gen)",
+      "url": "https://www.gendigital.com/blog/insights/research/decrypted-akira-ransomware",
+      "published": "2023-06-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "dfir-2025",
+      "title": "Flash Alert: From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira",
+      "publisher": "The DFIR Report",
+      "url": "https://thedfirreport.com/2025/08/05/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-2/",
+      "published": "2025-08-05",
+      "kind": "research"
+    },
+    {
+      "id": "tinyhack-2025",
+      "title": "Decrypting Encrypted files from Akira Ransomware (Linux/ESXI variant 2024) using a bunch of GPUs",
+      "publisher": "Tinyhack",
+      "url": "https://tinyhack.com/2025/03/13/decrypting-encrypted-files-from-akira-ransomware-linux-esxi-variant-2024-using-a-bunch-of-gpus/",
+      "published": "2025-03-13",
+      "kind": "research"
+    },
+    {
+      "id": "srm-2025",
+      "title": "Camera off: Akira deploys ransomware via webcam",
+      "publisher": "S-RM",
+      "url": "https://www.s-rminform.com/latest-thinking/camera-off-akira-deploys-ransomware-via-webcam",
+      "published": "2025-03-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "arete-2026",
+      "title": "Law Enforcement Disrupts Akira and Chaos Groups",
+      "publisher": "Arete",
+      "url": "https://areteir.com/resources/law-enforcement-disrupts-akira-and-chaos-groups",
+      "kind": "vendor",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "socradar-2026",
+      "title": "Operation Dystopia: Inside the Akira Ransomware Takedown",
+      "publisher": "SOCRadar",
+      "url": "https://socradar.io/blog/operation-dystopia-akira-ransomware-takedown/",
+      "published": "2026-12-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "esecurityplanet-2025",
+      "title": "Fake CAPTCHA Triggers 42-Day Akira Ransomware Attack",
+      "publisher": "eSecurity Planet",
+      "url": "https://www.esecurityplanet.com/threats/fake-captcha-triggers-42-day-akira-ransomware-attack/",
+      "published": "2025-11-19",
+      "kind": "press"
+    },
+    {
+      "id": "bleeping-2026",
+      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "published": "2026-12-14",
+      "kind": "press"
+    },
+    {
+      "id": "fedpol-2026",
+      "title": "Cybercrime: international operation against the 'AKIRA' group, with Switzerland playing a key role",
+      "publisher": "Swiss Federal Office of Police (fedpol)",
+      "url": "https://www.fedpol.admin.ch/en/newnsb/vnIhx6VzSTtZ",
+      "published": "2026-12-14",
+      "kind": "government"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

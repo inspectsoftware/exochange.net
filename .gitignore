@@ -1,0 +1,13 @@
+node_modules/
+target/
+dist/
+.wrangler/
+.dev.vars
+.env*
+test-results/
+playwright-report/
+.astro/
+
+/rules/cache/
+/site/src/engine/generated/
+.vitest/

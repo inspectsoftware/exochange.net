@@ -1,0 +1,360 @@
+{
+  "slug": "socgholish",
+  "aliases": ["FakeUpdates"],
+  "oneLine": "SocGholish gives criminals a first way into a Windows computer. It is a fake browser update shown on hacked but otherwise normal websites.",
+  "firstSeen": {
+    "year": 2017,
+    "sources": ["attack", "rcmp-gazette"]
+  },
+  "status": {
+    "short": "Disrupted, June 2026",
+    "text": "Disrupted. On June 18, 2026, police in the Netherlands, Canada, the United States and Germany announced that they had taken 106 servers and domains (web addresses) offline and cleaned 14,971 hacked websites. The announcements named no arrests. We found no public report of a comeback as of December 2026.",
+    "sources": ["help-net", "shadowserver", "rcmp", "proofpoint-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "SocGholish starts as a page that pretends to be an update for your browser. The real website you wanted to visit was broken into beforehand, and the fake notice covers it.",
+      "sources": ["proofpoint-2026", "europol-2026"]
+    },
+    {
+      "text": "It is a loader, a door opener for other criminals. The group behind it is reported to sell access to infected computers to others, who then decide what to install.",
+      "sources": ["arctic-wolf", "silent-push"]
+    },
+    {
+      "text": "Police and several security companies connect it to Evil Corp, a Russian crime group whose members have been sanctioned by several Western governments. The security company Proofpoint has cautioned that the people who run the fake updates and the people who use the access later are not necessarily the same.",
+      "sources": ["europol-2026", "proofpoint-2026", "proofpoint-2022"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "You visit an ordinary website that has been hacked, often one built with WordPress, a popular tool for making websites. The sites police cleaned in 2026 included those of restaurants and car repair shops.",
+      "sources": ["europol-2026"]
+    },
+    {
+      "text": "The page is suddenly replaced by a message saying that your browser is out of date, with a download button. A real update comes from the official source, for example your system settings or the app store. Do not trust a pop-up on a web page.",
+      "sources": ["proofpoint-2026", "europol-2026"]
+    },
+    {
+      "text": "The download is a small script (a program written as text) in a file ending in .js, or a ZIP file (a package that holds other files) with one inside. Names seen in 2025 included Update.js, Chrome.js and New Version (CLICK).js. Nothing starts until somebody opens that file.",
+      "sources": ["red-canary", "proofpoint-2023"]
+    },
+    {
+      "text": "Links in ordinary emails can lead there too. Proofpoint has seen genuine messages whose links pointed to websites that had been hacked.",
+      "sources": ["proofpoint-2026", "proofpoint-2022"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It first looks around. The script reports details such as the computer name and the user name to the criminals, who then decide whether the computer is worth more effort.",
+      "sources": ["red-canary", "proofpoint-2022"]
+    },
+    {
+      "text": "Many infections stop there. In the business networks that the security company Red Canary watched in 2025, a second program followed in about one in four cases.",
+      "sources": ["red-canary"]
+    },
+    {
+      "text": "If it continues, the next program may steal passwords or let someone control the computer from far away. Red Canary saw both kinds follow SocGholish in 2025.",
+      "sources": ["red-canary"]
+    },
+    {
+      "text": "In company networks it has led to ransomware, which locks files and demands money. Several well-known ransomware groups have been connected to it over the years.",
+      "sources": ["proofpoint-2026", "rcmp"]
+    },
+    {
+      "text": "If you did not open the downloaded file, the fake update did not run. If you opened it, treat the computer as infected: disconnect it, have it checked, and change your passwords from another device, because a password stealer sometimes follows.",
+      "sources": ["proofpoint-2023", "arctic-wolf", "red-canary"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and operators",
+      "claims": [
+        {
+          "text": "The operator is tracked as TA569, Mustard Tempest, DEV-0206, GOLD PRELUDE, UNC1543 and Purple Vallhund. SocGholish is also used for the web inject itself, while Proofpoint calls the script that lands on the host GhoLoader.",
+          "sources": ["shadowserver", "arctic-wolf", "proofpoint-2026"]
+        },
+        {
+          "text": "Sources disagree on the start date. ATT&CK and the Canadian police say 2017, Red Canary says at least April 2018, and Proofpoint has tracked the operator since 2018.",
+          "sources": ["attack", "rcmp-gazette", "red-canary", "proofpoint-2026"]
+        },
+        {
+          "text": "Proofpoint treats TA569 as a financially motivated access broker. It noted overlap between follow-on ransomware and Evil Corp, Gold Drake and UNC2165, but explicitly did not equate TA569 with the post-infection actors.",
+          "sources": ["proofpoint-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "Proofpoint describes three parts: an inject on a compromised site, a traffic distribution system that filters visitors, and the GhoLoader payload. Traffic comes from the Keitaro instance run by TA2726 or from the actor-owned Parrot TDS.",
+          "sources": ["proofpoint-2026"]
+        },
+        {
+          "text": "In mid-2026 the TA2726 route served Windows visitors in the United States, Canada and Australia, and the Parrot route those in the United States, Canada, the United Kingdom and the Netherlands.",
+          "sources": ["proofpoint-2026"]
+        },
+        {
+          "text": "Shadowserver lists password spraying, leaked credentials, stealer logs and vulnerable plugins as likely ways into the sites. It also describes domain shadowing, where hidden subdomains are added under a victim's legitimate domain.",
+          "sources": ["shadowserver"]
+        },
+        {
+          "text": "Site persistence includes fake WordPress plugins that hide from the admin interface and act as backdoors. Proofpoint also suspects a habit it calls strobing, in which injects are removed and put back on the same site after hours or days.",
+          "sources": ["proofpoint-2026", "proofpoint-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Lure page and script delivery",
+      "claims": [
+        {
+          "text": "The first stage, obfuscated with JavaScript-obfuscator, checks for bots, open DevTools, earlier visits to the lure and WordPress administrators. It waits for at least ten mouse movements before it overwrites the page.",
+          "sources": ["proofpoint-2026"]
+        },
+        {
+          "text": "The download button sends a postMessage to a hidden iframe loaded from a data: URI. The iframe decodes a Base64 blob and builds the file with URL.createObjectURL, so the download comes from a blob: URL and leaves no direct network trace of a script file.",
+          "sources": ["proofpoint-2026"]
+        },
+        {
+          "text": "The 2026 sample described by Proofpoint, Google Launcher.js, is WSH JScript that posts to its server through MSXML2.XMLHTTP and executes the reply. Sandboxes that only call click() on the button never trigger the download.",
+          "sources": ["proofpoint-2026"]
+        },
+        {
+          "text": "Red Canary counted about one third ZIP and two thirds direct .js delivery in 2025. File names have used homoglyphs since 2022, for example Cyrillic letters inside Chrome.Update.zip, which defeats simple name matching.",
+          "sources": ["red-canary"]
+        },
+        {
+          "text": "Payloads are generated per victim and tied to a specific C2 subdomain, so a sample moved to another machine usually fails to run its chain.",
+          "sources": ["proofpoint-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Host profiling and follow-on payloads",
+      "claims": [
+        {
+          "text": "The running script uses WMI to collect user name, computer name and domain trusts. In Proofpoint's 2022 assessment, domain-joined hosts commonly led to ransomware such as WastedLocker, Hive or LockBit.",
+          "sources": ["proofpoint-2022"]
+        },
+        {
+          "text": "In 2025 Red Canary most often saw MintsLoader as the second stage, followed by AsyncRAT or StealC. A smaller cluster delivered a Python backdoor with reconnaissance that overlaps reports on RansomHub.",
+          "sources": ["red-canary"]
+        },
+        {
+          "text": "Arctic Wolf saw a RomCom loader for the Mythic framework arrive about ten minutes after exploitation in September 2025. It knew of no earlier RomCom payload spread by SocGholish. The file was named msedge.dll, ran only in a hardcoded domain, and was quarantined on delivery.",
+          "sources": ["arctic-wolf"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Red Canary's analytic looks for wscript.exe started by a browser and then making external connections. It warns that this is noisy in some networks and needs tuning.",
+          "sources": ["red-canary"]
+        },
+        {
+          "text": "Changing the default handler for .js files to a text editor through Group Policy stops the script from running on a double click. Red Canary and Proofpoint both recommend restricting script files this way.",
+          "sources": ["red-canary", "proofpoint-2026"]
+        },
+        {
+          "text": "Output of whoami has been staged in a temporary file named rad plus five hex characters with the extension .tmp, and data has left the host in plain HTTP POST requests.",
+          "sources": ["attack", "red-canary"]
+        }
+      ]
+    },
+    {
+      "heading": "Takedown of June 2026",
+      "claims": [
+        {
+          "text": "The action took down 106 servers and domains and remediated 14,971 WordPress sites. The RCMP reported a mass disinfection of 2,488 computers, while its own magazine later described the same number as servers.",
+          "sources": ["help-net", "shadowserver", "rcmp", "rcmp-gazette"]
+        },
+        {
+          "text": "Police said login credentials for 1.4 million websites had been found. Have I Been Pwned added 154,000 email addresses and more than half a million passwords from the case.",
+          "sources": ["endgame", "help-net"]
+        },
+        {
+          "text": "Proofpoint expected a significant effect on TA569 but little on the traffic seller TA2726. Infoblox said it remained to be seen whether the effect would last.",
+          "sources": ["proofpoint-2026", "help-net"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1189",
+      "name": "Drive-by Compromise",
+      "use": "Injected JavaScript on compromised WordPress sites shows selected visitors a fake browser update page.",
+      "sources": ["attack", "proofpoint-2026"]
+    },
+    {
+      "id": "T1204.001",
+      "name": "Malicious Link",
+      "use": "The visitor has to press the download button on the lure page before the script file is delivered.",
+      "sources": ["attack", "proofpoint-2026"]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "Nothing runs until the user opens the downloaded .js file, or the one inside the ZIP file, by hand.",
+      "sources": ["proofpoint-2023"]
+    },
+    {
+      "id": "T1059.007",
+      "name": "JavaScript",
+      "use": "The downloaded .js file runs under Windows Script Host, usually wscript.exe, and executes code returned by the server.",
+      "sources": ["attack", "proofpoint-2026", "red-canary"]
+    },
+    {
+      "id": "T1036.005",
+      "name": "Match Legitimate Resource Name or Location",
+      "use": "Files carry names such as AutoUpdater.js or Chrome.Update.zip, sometimes with look-alike Cyrillic letters.",
+      "sources": ["attack", "red-canary"]
+    },
+    {
+      "id": "T1027.015",
+      "name": "Compression",
+      "use": "The script is often wrapped in a ZIP archive, in about one third of the 2025 cases that Red Canary saw.",
+      "sources": ["attack", "red-canary"]
+    },
+    {
+      "id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "use": "The script issues WMI calls to profile the host and decide whether it qualifies for a further payload.",
+      "sources": ["attack", "proofpoint-2022"]
+    },
+    {
+      "id": "T1033",
+      "name": "System Owner/User Discovery",
+      "use": "It runs whoami to learn which account opened the fake update.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1482",
+      "name": "Domain Trust Discovery",
+      "use": "It lists domain trusts, which helps the buyers of the access judge how valuable the network is.",
+      "sources": ["attack", "proofpoint-2022"]
+    },
+    {
+      "id": "T1074.001",
+      "name": "Local Data Staging",
+      "use": "Command output is written to a temporary file named rad plus five hex characters before it is sent out.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "Selected hosts receive a second stage such as MintsLoader or a Python backdoor.",
+      "sources": ["attack", "red-canary"]
+    }
+  ],
+  "papers": ["socgholish-ta569", "sayonara-socgholish"],
+  "sources": [
+    {
+      "id": "proofpoint-2026",
+      "title": "Sayonara, SocGholish: Operation Endgame Disrupts Major Cybercrime Operation",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/sayonara-socgholish-operation-endgame-disrupts-major-cybercrime-operation",
+      "published": "2026-06-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "shadowserver",
+      "title": "SocGholish Compromised WordPress Sites Special Report",
+      "publisher": "The Shadowserver Foundation",
+      "url": "https://www.shadowserver.org/news/socgholish-compromised-wordpress-sites-special-report/",
+      "published": "2026-06-18",
+      "kind": "research"
+    },
+    {
+      "id": "endgame",
+      "title": "Operation Endgame news: actions against SocGholish of June 18 and 24, 2026",
+      "publisher": "Operation Endgame",
+      "url": "https://operation-endgame.com/news/",
+      "published": "2026-06-24",
+      "kind": "government"
+    },
+    {
+      "id": "europol-2026",
+      "title": "Global cyber strike disrupts SocGholish, Amadey, and StealC malware networks",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socgholish-amadey-and-stealc-malware-networks",
+      "published": "2026-06-24",
+      "kind": "government"
+    },
+    {
+      "id": "rcmp",
+      "title": "Operation Endgame: RCMP join international partners in crackdown of Russian cybercriminal network",
+      "publisher": "Royal Canadian Mounted Police",
+      "url": "https://rcmp.ca/en/news/2026/06/4354276",
+      "published": "2026-06-18",
+      "kind": "government"
+    },
+    {
+      "id": "rcmp-gazette",
+      "title": "How RCMP helped to take down Russia-based malware threat",
+      "publisher": "Royal Canadian Mounted Police",
+      "url": "https://rcmp.ca/en/gazette/rcmp-helped-take-down-russia-based-malware-threat",
+      "published": "2026-10-26",
+      "kind": "government"
+    },
+    {
+      "id": "help-net",
+      "title": "Law enforcement hits SocGholish: 106 servers down, 15,000 sites cleaned",
+      "publisher": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/06/18/law-enforcement-socgholish-operation-endgame/",
+      "published": "2026-06-18",
+      "kind": "press"
+    },
+    {
+      "id": "red-canary",
+      "title": "Threat Detection Report: SocGholish",
+      "publisher": "Red Canary",
+      "url": "https://redcanary.com/threat-detection-report/threats/socgholish/",
+      "published": "2026-03-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "arctic-wolf",
+      "title": "Russian RomCom Utilizing SocGholish to Deliver Mythic Agent to U.S. Companies Supporting Ukraine",
+      "publisher": "Arctic Wolf Labs",
+      "url": "https://arcticwolf.com/resources/blog/romcom-utilizing-socgholish-to-deliver-mythic-agent-to-usa-companies-supporting-ukraine/",
+      "published": "2025-11-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "silent-push",
+      "title": "Unmasking SocGholish: Silent Push Untangles the Malware Web Behind the \"Pioneer of Fake Updates\" and Its Operator, TA569",
+      "publisher": "Silent Push",
+      "url": "https://www.silentpush.com/blog/socgholish/",
+      "published": "2025-08-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint-2023",
+      "title": "TA569: SocGholish and Beyond",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/ta569-socgholish-and-beyond",
+      "published": "2023-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint-2022",
+      "title": "Part 1: SocGholish, a very real threat from a very fake update",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/part-1-socgholish-very-real-threat-very-fake-update",
+      "published": "2022-11-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "SocGholish, Software S1124",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1124/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

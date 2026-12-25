@@ -1,0 +1,11 @@
+{
+  "id": "russian-market-botnets",
+  "title": "Inside Russian Market: Uncovering the Botnet Empire",
+  "authors": ["Alexandra Blia", "Maor Weinberger"],
+  "publisher": "Rapid7",
+  "year": 2025,
+  "url": "https://www.rapid7.com/blog/post/tr-inside-russian-market-uncovering-the-botnet-empire/",
+  "topics": ["stealer", "economics"],
+  "families": ["lumma", "redline", "vidar", "stealc", "raccoon", "rhadamanthys"],
+  "summary": "Explains how a large shop for stolen logins works: what a victim's data costs, which few sellers dominate and which stealers supply them. Based on more than 180,000 listings from the first half of 2025."
+}

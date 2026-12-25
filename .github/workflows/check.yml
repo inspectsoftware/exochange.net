@@ -1,0 +1,43 @@
+name: check
+
+on:
+  pull_request:
+    paths:
+      - "api/**"
+      - "shared/**"
+      - "site/**"
+      - "tests/**"
+      - "tools/**"
+      - "rules/**"
+      - "*.json"
+      - "*.jsonc"
+      - "*.ts"
+      - "pnpm-*.yaml"
+      - ".github/workflows/check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXOCHANGE_WITHOUT_ENGINE: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm check

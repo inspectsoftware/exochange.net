@@ -1,0 +1,67 @@
+---
+import "../styles/site.css";
+import "../styles/pages.css";
+import "../styles/print.css";
+import archivo from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+
+type Props = { title: string; description: string };
+const { title, description } = Astro.props;
+
+const sections = [
+  { href: "/families/", label: "Families" },
+  { href: "/guides/", label: "Guides" },
+  { href: "/papers/", label: "Papers" },
+  { href: "/how-it-works/", label: "How it works" },
+];
+const more = [
+  { href: "/privacy/", label: "Privacy" },
+  { href: "/disputes/", label: "Dispute a result" },
+  { href: "/credits/", label: "Credits and licenses" },
+];
+
+const path = Astro.url.pathname;
+const placeIn = (href: string) => {
+  if (path === href) return "page";
+  return href !== "/" && path.startsWith(href) ? "true" : undefined;
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101312" />
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content="exochange" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title} | exochange</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip button" href="#content">Skip to content</a>
+    <header class="top">
+      <a class="wordmark" href="/" aria-current={placeIn("/")}>exochange</a>
+      <nav aria-label="Main">
+        <ul>
+          {sections.map(({ href, label }) => <li><a href={href} aria-current={placeIn(href)}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="foot quarters">
+      <p class="foot-about">A free malware scanner that works inside your browser. The file never leaves your device.</p>
+      <nav aria-label="Everything on this site">
+        <ul>
+          <li><a href="/">Check a file</a></li>
+          {[...sections, ...more].map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import { numberSources, type Source } from "../knowledge/citations.ts";
+import { readableDate } from "../knowledge/dates.ts";
+import { sourceKinds } from "../knowledge/labels.ts";
+
+type Props = { sources: Source[] };
+const { sources } = Astro.props;
+---
+
+<section class="band surface">
+  <h2 id="sources">Sources</h2>
+  <ol class="rows plain">
+    {
+      numberSources(sources).map(({ number, anchor, source }) => (
+        <li id={anchor} class="quarters">
+          <span class="row-label">[{number}] {source.publisher}</span>
+          <a class="row-main" href={source.url} rel="noreferrer">{source.title}</a>
+          <span class="row-side">
+            {sourceKinds[source.kind]}{source.published && <>, <time datetime={source.published}>{readableDate(source.published)}</time></>}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

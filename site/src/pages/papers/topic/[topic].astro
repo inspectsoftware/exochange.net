@@ -1,0 +1,13 @@
+---
+import { papers } from "../../../knowledge/library.ts";
+import { byTopic, type PaperShelf } from "../../../knowledge/paper-index.ts";
+import PaperShelfPage from "../../../layouts/PaperShelf.astro";
+
+export const getStaticPaths = () =>
+  byTopic(papers).map((shelf) => ({ params: { topic: shelf.slug }, props: { shelf } }));
+
+type Props = { shelf: PaperShelf };
+const { shelf } = Astro.props;
+---
+
+<PaperShelfPage shelf={shelf} title={`Papers: ${shelf.name}`} />

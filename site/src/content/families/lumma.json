@@ -1,0 +1,422 @@
+{
+  "slug": "lumma",
+  "aliases": ["LummaC2", "LummaC", "LummaStealer"],
+  "oneLine": "Lumma copies saved passwords, login cookies and crypto wallet data from a Windows computer. It is rented out, and still in use after a takedown in May 2025.",
+  "firstSeen": {
+    "year": 2022,
+    "sources": ["cisa"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active, despite a takedown in May 2025 that hit about 2,300 of its domains (web addresses). It was rebuilding within weeks. The security company Flashpoint puts Lumma and its clones among the three password stealers found on the most devices in the first half of 2026. Remus, a newer variant tied to it by the security company Gen Digital, was still being spread in reports from October 2026.",
+    "sources": ["doj", "trend-return", "flashpoint-h1", "gen-remus", "levelblue"]
+  },
+  "whatItIs": [
+    {
+      "text": "Lumma is a password stealer for Windows. It looks for passwords saved in your browser, cookies (small files that keep you signed in to websites) and crypto wallets.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Criminals rent it. The security company ESET reported subscriptions from $250 to $1,000 a month, so many unrelated criminals use the same tool and each spreads it in their own way.",
+      "sources": ["eset"]
+    },
+    {
+      "text": "When the takedown was announced in May 2025, an FBI official called it the most popular service of its kind on criminal markets. According to US court papers, the FBI had identified at least 1.7 million cases where Lumma was used to steal this sort of information.",
+      "sources": ["doj"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Downloads posing as cracked software (paid programs offered for free), games or movies. The security company Bitdefender saw this often in the winter of 2025 to 2026, sometimes as a program dressed up as a video, with a name ending in .mp4.exe.",
+      "sources": ["bitdefender"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages. They tell you to press the Windows key and R, paste something and press Enter. What you paste is a hidden command that downloads the malware. Bitdefender says criminals increasingly prefer this trick.",
+      "sources": ["cisa", "microsoft", "bitdefender"]
+    },
+    {
+      "text": "Ads in search results. Microsoft described fake ones aimed at people searching for things like a Notepad++ download or a Chrome update, which led to copies of the real websites.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Posts on YouTube, Facebook and GitHub, a site where programmers share code. After the 2025 takedown, the security company Trend Micro found that videos and posts about cracked programs, such as Photoshop or a video editor, led to Lumma. So did GitHub pages offering game cheats.",
+      "sources": ["trend-return"]
+    },
+    {
+      "text": "Emails that pretend to come from a known brand, for example an urgent message about a hotel booking, with a link or attachment that leads to the malware.",
+      "sources": ["microsoft"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies saved passwords, cookies and autofill details (what your browser fills in for you) from browsers such as Chrome, Edge and Firefox. A stolen cookie can let someone into an account without the password, even if you use two-step login, the extra code or tap when you sign in.",
+      "sources": ["microsoft", "microsoft-stealc"]
+    },
+    {
+      "text": "Crypto wallets are a target too, including MetaMask, Electrum and Exodus. A wallet kept on the same computer may have been copied.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "It can also take documents, email, data from the chat app Telegram, and the settings files of VPN programs, which make a private connection to another network, such as the one at work.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Bitdefender reports that it also goes after two-step login codes and password managers. Its targets include browser add-ons that make such codes and the password manager KeePass.",
+      "sources": ["bitdefender"]
+    },
+    {
+      "text": "The stolen data is often sold on. US agencies cite more than 21,000 listings of Lumma data on criminal markets between April and June 2024.",
+      "sources": ["cisa"]
+    },
+    {
+      "text": "Other malware can follow, because Lumma can download and run it. A computer that had Lumma may have more than one problem.",
+      "sources": ["microsoft", "cisa"]
+    },
+    {
+      "text": "You may notice nothing. US agencies report that Lumma can run in memory without creating files on the drive, and it can delete itself when it is told to.",
+      "sources": ["cisa"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and lineage",
+      "claims": [
+        {
+          "text": "ATT&CK tracks the family as S1213. Microsoft uses the name Storm-2477 for the actor that develops and maintains the malware and its servers, and Trend Micro calls the associated intrusion set Water Kurita.",
+          "sources": ["attack", "microsoft", "trend-return"]
+        },
+        {
+          "text": "Gen Digital treats Remus as a 64-bit variant of Lumma, with internal test builds it calls Tenzor as the bridge. Every Tenzor sample carried a build date of September 16, 2025, and Remus samples appeared in the wild around the turn of January and February 2026.",
+          "sources": ["gen-remus"]
+        },
+        {
+          "text": "The evidence cited for that link is a shared stack string obfuscation scheme, the same direct syscall handling, matching anti-VM checks and a nearly identical App-Bound Encryption bypass. CIS reached the same conclusion from the seller's forum posts and Gen Digital's code analysis.",
+          "sources": ["gen-remus", "cis"]
+        },
+        {
+          "text": "The seller disputes this: Flashpoint reports that the Remus developer denies a rebrand of Lumma. Dates differ too, as Flashpoint first saw it on sale in March 2026 and LevelBlue places its first forum appearance on February 12, 2026.",
+          "sources": ["flashpoint-remus", "levelblue"]
+        }
+      ]
+    },
+    {
+      "heading": "Delivery and loaders",
+      "claims": [
+        {
+          "text": "In early April 2025 Microsoft saw compromised websites pull a ClickFix lure from Binance Smart Chain contracts (EtherHiding). Microsoft notes that blocking by IP address or domain works less well when the code sits in a blockchain.",
+          "sources": ["microsoft"]
+        },
+        {
+          "text": "Lumma is also a second-stage payload. ESET lists Smoke Loader, DarkGate, Amadey and Vidar among the downloaders that delivered it, and Microsoft also reports delivery by DanaBot.",
+          "sources": ["eset", "microsoft"]
+        },
+        {
+          "text": "In February 2026 Bitdefender described a considerable rise in activity, with Rugmi, DonutLoader and, more recently, CastleLoader carrying Lumma. In this campaign CastleLoader came as an AutoIt script that decrypts its payload and loads it in memory.",
+          "sources": ["bitdefender"]
+        },
+        {
+          "text": "Qualys documented a fake CAPTCHA chain that ran `mshta` on a polyglot file, decrypted an AES payload in PowerShell and hollowed `BitLockerToGo.exe` to run the stealer.",
+          "sources": ["qualys"]
+        },
+        {
+          "text": "Netskope documented a chain that bypassed AMSI by removing the string `AmsiScanBuffer` from `clr.dll` in memory before loading the next stage reflectively.",
+          "sources": ["netskope"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Each sample ESET studied held nine encrypted C2 domains. Until January 2025 they were Base64 plus XOR with the first 32 bytes as the key. After that they were ChaCha20 with one hardcoded key and nonce.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Backup C2 comes from dead drops: a Steam profile name since June 2024 and a Telegram channel title since February 2025, both protected with a Caesar cipher. Telegram is tried first, and Steam only when the hardcoded servers do not answer.",
+          "sources": ["eset", "microsoft"]
+        },
+        {
+          "text": "The malware requests a JSON configuration over an HTTPS POST that carries the affiliate id (LID, renamed UID in March 2025) and an optional J value (renamed CID). The hardcoded User-Agent must be right for the server to return it.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "CISA describes the parsed configuration: the key `ex` lists browser extensions, `t` is an opcode (0 generic theft, 1 browser data, 2 Mozilla data, 3 download a file), `se` requests a BMP screenshot and `ad` triggers self-deletion.",
+          "sources": ["cisa"]
+        },
+        {
+          "text": "ESET counted 3,353 unique C2 domains between June 17, 2024 and May 1, 2025, about 74 new ones each week. Microsoft saw the real servers hidden behind Cloudflare.",
+          "sources": ["eset", "microsoft"]
+        },
+        {
+          "text": "Samples from late 2025 add an `/api/set_agent` endpoint. Trend Micro saw it serve a script that fingerprints the browser through WebGL, canvas, audio and WebRTC, then posts the result back to the C2 with `act=log`.",
+          "sources": ["trend-fingerprint"]
+        }
+      ]
+    },
+    {
+      "heading": "Evasion and guardrails",
+      "claims": [
+        {
+          "text": "The core is C++ and assembly, with control flow flattening, encrypted stack strings, low-level syscalls and Heaven's Gate. API names are resolved at run time with FNV-1a, and each build uses its own offset basis.",
+          "sources": ["microsoft", "eset"]
+        },
+        {
+          "text": "CISA found a check that exits when the hashed user name equals `0x56CF7626` and a seven-character computer name hashes to `0xB09406C7`. The agencies judge it is most likely a failsafe so the author does not infect their own system.",
+          "sources": ["cisa"]
+        },
+        {
+          "text": "To get past Chrome's App-Bound Encryption, Gen Digital saw Lumma and Remus inject a tiny shellcode into the browser that calls `CryptUnprotectMemory` on the v20 master key inside the browser process.",
+          "sources": ["gen-remus"]
+        },
+        {
+          "text": "Remus replaces the Steam and Telegram dead drops with EtherHiding and adds new anti-analysis checks.",
+          "sources": ["gen-remus"]
+        }
+      ]
+    },
+    {
+      "heading": "Disruption timeline",
+      "claims": [
+        {
+          "text": "May 2025: the US Justice Department seized five domains used as login panels, while a Microsoft civil action took on about 2,300 more. Trend Micro saw the infrastructure ramping up again within weeks.",
+          "sources": ["doj", "trend-return"]
+        },
+        {
+          "text": "Late August to October 2025: a campaign exposed the alleged identities of five people said to run Lumma. Trend Micro stresses that the claims have not been independently verified, but it saw activity fall from September and customers move to Vidar and StealC.",
+          "sources": ["trend-doxxing"]
+        },
+        {
+          "text": "From the week of October 20, 2025 Trend Micro saw activity rise again, and Bitdefender reported a further surge over the following winter.",
+          "sources": ["trend-fingerprint", "bitdefender"]
+        },
+        {
+          "text": "From March to September 2026 CIS tracked Remus in three delivery chains: ClickFix with a staging tool called PLYCHIP, DonutLoader shellcode, and GoFlateLoader hidden in cracked software.",
+          "sources": ["cis"]
+        },
+        {
+          "text": "On July 29, 2026 the Remus developer announced on the Exploit forum that the stealer now also targets AI clients, including Claude, Codex, OpenCode, Cursor and Devin, according to CIS.",
+          "sources": ["cis"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Commands pasted into the Run dialog leave a trace in the `RunMRU` registry key. Microsoft's hunting queries look there for PowerShell, encoded arguments, curl and unusual Unicode letters.",
+          "sources": ["microsoft"]
+        },
+        {
+          "text": "Microsoft also suggests hunting for DPAPI decryption that starts from AutoIt or .NET Framework processes. Separately, it names `msbuild.exe`, `regasm.exe`, `regsvcs.exe` and `explorer.exe` as programs the loader may hollow.",
+          "sources": ["microsoft"]
+        },
+        {
+          "text": "Bitdefender notes that this CastleLoader variant makes a DNS lookup that is bound to fail, for a name made of the same random string twice with a dot between, which defenders can look for.",
+          "sources": ["bitdefender"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Fake CAPTCHA pages have victims open the Run dialog, paste the clipboard and press Enter, which runs a Base64-encoded PowerShell command.",
+      "sources": ["cisa"]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "Victims run fake installers for cracked software, games and movies that unpack a loader for Lumma.",
+      "sources": ["bitdefender"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "Loaders have run the stealer inside legitimate programs such as BitLockerToGo.exe, msbuild.exe and regasm.exe.",
+      "sources": ["attack", "qualys", "microsoft"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "One chain removes the string AmsiScanBuffer from clr.dll in memory so that the Windows script scanning interface is never called.",
+      "sources": ["attack", "netskope"]
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "use": "Lumma and Remus query the CPUID hypervisor leaf and compare the answer with the signatures of KVM, QEMU, VMware, VirtualBox and Xen.",
+      "sources": ["gen-remus"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "It extracts saved passwords and autofill data from Chromium-based and Mozilla-based browsers.",
+      "sources": ["attack", "microsoft"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "It takes session cookies from the same browsers, which can be reused to enter accounts without the password.",
+      "sources": ["attack", "microsoft", "microsoft-stealc"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "When the configuration sets the key se to true, it takes a BMP screenshot and uploads it.",
+      "sources": ["attack", "cisa"]
+    },
+    {
+      "id": "T1102.001",
+      "name": "Dead Drop Resolver",
+      "use": "Steam profile names and Telegram channel titles hold an encoded address for the current C2 server.",
+      "sources": ["eset"]
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "use": "Stolen data goes back in chunks over the same HTTPS servers that deliver the configuration.",
+      "sources": ["attack", "microsoft"]
+    }
+  ],
+  "papers": ["lumma-eset-disruption", "remus-lumma-64-bit", "russian-market-botnets"],
+  "sources": [
+    {
+      "id": "microsoft",
+      "title": "Lumma Stealer: Breaking down the delivery techniques and capabilities of a prolific infostealer",
+      "publisher": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/05/21/lumma-stealer-breaking-down-the-delivery-techniques-and-capabilities-of-a-prolific-infostealer/",
+      "published": "2025-05-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "cisa",
+      "title": "Threat Actors Deploy LummaC2 Malware to Exfiltrate Sensitive Data from Organizations (AA25-141B)",
+      "publisher": "CISA and FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b",
+      "published": "2025-05-21",
+      "kind": "government"
+    },
+    {
+      "id": "doj",
+      "title": "Justice Department Seizes Domains Behind Major Information-Stealing Malware Operation",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/justice-department-seizes-domains-behind-major-information-stealing-malware-operation",
+      "published": "2025-05-21",
+      "kind": "government"
+    },
+    {
+      "id": "eset",
+      "title": "ESET takes part in global operation to disrupt Lumma Stealer",
+      "publisher": "ESET Research",
+      "url": "https://www.welivesecurity.com/en/eset-research/eset-takes-part-global-operation-disrupt-lumma-stealer/",
+      "published": "2025-05-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend-return",
+      "title": "Back to Business: Lumma Stealer Returns with Stealthier Methods",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/25/g/lumma-stealer-returns.html",
+      "published": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend-doxxing",
+      "title": "Shifts in the Underground: The Impact of Water Kurita's (Lumma Stealer) Doxxing",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/25/j/the-impact-of-water-kurita-lumma-stealer-doxxing.html",
+      "published": "2025-10-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend-fingerprint",
+      "title": "Increase in Lumma Stealer Activity Coincides with Use of Adaptive Browser Fingerprinting Tactics",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/25/k/lumma-stealer-browser-fingerprinting.html",
+      "published": "2025-11-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "bitdefender",
+      "title": "LummaStealer Is Getting a Second Life Alongside CastleLoader",
+      "publisher": "Bitdefender Labs",
+      "url": "https://www.bitdefender.com/en-us/blog/labs/lummastealer-second-life-castleloader",
+      "published": "2026-02-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "gen-remus",
+      "title": "Remus: Unmasking The 64-bit Variant of the Infamous Lumma Stealer",
+      "publisher": "Gen Digital",
+      "url": "https://www.gendigital.com/blog/insights/research/remus-64bit-variant-of-lumma-stealer",
+      "published": "2026-04-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "flashpoint-remus",
+      "title": "Remus Stealer: A New, Not-So-New Infostealer",
+      "publisher": "Flashpoint",
+      "url": "https://flashpoint.io/blog/remus-stealer-a-new-not-so-new-infostealer/",
+      "published": "2026-07-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "flashpoint-h1",
+      "title": "Global Threat Intelligence Report: Information-Stealing Malware Threats",
+      "publisher": "Flashpoint",
+      "url": "https://flashpoint.io/resources/report/flashpoint-global-threat-intelligence-report-midyear-2026/information-stealing-malware-threats/",
+      "published": "2026-08-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "cis",
+      "title": "SLTT C2 Traffic Tied to Remus Malware Distribution Operation",
+      "publisher": "Center for Internet Security",
+      "url": "https://www.cisecurity.org/insights/blog/sltt-c2-traffic-tied-to-remus-malware-distribution-operation",
+      "published": "2026",
+      "kind": "research"
+    },
+    {
+      "id": "levelblue",
+      "title": "Inside PhantomPolia: Remus Stealer Delivery via Donut Shellcode in ClickFix Campaign",
+      "publisher": "LevelBlue SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/inside-phantompolia-remus-stealer-delivery-via-donut-shellcode-in-clickfix-campaign",
+      "published": "2026-10-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-stealc",
+      "title": "StealC and Amadey: Breaking down infostealers and the cybercrime services that deliver them",
+      "publisher": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/24/stealc-and-amadey-breaking-down-infostealers-and-the-cybercrime-services-that-deliver-them",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "qualys",
+      "title": "Unmasking Lumma Stealer: Analyzing Deceptive Tactics with Fake CAPTCHA",
+      "publisher": "Qualys",
+      "url": "https://blog.qualys.com/vulnerabilities-threat-research/2024/10/20/unmasking-lumma-stealer-analyzing-deceptive-tactics-with-fake-captcha",
+      "published": "2024-10-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "netskope",
+      "title": "Lumma Stealer: Fake CAPTCHAs & New Techniques to Evade Detection",
+      "publisher": "Netskope Threat Labs",
+      "url": "https://www.netskope.com/blog/lumma-stealer-fake-captchas-new-techniques-to-evade-detection",
+      "published": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Lumma Stealer (S1213)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1213/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

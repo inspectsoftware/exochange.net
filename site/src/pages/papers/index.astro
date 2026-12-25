@@ -1,0 +1,40 @@
+---
+import { papers } from "../../knowledge/library.ts";
+import { byFamily, byTopic } from "../../knowledge/paper-index.ts";
+import Page from "../../layouts/Page.astro";
+import PaperIndex from "../../layouts/PaperIndex.astro";
+
+const shelves = [
+  { heading: "By topic", path: "topic", list: byTopic(papers) },
+  { heading: "By family", path: "family", list: byFamily(papers) },
+];
+---
+
+<Page
+  title="Papers and reports"
+  description="Research on malware, sorted by year, topic and family. Every entry links to the author's or publisher's own page."
+>
+  <div class="head">
+    <h1>Papers and reports</h1>
+    <p class="lead">
+      {papers.length > 0 && <>{papers.length} entries, newest first. </>}Every title links to the author's or publisher's own page. We host no papers and no malware samples.
+    </p>
+  </div>
+  {
+    papers.length > 0 && (
+      <div class="band raised">
+        {shelves.map(({ heading, path, list }) => list.length > 0 && (
+          <nav class="quarters filter" aria-labelledby={`by-${path}`}>
+            <h2 id={`by-${path}`}>{heading}</h2>
+            <ul class="plain names">
+              {list.map(({ slug, name, papers: found }) => (
+                <li><a href={`/papers/${path}/${slug}/`}>{name}</a> <span class="aside">{found.length}</span></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    )
+  }
+  {papers.length === 0 ? <p class="band">The first entries are still being written.</p> : <PaperIndex papers={papers} />}
+</Page>

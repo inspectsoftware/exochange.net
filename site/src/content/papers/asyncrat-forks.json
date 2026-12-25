@@ -1,0 +1,11 @@
+{
+  "id": "asyncrat-forks",
+  "title": "Unmasking AsyncRAT: Navigating the labyrinth of forks",
+  "authors": ["Nikola Knežević"],
+  "publisher": "ESET Research",
+  "year": 2025,
+  "url": "https://www.eset.com/blog/en/research/unmasking-asyncrat-navigating-labyrinth-forks/",
+  "topics": ["remote access", "reverse engineering"],
+  "families": ["asyncrat", "dcrat", "quasar"],
+  "summary": "A family tree of the many AsyncRAT copies, starting with the encryption code it shares with Quasar. Explains how the version field, salt and certificate reveal which fork a sample is."
+}

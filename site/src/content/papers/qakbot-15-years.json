@@ -1,0 +1,11 @@
+{
+  "id": "qakbot-15-years",
+  "title": "Tracking 15 Years of Qakbot Development",
+  "authors": ["Javier Vicente Vallejo"],
+  "publisher": "Zscaler ThreatLabz",
+  "year": 2024,
+  "url": "https://www.zscaler.com/blogs/security-research/tracking-15-years-qakbot-development",
+  "topics": ["loader", "history", "reverse engineering"],
+  "families": ["qakbot"],
+  "summary": "Compares QakBot versions from 2008 to 5.0, the build that appeared months after the 2023 takedown. Shows how obscured strings, generated domains and hacked computers used as servers came and went."
+}

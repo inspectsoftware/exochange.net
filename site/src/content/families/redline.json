@@ -1,0 +1,379 @@
+{
+  "slug": "redline",
+  "aliases": ["RedLine Stealer", "REDLINESTEALER"],
+  "oneLine": "RedLine copies saved passwords, card numbers and login cookies from a Windows computer. It lost its servers to police in 2024, but old and repackaged copies still turn up.",
+  "firstSeen": {
+    "year": 2020,
+    "sources": ["proofpoint", "eset"]
+  },
+  "status": {
+    "short": "Active, mostly old copies",
+    "text": "Active, mainly in old and repackaged copies. Police took down its servers in October 2024, and the security company Fortinet knows of no official seller since but says it is still active in 2026. An alleged developer was extradited to the United States on March 23, 2026. A second man charged, Maxim Rudometov, was still at large in an April 2026 report. These are allegations, not a verdict.",
+    "sources": ["eurojust", "fortiguard", "irs-2026", "bitdefender"]
+  },
+  "whatItIs": [
+    {
+      "text": "RedLine is a password stealer for Windows. It collects saved passwords, bank card details, cookies (small files that keep you signed in to websites) and cryptocurrency accounts.",
+      "sources": ["irs-2024", "splunk"]
+    },
+    {
+      "text": "It was sold to anyone who paid, for $150 a month or $900 for good, so many unrelated criminals have used it. US officials say it targeted millions of computers.",
+      "sources": ["eset", "irs-2024"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "YouTube videos about game cheats. The security company Kaspersky found some for games such as Rust, FIFA 22 and DayZ, with a link to a download that installed RedLine. Researchers at ESET still saw cheat lures in the first half of 2024.",
+      "sources": ["kaspersky", "eset"]
+    },
+    {
+      "text": "Fake AI apps. Ads on hijacked Facebook pages offered free downloads of ChatGPT or Google Bard that were really RedLine.",
+      "sources": ["kroll"]
+    },
+    {
+      "text": "Search results. In late 2023 the security company Kroll handled a surge of cases that began on a fake PDF converter site, which probably showed up in searches for things as ordinary as printable calendars.",
+      "sources": ["kroll"]
+    },
+    {
+      "text": "Fake updates and installers. US officials mention Windows update tricks, and Kaspersky describes a fake Windows 11 update and a fake installer for the chat app Discord.",
+      "sources": ["irs-2024", "kaspersky"]
+    },
+    {
+      "text": "Emails with links. The first campaign reported by the security company Proofpoint, in March 2020, asked people to install a program to help find a cure for the coronavirus.",
+      "sources": ["proofpoint"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies the passwords, cookies, card numbers and autofill details (what your browser fills in for you) saved in your browser. Kroll's advice is to assume that every login stored on an infected computer is known to criminals.",
+      "sources": ["splunk", "kroll"]
+    },
+    {
+      "text": "Stolen cookies can let someone into your accounts even if you use two-step login, the extra code or tap when you sign in, because the website thinks you have already signed in.",
+      "sources": ["irs-2024", "kaspersky"]
+    },
+    {
+      "text": "It looks for crypto wallets and for data from chat, gaming and file transfer programs, such as Discord, Telegram, Steam and FileZilla.",
+      "sources": ["eset", "proofpoint"]
+    },
+    {
+      "text": "The criminals can also get a picture of your screen and a list of the programs on your computer.",
+      "sources": ["splunk"]
+    },
+    {
+      "text": "Other programs can be downloaded and run. In the campaign Kaspersky studied, victims also got a program that uses their computer to mine cryptocurrency.",
+      "sources": ["proofpoint", "kaspersky"]
+    },
+    {
+      "text": "In that same campaign, the malware also posted the fake cheat videos on the victim's own YouTube channel to reach more people.",
+      "sources": ["kaspersky"]
+    },
+    {
+      "text": "The stolen data is sold on. Kroll says such data helps criminals break into companies, including ransomware gangs, which lock files and demand money.",
+      "sources": ["kroll"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Panel and backend",
+      "claims": [
+        {
+          "text": "All parts ESET analyzed are C# on .NET. The 2023 versions talk over Windows Communication Foundation, the 2024 version uses a REST API, and the internal name of the rewritten code appears to be RedLine.Reburn.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "The backend was split into RedLine.Nodes.DbController and RedLine.Nodes.LoadBalancer, which listened on port 8778. The latest versions merge both into Nodes.Api, which served RedLine and META requests alike.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "The 2023 panel was protected with DNGuard and BoxedApp and signed with Sectigo certificates issued to AMCERT,LLC, which were revoked after ESET reported them.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Panels found their authentication servers through GitHub repositories used as dead drops, holding a list encrypted with AES-CBC in one version. Removing several of those repositories in April 2023 disrupted the service for a while.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "From samples seen between November 30, 2022 and March 23, 2023, ESET extracted over 1,000 unique panel IP addresses. Russia, Germany and the Netherlands each hosted about 20%.",
+          "sources": ["eset"]
+        }
+      ]
+    },
+    {
+      "heading": "Builds and C2 traffic",
+      "claims": [
+        {
+          "text": "Newer panels build samples on the operators' backend server, not on the affiliate's machine. ESET notes this makes a leaked or cracked newer panel far less useful, though old cracked copies might still work.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "The builder defaults to C2 port 6677 and derives a token from the Build ID and the affiliate's Build Key. ESET believes this is the ns1.Authorization header, which the panel uses to filter out foreign samples.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "The 2023 backend signed samples with a self-signed certificate that had random dictionary words in its name fields and the hardcoded password 123321. ESET found code signing removed from the 2024 backend. Obfuscation moved from Babel Obfuscator for lifetime customers to .NET Reactor for everyone in 2024.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Splunk's sample decodes its C2 address and settings from Base64 and XOR, then fetches a ScanningArg structure from the C2 whose true or false values switch each stealing function on or off.",
+          "sources": ["splunk"]
+        }
+      ]
+    },
+    {
+      "heading": "Collection and credential access",
+      "claims": [
+        {
+          "text": "For Chrome, it copies the Local State and Login Data files, recovers the master key that Windows protects with CryptProtectData, and decrypts the saved passwords with AES-GCM.",
+          "sources": ["splunk"]
+        },
+        {
+          "text": "Splunk found that it identifies a victim by an MD5 hash of the domain name, user name and serial number, and lists installed software from the Uninstall registry key.",
+          "sources": ["splunk"]
+        },
+        {
+          "text": "The 2020 version already supported follow-up tasks: download a file, run a PE inside another process (RunPE), download and execute, and open a link.",
+          "sources": ["proofpoint"]
+        }
+      ]
+    },
+    {
+      "heading": "Guardrails and evasion",
+      "claims": [
+        {
+          "text": "ESET found that all samples refuse to run when the locale is set to Armenia, Azerbaijan, Belarus, Kazakhstan, Kyrgyzstan, Moldova, Tajikistan, Uzbekistan, Ukraine or Russia, whatever the affiliate chooses in the panel.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Splunk studied a self-extracting loader that dropped Amadey and two RedLine samples, plus a .NET program that tries to turn off Defender protection and the update services wuauserv, WaaSMedicSvc and UsoSvc.",
+          "sources": ["splunk"]
+        },
+        {
+          "text": "In April 2024 variants appeared that hide their strings in LuaJIT bytecode. Fortinet notes that the attribution to RedLine rested mostly on the history of the C2 infrastructure.",
+          "sources": ["fortiguard"]
+        }
+      ]
+    },
+    {
+      "heading": "Relationship to META Stealer",
+      "claims": [
+        {
+          "text": "META Stealer was announced in March 2022 as using the same code. ESET's source comparison supports that and concludes that both families most probably share one creator.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "The two panels differ only in minor cosmetic ways, and META panel samples were signed with a certificate also used for RedLine. ESET does not see META as a successor, since both were developed in parallel.",
+          "sources": ["eset"]
+        }
+      ]
+    },
+    {
+      "heading": "Law enforcement timeline",
+      "claims": [
+        {
+          "text": "October 28, 2024: Operation Magnus took down three servers in the Netherlands and seized two domains, and two people were taken into custody in Belgium. The authorities also obtained a database of RedLine and META clients.",
+          "sources": ["eurojust", "eset"]
+        },
+        {
+          "text": "The United States unsealed charges against Maxim Rudometov, alleged to be a developer and administrator. A State Department program offers up to $10 million for information on links between him or RedLine and a foreign government, and says he fled to Krasnodar, Russia in February 2022.",
+          "sources": ["irs-2024", "rfj"]
+        },
+        {
+          "text": "Hambardzum Minasyan of Armenia is accused of registering two virtual servers and two domains for RedLine, and an account that took payments from affiliates. These are allegations in an indictment, not findings by a court.",
+          "sources": ["irs-2026"]
+        },
+        {
+          "text": "SpyCloud's data from the weeks around June 24, 2026 shows RedLine infections holding steady, which fits Fortinet's view that old builds remain in use.",
+          "sources": ["spycloud", "fortiguard"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Splunk uses Windows Security event 4663 to catch processes other than Chrome that read its Login Data file, and unusual processes that read the Uninstall registry key.",
+          "sources": ["splunk"]
+        },
+        {
+          "text": "A well-known host proves nothing about a file. In 90 days of URL data, Splunk found that RedLine most often abused GitHub, Dropbox, Discord, Bitbucket, OneDrive and Google Drive to host its files.",
+          "sources": ["splunk"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "Victims run fake game cheats, AI apps or PDF converters that install the stealer.",
+      "sources": ["attack", "eset", "kroll"]
+    },
+    {
+      "id": "T1036",
+      "name": "Masquerading",
+      "use": "It has been offered as PDF converter software on look-alike sites pushed up in search results.",
+      "sources": ["attack", "kroll"]
+    },
+    {
+      "id": "T1480",
+      "name": "Execution Guardrails",
+      "use": "Samples stop when the locale matches one of ten countries in Eastern Europe, the Caucasus and Central Asia.",
+      "sources": ["attack", "eset"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "A .NET component dropped with it tries to turn off Defender's Tamper Protection and Windows update services.",
+      "sources": ["attack", "splunk"]
+    },
+    {
+      "id": "T1553.002",
+      "name": "Code Signing",
+      "use": "The 2023 backend signed each sample with a generated self-signed certificate, and panels carried valid certificates issued to AMCERT,LLC.",
+      "sources": ["attack", "eset"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "It copies Chrome's Login Data and Local State files, recovers the browser's master key and decrypts the saved passwords.",
+      "sources": ["attack", "splunk"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "It takes browser cookies, which can let criminals get past two-step login.",
+      "sources": ["attack", "irs-2024"]
+    },
+    {
+      "id": "T1555",
+      "name": "Credentials from Password Stores",
+      "use": "It collects logins from file transfer and chat clients such as FileZilla, WinSCP and Pidgin.",
+      "sources": ["attack", "proofpoint"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "It calls the .NET CopyFromScreen function to take a screenshot of the victim's desktop.",
+      "sources": ["attack", "splunk"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "It can download and start further payloads on the infected computer.",
+      "sources": ["attack", "proofpoint"]
+    },
+    {
+      "id": "T1059.011",
+      "name": "Lua",
+      "use": "A 2024 variant ran its malicious code as Lua bytecode.",
+      "sources": ["attack", "fortiguard"]
+    }
+  ],
+  "papers": ["redline-backend", "redline-meta-takedown", "russian-market-botnets"],
+  "sources": [
+    {
+      "id": "eset",
+      "title": "Life on a crooked RedLine: Analyzing the infamous infostealer's backend",
+      "publisher": "ESET Research",
+      "url": "https://www.welivesecurity.com/en/eset-research/life-crooked-redline-analyzing-infamous-infostealers-backend/",
+      "published": "2024-11-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint",
+      "title": "New Redline Password Stealer Malware",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/new-redline-stealer-distributed-using-coronavirus-themed-email-campaign",
+      "published": "2020-03-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "splunk",
+      "title": "Do Not Cross The 'RedLine' Stealer: Detections and Analysis",
+      "publisher": "Splunk Threat Research Team",
+      "url": "https://www.splunk.com/en_us/blog/security/do-not-cross-the-redline-stealer-detections-and-analysis.html",
+      "published": "2023-06-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "kroll",
+      "title": "REDLINESTEALER Malware Driving the Initial Access Broker Market",
+      "publisher": "Kroll",
+      "url": "https://www.kroll.com/en/publications/cyber/redlinestealer-malware",
+      "published": "2024-08-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "kaspersky",
+      "title": "RedLine stealer spreads on YouTube disguised as game cheats",
+      "publisher": "Kaspersky",
+      "url": "https://www.kaspersky.com/blog/redline-stealer-self-propagates-on-youtube/45528/",
+      "published": "2022-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortiguard",
+      "title": "RedLine Stealer",
+      "publisher": "FortiGuard Labs",
+      "url": "https://www.fortiguard.com/threat-actor/5548/redline-stealer",
+      "kind": "vendor"
+    },
+    {
+      "id": "spycloud",
+      "title": "Peers Held, StealC Didn't: Analyzing the June 24 Takedown in SpyCloud's Data",
+      "publisher": "SpyCloud",
+      "url": "https://spycloud.com/blog/stealc-malware-takedown-spycloud-data/",
+      "published": "2026-07-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "eurojust",
+      "title": "Malware targeting millions of people taken down by international coalition",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/malware-targeting-millions-people-taken-down-international-coalition",
+      "published": "2024-10-29",
+      "kind": "government"
+    },
+    {
+      "id": "irs-2024",
+      "title": "U.S. joins international action against RedLine and META infostealers",
+      "publisher": "US Department of Justice and IRS Criminal Investigation",
+      "url": "https://www.irs.gov/compliance/criminal-investigation/us-joins-international-action-against-redline-and-meta-infostealers",
+      "published": "2024-10-29",
+      "kind": "government"
+    },
+    {
+      "id": "irs-2026",
+      "title": "Armenian man extradited to U.S. faces charges for role in infostealing malware scheme",
+      "publisher": "US Department of Justice and IRS Criminal Investigation",
+      "url": "https://www.irs.gov/compliance/criminal-investigation/armenian-man-extradited-to-us-faces-charges-for-role-in-infostealing-malware-scheme",
+      "published": "2026-03-25",
+      "kind": "government"
+    },
+    {
+      "id": "rfj",
+      "title": "Maxim Alexandrovich Rudometov & RedLine",
+      "publisher": "Rewards for Justice, US Department of State",
+      "url": "https://rewardsforjustice.net/rewards/maxim-alexandrovich-rudometov-redline/",
+      "kind": "government"
+    },
+    {
+      "id": "bitdefender",
+      "title": "Alleged RedLine malware developer extradited to United States",
+      "publisher": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/redline-malware-developer-extradited",
+      "published": "2026-04-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "RedLine Stealer (S1240)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1240/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

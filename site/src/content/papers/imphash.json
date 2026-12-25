@@ -1,0 +1,11 @@
+{
+  "id": "imphash",
+  "title": "Tracking Malware with Import Hashing",
+  "authors": ["Mandiant"],
+  "publisher": "Mandiant",
+  "year": 2014,
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing",
+  "topics": ["detection", "reverse engineering"],
+  "families": [],
+  "summary": "Explains the imphash, a fingerprint of the functions a program imports and their order. Shows how it groups related samples, what changes it, and why a match alone doesn't prove a common origin."
+}

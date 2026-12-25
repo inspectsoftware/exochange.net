@@ -1,0 +1,406 @@
+{
+  "slug": "remcos",
+  "aliases": ["Remcos RAT", "Remote Control and Surveillance"],
+  "oneLine": "Remcos lets criminals watch a Windows computer, record typing and take passwords. It is sold as a normal product for remote control.",
+  "firstSeen": {
+    "year": 2016,
+    "sources": ["fortinet-2017", "aryaka-2025"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active and still updated. The security company G DATA found version 7.2.1 Pro in an attack described in May 2026. Spamhaus, which tracks harmful servers, counted 1,717 Remcos control servers (computers that send it orders) in the first half of 2026, down 24% from the half year before, which put it third on its list. The reports used here record no arrest or takedown aimed at Remcos.",
+    "sources": ["gdata-2026", "spamhaus-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "Remcos is a Windows program for controlling a computer from far away. The company Breaking Security sells it as a management tool. The Center for Internet Security says it is used almost exclusively by criminals and other attackers.",
+      "sources": ["cis-2026", "attack"]
+    },
+    {
+      "text": "If it appears on your computer and you did not install it yourself, treat it as a break-in: somebody else may be able to see and control what happens there.",
+      "sources": ["cis-2026", "talos-2018"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake \"prove you are human\" pages on hacked websites. They tell you to open the Windows Run box, a small window that starts programs, paste a hidden command and press Enter. That command installs Remcos.",
+      "sources": ["isc-2026", "cis-2026"]
+    },
+    {
+      "text": "Email attachments that look like orders or price quotes. Reported examples from 2026 include a file named Bestellung (German for order) and Excel files that ask you to turn on macros, which are small programs inside the file.",
+      "sources": ["gdata-2026", "trellix-2026", "levelblue-2026"]
+    },
+    {
+      "text": "Fake Google Drive sign-in pages. ANY.RUN, a service that tests suspicious files, described one in April 2026 that first stole the email password and the one-time code for two-step login. It then offered a \"document\" that installed Remcos.",
+      "sources": ["anyrun-2026"]
+    },
+    {
+      "text": "Changed copies of free programs. The security company LevelBlue described a fake \"prove you are human\" page that brought in an altered copy of the free video editor Shotcut, with one file swapped for a harmful one. It was not the official download.",
+      "sources": ["levelblue-pua-2026"]
+    },
+    {
+      "text": "Fake games on file-sharing sites. The security company AhnLab reported in January 2024 that Remcos was hidden in adult games on South Korean download services.",
+      "sources": ["asec-2024"]
+    },
+    {
+      "text": "Tax season emails. In March 2025 Microsoft saw a small campaign that wrote to accountants in the United States as a new client and later sent a harmful PDF.",
+      "sources": ["microsoft-2025"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It records what you type, so passwords, messages and card numbers can be read by the person in control.",
+      "sources": ["attack", "cis-2026"]
+    },
+    {
+      "text": "The attacker can take pictures of your screen, switch on the webcam and record through the microphone.",
+      "sources": ["attack", "cis-2026"]
+    },
+    {
+      "text": "It can take saved passwords, and it can read and change what you copy and paste.",
+      "sources": ["attack", "levelblue-pua-2026"]
+    },
+    {
+      "text": "Logins and cookies saved in your browser can be deleted. Cookies are the small files that keep you signed in to websites, so you may find yourself signed out.",
+      "sources": ["elastic-2024"]
+    },
+    {
+      "text": "It lets the attacker open, copy, delete and add files, and run programs, as if they were sitting at your computer.",
+      "sources": ["attack", "levelblue-pua-2026"]
+    },
+    {
+      "text": "More malware can follow. In a test infection in March 2026, three more harmful programs arrived within about two and a half hours.",
+      "sources": ["isc-2026-03-24"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Vendor and market",
+      "claims": [
+        {
+          "text": "Fortinet saw it on hacking forums in the second half of 2016 and Aryaka gives July 2016 as its introduction. Listed license prices ran from $58 to $389 in 2017 and from 58 to 389 euros in 2018.",
+          "sources": ["fortinet-2017", "aryaka-2025", "talos-2018"]
+        },
+        {
+          "text": "Talos recorded Breaking Security's position in 2018: it sells only for legitimate use and revokes licenses of users who break its terms. Talos also pointed to a forum thread in which a reseller was unmoved by a user who claimed to control 200 bots.",
+          "sources": ["talos-2018"]
+        },
+        {
+          "text": "Check Point linked Remcos sales in 2023 to VgoStore, a shop that also sold GuLoader under the name TheProtect. Remcos made up almost a quarter of the GuLoader payloads it could identify in 2022 and 2023.",
+          "sources": ["checkpoint-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration",
+      "claims": [
+        {
+          "text": "The settings sit in a PE resource named SETTINGS: a key length byte, the RC4 key, then the encrypted block. Elastic found the same layout in version 4.9.3 Pro that Fortinet had described earlier.",
+          "sources": ["elastic-2024", "talos-2018"]
+        },
+        {
+          "text": "Fortinet counted 57 values in version 5.1.2 Pro, among them C2 entries as host:port:TLS flag, botnet name, mutex, license number, keylog file, certificates and feature switches.",
+          "sources": ["fortinet-2024"]
+        },
+        {
+          "text": "The value delimiter is five bytes, but reports differ on the order: 7C 1F 1E 1E 7C for 4.9.3 at Elastic and 7C 1E 1E 1F 7C for 5.1.2 at Fortinet. A parser should accept both.",
+          "sources": ["elastic-2024", "fortinet-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 protocol",
+      "claims": [
+        {
+          "text": "Fortinet describes each packet as a magic value (0xFF0424), the data size, a command ID, the data and a packet type. ID 0x4B registers the host, 0x01 is the server's heartbeat request and 0x4C the reply with window title and uptime.",
+          "sources": ["fortinet-2024", "aryaka-2025"]
+        },
+        {
+          "text": "Aryaka saw version 6.1.1 Pro request geoplugin[.]net/json.gp to locate the host by its public address and hand the result over under command ID 0x11.",
+          "sources": ["aryaka-2025"]
+        },
+        {
+          "text": "Older versions encrypted network traffic with RC4. LevelBlue notes that builds from June 2026 still use RC4 and carry TLS certificate material in the settings.",
+          "sources": ["talos-2018", "levelblue-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence and privileges",
+      "claims": [
+        {
+          "text": "Install, Run keys and hiding are separate switches. Elastic lists HKCU Run, HKLM Run and HKLM Policies\\Explorer\\Run, with %ProgramData%\\Remcos\\remcos.exe as an example path and read-only, hidden and system attributes.",
+          "sources": ["elastic-2024"]
+        },
+        {
+          "text": "The UAC bypass rewrites the image path in the process environment block to explorer.exe, then uses the elevated CMSTPLUA object through ICMLuaUtil. Another switch sets EnableLUA to 0 with reg.exe.",
+          "sources": ["elastic-2024"]
+        },
+        {
+          "text": "Built-in injection starts iexplore.exe, ieinstal.exe or ielowutil.exe suspended and uses ZwMapViewOfSection, SetThreadContext and ResumeThread.",
+          "sources": ["elastic-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Loaders seen in 2025 and 2026",
+      "claims": [
+        {
+          "text": "SmartApeSG, also called ZPHP: the pasted command fetches an HTA, then a ZIP saved with a .pdf extension. In the CIS case Mega_altpllq.exe side-loads ActionCenterHelper.dll, which decrypts Remcos from autohealth.dat.",
+          "sources": ["isc-2026", "isc-2026-03-24", "cis-2026"]
+        },
+        {
+          "text": "G DATA: Bestellung.CMD calls SyncAppvPublishingServer.vbs to reach PowerShell, pulls files from pCloud, and an AutoIt script injects Donut shellcode with Remcos 7.2.1 Pro into colorcpl.exe.",
+          "sources": ["gdata-2026"]
+        },
+        {
+          "text": "Other chains hollow signed .NET tools: aspnet_compiler.exe after a JavaScript and AES-encrypted PowerShell stage (Trellix), RegSvcs.exe after the fake Google Drive page (ANY.RUN). SHADOW#REACTOR stages text fragments and hands over to MSBuild.exe (Securonix).",
+          "sources": ["trellix-2026", "anyrun-2026", "securonix-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Default style identifiers follow Rmc- plus six characters, for example Rmc-DSGECX and Rmc-J1B78C. The mutex doubles as a registry key name; ANY.RUN saw HKCU\\Software\\Remcos-{ID}.",
+          "sources": ["fortinet-2024", "levelblue-2026", "anyrun-2026"]
+        },
+        {
+          "text": "The CIS case left a scheduled task and a Run value, both named Intel PLLQ Components. The Fortinet sample used TCP port 2404.",
+          "sources": ["cis-2026", "fortinet-2024"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Fake CAPTCHA pages tell visitors to paste a prepared command into the Run box.",
+      "sources": ["isc-2026", "cis-2026"]
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "It is sent as an attachment posing as an order, a quote or an Excel document.",
+      "sources": ["attack", "gdata-2026", "trellix-2026"]
+    },
+    {
+      "id": "T1574.001",
+      "name": "DLL",
+      "use": "Mega_altpllq.exe loads the malicious ActionCenterHelper.dll that decrypts and starts Remcos.",
+      "sources": ["cis-2026"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "Loaders place Remcos inside new aspnet_compiler.exe or RegSvcs.exe processes.",
+      "sources": ["trellix-2026", "anyrun-2026"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "It adds itself to Run keys in HKCU or HKLM so that it starts at logon.",
+      "sources": ["attack", "elastic-2024"]
+    },
+    {
+      "id": "T1548.002",
+      "name": "Bypass User Account Control",
+      "use": "It gets administrator rights without a prompt through the elevated CMSTPLUA COM object.",
+      "sources": ["attack", "elastic-2024"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "It logs keystrokes to a file named in its settings.",
+      "sources": ["attack", "fortinet-2024"]
+    },
+    {
+      "id": "T1125",
+      "name": "Video Capture",
+      "use": "It can open the webcam and take pictures.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1123",
+      "name": "Audio Capture",
+      "use": "It can record from the microphone.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1115",
+      "name": "Clipboard Data",
+      "use": "It reads and changes the contents of the clipboard.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1070",
+      "name": "Indicator Removal",
+      "use": "If the switch for it is on, it deletes saved cookies and logins from the installed browsers when it starts.",
+      "sources": ["attack", "elastic-2024"]
+    },
+    {
+      "id": "T1573.002",
+      "name": "Asymmetric Cryptography",
+      "use": "It can protect its C2 traffic with TLS and certificates from its settings.",
+      "sources": ["attack", "fortinet-2024"]
+    }
+  ],
+  "papers": ["remcos-part-one", "guloader-remcos", "heavens-gate-loader"],
+  "sources": [
+    {
+      "id": "attack",
+      "title": "Remcos, Software S0332",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0332/",
+      "kind": "attack"
+    },
+    {
+      "id": "gdata-2026",
+      "title": "Deceptively Sweet: DonutLoader Reloaded in a modern Remcos RAT Infection",
+      "publisher": "G DATA",
+      "url": "https://blog.gdatasoftware.com/2026/05/38426-donutloader-remcos-rat",
+      "published": "2026-05-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "cis-2026",
+      "title": "ZPHP Campaign Delivering Remcos RAT Impacting SLTTs",
+      "publisher": "Center for Internet Security",
+      "url": "https://www.cisecurity.org/insights/blog/zphp-campaign-delivering-remcos-rat-impacting-sltts",
+      "published": "2026-03-17",
+      "kind": "research"
+    },
+    {
+      "id": "isc-2026",
+      "title": "SmartApeSG campaign uses ClickFix page to push Remcos RAT",
+      "publisher": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary/32796",
+      "published": "2026-03-14",
+      "kind": "research"
+    },
+    {
+      "id": "isc-2026-03-24",
+      "title": "SmartApeSG campaign pushes Remcos RAT, NetSupport RAT, StealC, and Sectop RAT (ArechClient2)",
+      "publisher": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary/32826",
+      "published": "2026-03-25",
+      "kind": "research"
+    },
+    {
+      "id": "levelblue-2026",
+      "title": "AsyncRAT and Remcos Delivered in Multi-Stage Phishing Campaign",
+      "publisher": "LevelBlue SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/asyncrat-and-remcos-delivered-in-multi-stage-phishing-campaign",
+      "published": "2026-07-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "levelblue-pua-2026",
+      "title": "Beware the ClickFix Trap: REMCOS RAT Hiding in \"Helpful\" PUAs",
+      "publisher": "LevelBlue",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/beware-the-clickfix-trap-remcos-rat-hiding-in-helpful-puas",
+      "published": "2026-03-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "anyrun-2026",
+      "title": "Google Cloud Phishing Drops Remcos RAT",
+      "publisher": "ANY.RUN",
+      "url": "https://web.archive.org/web/20260415073230/https://any.run/cybersecurity-blog/phishing-google-drive-remcos/",
+      "published": "2026-04-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "trellix-2026",
+      "title": "Fileless Multi-Stage Remcos RAT: From Phishing to Memory-Resident Execution",
+      "publisher": "Trellix",
+      "url": "https://web.archive.org/web/20261204090423/https://www.trellix.com/blogs/research/fileless-multi-stage-remcos-rat-phishing-to-memory/",
+      "published": "2026-03-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "securonix-2026",
+      "title": "SHADOW#REACTOR: Text-Only Staging, .NET Reactor, and In-Memory Remcos RAT Deployment",
+      "publisher": "Securonix",
+      "url": "https://www.securonix.com/blog/shadowreactor-text-only-staging-net-reactor-and-in-memory-remcos-rat-deployment/",
+      "published": "2026-01-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "aryaka-2025",
+      "title": "Remcos on the Wire: Analyzing Network Artifacts and C2 Command Structures",
+      "publisher": "Aryaka Threat Research Lab",
+      "url": "https://www.aryaka.com/blog/remcos-rat-network-c2-analysis/",
+      "published": "2025-06-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-2025",
+      "title": "Threat actors leverage tax season to deploy tax-themed phishing campaigns",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/04/03/threat-actors-leverage-tax-season-to-deploy-tax-themed-phishing-campaigns/",
+      "published": "2025-04-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet-2024",
+      "title": "New Campaign Uses Remcos RAT to Exploit Victims",
+      "publisher": "Fortinet FortiGuard Labs",
+      "url": "https://www.fortinet.com/blog/threat-research/new-campaign-uses-remcos-rat-to-exploit-victims",
+      "published": "2024-11-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "elastic-2024",
+      "title": "Dissecting REMCOS RAT: An in-depth analysis of a widespread 2024 malware, Part One",
+      "publisher": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/dissecting-remcos-rat-part-one",
+      "published": "2024-04-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "asec-2024",
+      "title": "Remcos RAT Distributed via Webhards",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/60270/",
+      "published": "2024-01-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-2023",
+      "title": "Unveiling the Shadows: The Dark Alliance between GuLoader and Remcos",
+      "publisher": "Check Point Research",
+      "url": "https://web.archive.org/web/20241207151515/https://research.checkpoint.com/2023/unveiling-the-shadows-the-dark-alliance-between-guloader-and-remcos/",
+      "published": "2023-09-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "talos-2018",
+      "title": "Picking Apart Remcos Botnet-In-A-Box",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/picking-apart-remcos/",
+      "published": "2018-08-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet-2017",
+      "title": "REMCOS: A New RAT In The Wild",
+      "publisher": "Fortinet",
+      "url": "https://www.fortinet.com/blog/threat-research/remcos-a-new-rat-in-the-wild-2",
+      "published": "2017-02-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://content.spamhaus.org/d32359a1-1665-4dd8-8cf4-a75d2f66fc1d.pdf",
+      "published": "2026-07-10",
+      "kind": "research"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

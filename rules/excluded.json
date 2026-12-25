@@ -1,0 +1,11 @@
+{
+  "cape/AgentTeslaV4JIT": "Matches code that only exists in the memory of a running program",
+  "cape/CobaltStrikeBeacon": "Credits Elastic, which publishes its own rules under a licence we don't allow",
+  "signature-base/FE_APT_Trojan_PL_PULSEJUMP_1": "Made for scripts on Pulse Secure servers",
+  "signature-base/FE_APT_Trojan_PL_QUIETPULSE": "Made for scripts on Pulse Secure servers",
+  "signature-base/FE_APT_Trojan_PL_RADIALPULSE_1": "Made for scripts on Pulse Secure servers",
+  "signature-base/FE_APT_Trojan_PL_RADIALPULSE_2": "Made for scripts on Pulse Secure servers",
+  "signature-base/FE_APT_Trojan_PL_RADIALPULSE_3": "Made for scripts on Pulse Secure servers",
+  "signature-base/FE_Trojan_SH_ATRIUM_1": "Made for scripts on Pulse Secure servers, and slow on repeated text",
+  "signature-base/gen_suspicious_InPage_dropper": "Neither the rule nor its file names an author"
+}

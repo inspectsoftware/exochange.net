@@ -1,0 +1,376 @@
+{
+  "slug": "njrat",
+  "aliases": ["Bladabindi", "Njw0rm", "LV"],
+  "oneLine": "njRAT lets a stranger watch and control a Windows computer, record typing and take passwords. Some of its commands are made to annoy or scare the owner.",
+  "firstSeen": {
+    "year": 2012,
+    "sources": ["attack", "fidelis-2013"]
+  },
+  "status": {
+    "short": "Old, still active",
+    "text": "Old, but still active. The security company SonicWall wrote in January 2026 that it is among the remote access trojans seen most often, and in September 2026 researchers at Huntress found it in fake Grand Theft Auto VI downloads. Fewer control servers (computers that send it orders) are in use: it left the top 20 of Spamhaus, which counts them, in the second half of 2025 and was not back in the first half of 2026.",
+    "sources": ["sonicwall-2026", "huntress-2026", "spamhaus-2025", "spamhaus-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "njRAT is a remote access trojan for Windows: a hidden program that lets someone else see and use your computer over the internet.",
+      "sources": ["attack", "sonicwall-2026"]
+    },
+    {
+      "text": "It has been around since 2012 and its code has leaked, so many different people make their own versions. A tool with buttons and settings builds the program for them, so they do not have to write any code.",
+      "sources": ["sonicwall-2026", "iss4cf0ng-2026", "taogoldi-2026"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake and cracked games. In September 2026, supposed leaks of Grand Theft Auto VI were spread through search results, gaming forums, social media and torrents, a form of file sharing. One of them installed several copies of njRAT and other malware.",
+      "sources": ["huntress-2026"]
+    },
+    {
+      "text": "File-sharing sites. The security company AhnLab says njRAT is one of the tools typically hidden in games and adult content on South Korean download services.",
+      "sources": ["asec-2026"]
+    },
+    {
+      "text": "Email attachments that look like business documents. A sample from January 2026 was named New Purchase Order and Specifications.exe.",
+      "sources": ["mta-2026", "netresec-2026", "sonicwall-2026"]
+    },
+    {
+      "text": "USB sticks. Some versions copy themselves onto every drive they find. One hid itself on the stick, moved the real files into a folder and left a shortcut, a small file that opens another one.",
+      "sources": ["trendmicro-2018", "taogoldi-2026", "attack"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It records what you type, together with the name of the window you typed in.",
+      "sources": ["attack", "taogoldi-2026"]
+    },
+    {
+      "text": "It takes pictures of your screen and can switch on the webcam.",
+      "sources": ["attack", "fidelis-2013"]
+    },
+    {
+      "text": "Passwords saved in your browser can be stolen as well.",
+      "sources": ["attack", "sonicwall-2026"]
+    },
+    {
+      "text": "The attacker can open, copy, change and delete your files and start programs.",
+      "sources": ["fidelis-2013", "attack"]
+    },
+    {
+      "text": "Some commands are made to annoy or scare: messages on the screen, a talking computer voice, swapped mouse buttons, a blocked keyboard or a monitor that turns off.",
+      "sources": ["taogoldi-2026", "sonicwall-2026"]
+    },
+    {
+      "text": "More malware can follow. In the fake game case, another program in the same package locked or destroyed files without even asking for money to return them.",
+      "sources": ["netresec-2026", "huntress-2026"]
+    },
+    {
+      "text": "It can use your computer to flood other computers with useless traffic.",
+      "sources": ["taogoldi-2026", "sonicwall-2026"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and versions",
+      "claims": [
+        {
+          "text": "ATT&CK lists Njw0rm, LV and Bladabindi as associated names. Microsoft's 2014 case instead treated them as two families: Bladabindi for njRAT and Jenxcus for Njw0rm. Fidelis saw the detection names Backdoor.LV and MSIL/Bladabindi.",
+          "sources": ["attack", "microsoft-2014", "fidelis-2013"]
+        },
+        {
+          "text": "The control software of version 0.5.0 names njq8 as its author. The researcher iss4cf0ng places v0.1.4 in March 2012 and v0.7d in December 2013, and lists later editions such as Lime, Golden and Danger. Some of these carry their own backdoor.",
+          "sources": ["fidelis-2013", "iss4cf0ng-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline",
+      "claims": [
+        {
+          "text": "2013: Fidelis described attacks mostly on government, telecom and energy organizations in or focused on the Middle East, with carrier files posing as password crackers and game cracks.",
+          "sources": ["fidelis-2013"]
+        },
+        {
+          "text": "On June 26, 2014 a US court let Microsoft take over 23 No-IP domains, which it announced on June 30. It had counted more than 7.4 million Bladabindi and Jenxcus detections in 12 months. On July 9 it settled with the operator, accepted that the company was not knowingly involved and admitted outages.",
+          "sources": ["microsoft-2014"]
+        },
+        {
+          "text": "The operator of No-IP put the collateral damage at about four million hostnames, against roughly 2,000 listed malicious names it still found active.",
+          "sources": ["krebs-2014"]
+        },
+        {
+          "text": "2016: Citizen Lab reported njRAT in a campaign against the Syrian opposition by an actor it calls Group5. 2024: Kaspersky described a modified build with a plugin system in BlindEagle espionage in Latin America.",
+          "sources": ["citizenlab-2016", "kaspersky-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration",
+      "claims": [
+        {
+          "text": "Version 0.7d stores host, port, version, mutex and flags as readable UTF-16 strings; only the campaign tag is Base64. A build compiled on April 4, 2026 carried version im523, tag HacKed and an MD5 value that served as mutex, client ID and registry key.",
+          "sources": ["taogoldi-2026"]
+        },
+        {
+          "text": "Flags switch on USB spreading, Startup folder copy, the monitoring thread and protection that calls NtSetInformationProcess to mark the process as critical, so that killing it crashes Windows.",
+          "sources": ["taogoldi-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 protocol",
+      "claims": [
+        {
+          "text": "Version 0.7d sends plain text over raw TCP: decimal length, a null byte, the command, then arguments split by |'|'|. The check-in starts with ll (lv in version 0.5) and holds client ID, host, user, operating system, camera count and active window. Several fields are Base64.",
+          "sources": ["taogoldi-2026", "fidelis-2013"]
+        },
+        {
+          "text": "The separator is adjustable. Netresec met |Ghost| in 2026 and Y262SUCZ4UJJ in 2025, so a rule for |'|'| alone misses builds.",
+          "sources": ["netresec-2026", "netresec-2025"]
+        },
+        {
+          "text": "Useful commands to look for: CAP (screenshot), kl (keylog), inv and ret (plugins), rn (download and run), up (update), un (uninstall), prof (registry), udp and udpstp (flood with 4,096-byte packets).",
+          "sources": ["taogoldi-2026", "sonicwall-2026", "netresec-2026"]
+        },
+        {
+          "text": "TCP 1177 and 5552 are the well-known ports, but recent builds used 443 without TLS and 7492. Dynamic DNS names and tunnels such as portmap[.]host appear in several reports.",
+          "sources": ["netresec-2025", "netresec-2026", "taogoldi-2026", "sonicwall-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Host behavior and detection",
+      "claims": [
+        {
+          "text": "The keylogger polls GetAsyncKeyState, trims its buffer to 20 KB and saves it in HKCU\\Software\\<mutex>, next to cached plugins that are loaded as .NET assemblies.",
+          "sources": ["taogoldi-2026"]
+        },
+        {
+          "text": "Every 200 ms a thread checks whether the front window belongs to Task Manager, Process Hacker or Process Explorer and interferes with it. The program adds itself to the firewall with netsh firewall add allowedprogram.",
+          "sources": ["taogoldi-2026"]
+        },
+        {
+          "text": "The pas command downloads a separate password stealer from Dropbox, so the browser theft may be missing from a static look at the main file.",
+          "sources": ["taogoldi-2026", "sonicwall-2026"]
+        },
+        {
+          "text": "Trend Micro's fileless variant kept a Base64 program in the value Valuex under HKCU\\Software and started it through a Run value named AdobeMX that called PowerShell.",
+          "sources": ["trendmicro-2018"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1091",
+      "name": "Replication Through Removable Media",
+      "use": "Some builds copy themselves to removable drives and plant a shortcut or an autorun.inf file.",
+      "sources": ["attack", "trendmicro-2018", "taogoldi-2026"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "It writes Run values in HKCU or HKLM and can place a copy in the Startup folder.",
+      "sources": ["attack", "sonicwall-2026"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "A polling loop records keystrokes with time and window title and keeps them in the registry.",
+      "sources": ["attack", "taogoldi-2026"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "The CAP command returns a JPEG of the victim's screen.",
+      "sources": ["attack", "sonicwall-2026"]
+    },
+    {
+      "id": "T1125",
+      "name": "Video Capture",
+      "use": "It can access the victim's webcam and reports at check-in whether one is present.",
+      "sources": ["attack", "sonicwall-2026"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "A module or a downloaded helper collects passwords saved in browsers.",
+      "sources": ["attack", "sonicwall-2026"]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "use": "Fields in its C2 traffic are encoded with Base64.",
+      "sources": ["attack", "fidelis-2013"]
+    },
+    {
+      "id": "T1571",
+      "name": "Non-Standard Port",
+      "use": "C2 traffic often uses TCP port 1177 or another unusual port.",
+      "sources": ["attack", "fidelis-2013"]
+    },
+    {
+      "id": "T1686.003",
+      "name": "Windows Host Firewall",
+      "use": "It uses netsh to add a firewall exception for its own program.",
+      "sources": ["attack", "taogoldi-2026"]
+    },
+    {
+      "id": "T1112",
+      "name": "Modify Registry",
+      "use": "It stores plugins and keylogs in the registry and can disable Task Manager, the command prompt and the registry editor there.",
+      "sources": ["attack", "sonicwall-2026", "taogoldi-2026"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "The rn and inv commands deliver further programs and plugins; a 2026 case delivered MassLogger this way.",
+      "sources": ["attack", "netresec-2026"]
+    }
+  ],
+  "papers": [
+    "group5-syria",
+    "bladabindi-autoit-worm",
+    "blindeagle-latin-america",
+    "schrodingers-rat"
+  ],
+  "sources": [
+    {
+      "id": "attack",
+      "title": "njRAT, Software S0385",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0385/",
+      "kind": "attack"
+    },
+    {
+      "id": "huntress-2026",
+      "title": "Grand Theft Auto VI hype leads to malware",
+      "publisher": "Huntress",
+      "url": "https://web.archive.org/web/20261218114252/https://www.huntress.com/blog/fake-gta6-download-malware-analysis",
+      "published": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "taogoldi-2026",
+      "title": "njRAT v0.7d 'HacKed' Campaign: Config Extraction, C2 Protocol, and Full Capability Mapping",
+      "publisher": "Tao Goldi",
+      "url": "https://web.archive.org/web/20261024163018/https://taogoldi.github.io/reverse-engineer/blog/njrat-im523-hacked-campaign/",
+      "published": "2026-04-07",
+      "kind": "research"
+    },
+    {
+      "id": "iss4cf0ng-2026",
+      "title": "The njRAT Family",
+      "publisher": "iss4cf0ng",
+      "url": "https://iss4cf0ng.github.io/TheNjRatFamily/",
+      "published": "2026-03",
+      "kind": "research"
+    },
+    {
+      "id": "netresec-2026",
+      "title": "njRAT runs MassLogger",
+      "publisher": "Netresec",
+      "url": "https://www.netresec.com/?page=Blog&month=2026-02&post=njRAT-runs-MassLogger",
+      "published": "2026-02-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "sonicwall-2026",
+      "title": "njRAT: A Persistent Commodity Threat in the Modern Landscape",
+      "publisher": "SonicWall",
+      "url": "https://www.sonicwall.com/blog/njrat-a-persistent-commodity-threat-in-the-modern-landscape",
+      "published": "2026-01-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "spamhaus-2025",
+      "title": "Botnet Threat Update July to December 2025",
+      "publisher": "Spamhaus",
+      "url": "https://content.spamhaus.org/30bc0262-14ee-42d9-93bb-31985ef89497.pdf",
+      "published": "2026-01-12",
+      "kind": "research"
+    },
+    {
+      "id": "asec-2026",
+      "title": "xRAT (QuasarRAT) Malware Being Distributed Through Webhard (Adult Games)",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/91930/",
+      "published": "2026-01-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "netresec-2025",
+      "title": "Decoding njRAT traffic with NetworkMiner",
+      "publisher": "Netresec",
+      "url": "https://www.netresec.com/?page=Blog&month=2025-04&post=Decoding-njRAT-traffic-with-NetworkMiner",
+      "published": "2025-04-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "kaspersky-2024",
+      "title": "BlindEagle flying high in Latin America",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/blindeagle-apt/113414/",
+      "published": "2024-08-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "trendmicro-2018",
+      "title": "AutoIt-Compiled Worm Sends Fileless BLADABINDI/njRAT",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/18/k/autoit-compiled-worm-affecting-removable-media-delivers-fileless-version-of-bladabindi-njrat-backdoor.html",
+      "published": "2018-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "citizenlab-2016",
+      "title": "Group5: Syria and the Iranian Connection",
+      "publisher": "The Citizen Lab",
+      "url": "https://citizenlab.ca/research/group5-syria/",
+      "published": "2016-08-02",
+      "kind": "research"
+    },
+    {
+      "id": "krebs-2014",
+      "title": "Microsoft Darkens 4MM Sites in Malware Fight",
+      "publisher": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2014/07/microsoft-darkens-4mm-sites-in-malware-fight/",
+      "published": "2014-07-01",
+      "kind": "press"
+    },
+    {
+      "id": "microsoft-2014",
+      "title": "Microsoft takes on global cybercrime epidemic in tenth malware disruption",
+      "publisher": "Microsoft",
+      "url": "https://web.archive.org/web/20150111054722/http://blogs.microsoft.com/blog/2014/06/30/microsoft-takes-on-global-cybercrime-epidemic-in-tenth-malware-disruption/",
+      "published": "2014-06-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "fidelis-2013",
+      "title": "Fidelis Threat Advisory #1009: \"njRAT\" Uncovered",
+      "publisher": "Fidelis Cybersecurity Solutions",
+      "url": "https://web.archive.org/web/20201220070243/https://www.threatminer.org/_reports/2013/fta-1009---njrat-uncovered-1.pdf",
+      "published": "2013-06-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://content.spamhaus.org/d32359a1-1665-4dd8-8cf4-a75d2f66fc1d.pdf",
+      "published": "2026-07-10",
+      "kind": "research"
+    },
+    {
+      "id": "mta-2026",
+      "title": "2026-01-29: njRAT infection with MassLogger",
+      "publisher": "Malware-Traffic-Analysis.net",
+      "url": "https://malware-traffic-analysis.net/2026/01/29/index.html",
+      "published": "2026-01-29",
+      "kind": "research"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

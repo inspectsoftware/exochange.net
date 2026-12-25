@@ -1,0 +1,71 @@
+---
+import { families, guides, papers } from "../knowledge/library.ts";
+import { byYear } from "../knowledge/paper-index.ts";
+import FamilyColumns from "../layouts/FamilyColumns.astro";
+import Page from "../layouts/Page.astro";
+import SituationTitles from "../layouts/SituationTitles.astro";
+
+const NEWEST_PAPERS = 6;
+const newest = byYear(papers)
+  .flatMap(({ papers: ofYear }) => ofYear)
+  .slice(0, NEWEST_PAPERS);
+---
+
+<Page
+  title="Is this file malware?"
+  description="Check a file for malware in your browser. The file never leaves your device."
+>
+  <div id="scanner">
+    <section class="desk">
+      <h1>Is this file malware?</h1>
+      <p class="lead no-scanner">The scanner is loading. If this text stays here, your browser is too old or part of the page didn't load. Reload the page, or open it in an up-to-date Chrome, Edge, Firefox or Safari.</p>
+      <noscript><p class="lead">The scanner runs inside your browser, so it needs JavaScript. Turn it on and reload this page. Everything below works without it.</p></noscript>
+    </section>
+  </div>
+  {
+    families.length > 0 && (
+      <section class="band">
+        <div class="halves opening">
+          <h2 class="big">Malware, by what it does to you</h2>
+          <p class="lead">
+            {families.length} families, each on one page: how it gets in, what it takes, what to do now, and the source for every claim. <a href="/families/">See them all in one table</a>.
+          </p>
+        </div>
+        <FamilyColumns />
+      </section>
+    )
+  }
+  {
+    guides.length > 0 && (
+      <section class="band raised entries">
+        <h2>My computer may be infected. What now?</h2>
+        <SituationTitles />
+      </section>
+    )
+  }
+  <section class="band surface halves">
+    <div class="stack">
+      <h2>How much can you trust the answer?</h2>
+      <p>The scanner looks for things known malware contains and does. It can miss new malware, and now and then it warns about a file that does no harm. It never runs your file.</p>
+      <p><a href="/how-it-works/">What the four answers mean, and what we can't see</a></p>
+      <p><a href="/privacy/">What leaves your device</a></p>
+      <p><a href="/disputes/">Dispute a result</a></p>
+    </div>
+    {
+      newest.length > 0 && (
+        <div class="stack">
+          <h2>Read the research</h2>
+          <ul class="plain short-papers">
+            {newest.map(({ id, title, publisher, year }) => (
+              <li><a href={`/papers/#paper-${id}`}>{title}</a> <span class="aside">{publisher}, {year}</span></li>
+            ))}
+          </ul>
+          <p><a href="/papers/">All {papers.length} papers and reports</a></p>
+        </div>
+      )
+    }
+  </section>
+  <script>
+    import "../scanner/start.ts";
+  </script>
+</Page>

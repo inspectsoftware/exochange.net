@@ -1,0 +1,11 @@
+{
+  "id": "lumma-eset-disruption",
+  "title": "ESET takes part in global operation to disrupt Lumma Stealer",
+  "authors": ["Jakub Tomanek"],
+  "publisher": "ESET Research",
+  "year": 2025,
+  "url": "https://www.eset.com/blog/en/research/eset-takes-part-global-operation-disrupt-lumma-stealer/",
+  "topics": ["stealer", "takedown", "reverse engineering"],
+  "families": ["lumma"],
+  "summary": "Shows how automated processing of tens of thousands of Lumma samples produced server lists and affiliate identifiers for the May 2025 takedown. Follows how the malware's encryption, protocol and dead drops changed over time."
+}

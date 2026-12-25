@@ -1,0 +1,375 @@
+{
+  "slug": "agent-tesla",
+  "aliases": ["AgentTesla", "AgenTesla", "Negasteal", "OriginLogger"],
+  "oneLine": "Agent Tesla copies the passwords saved on a Windows computer and can record what you type. It arrives in fake business emails.",
+  "firstSeen": {
+    "year": 2014,
+    "sources": ["cisa", "attack", "vb2024"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active, and still sent to many inboxes. On September 21, 2026 Microsoft saw one campaign aimed at more than 56,000 users in over 8,100 organizations. The developers had announced on July 1, 2024 that they were quitting.",
+    "sources": ["microsoft-2026", "vb2024"]
+  },
+  "whatItIs": [
+    {
+      "text": "Agent Tesla is a password stealer for Windows. It copies saved logins and can also record what you type, what you copy and what is on your screen.",
+      "sources": ["cisa", "sophos"]
+    },
+    {
+      "text": "It was first given away for free in 2014 and soon sold online as a monitoring tool. In 2018 the reporter Brian Krebs wrote that it had more than 6,300 customers and cost between $15 and $69.",
+      "sources": ["krebs", "vb2024", "cisa"]
+    },
+    {
+      "text": "The original shop closed in March 2019 and sent its customers to a follow-up called OriginLogger, which is built on the same code. The security researchers of Unit 42 noted in 2022 that most tools made to find Agent Tesla also react to OriginLogger, so both are often reported under the old name.",
+      "sources": ["unit42-originlogger"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "It usually comes as an email attachment. Typical messages are about a purchase order, a payment, a price request or a payroll list.",
+      "sources": ["cisa", "microsoft-2026", "fortinet-2026", "unit42-chain"]
+    },
+    {
+      "text": "The attachment is often a compressed file (a package that holds other files), such as a RAR. Inside is a program or a script, which is a small program written as text. Opening it starts the infection. In the campaign of September 2026 its name had two endings, such as .pdf.js or .xml.exe, so that it looked like a document at first glance.",
+      "sources": ["microsoft-2026", "fortinet-2026", "unit42-chain"]
+    },
+    {
+      "text": "The sender can look right. The security company Sophos found that these emails often come from real mailboxes that were taken over, and the campaign of September 2026 passed the usual technical checks of the sender address.",
+      "sources": ["sophos", "microsoft-2026"]
+    },
+    {
+      "text": "Some messages copy a running conversation. In a case that the security company KnowBe4 described in August 2026, the email looked like a forwarded thread about bank transfers in the name of a bank in the Philippines.",
+      "sources": ["knowbe4-2026"]
+    },
+    {
+      "text": "Other waves used Office documents that attack security flaws from 2017. This is a risk mainly for Office versions that never got their updates.",
+      "sources": ["attack"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies logins saved in browsers, email programs, file transfer tools and VPN programs, which make a private connection to another network, such as the one at work.",
+      "sources": ["sophos", "cisa"]
+    },
+    {
+      "text": "From the browser it also takes cookies, the small files that keep you signed in to websites.",
+      "sources": ["fortinet-2026", "sophos"]
+    },
+    {
+      "text": "If the sender turned these options on, it records every key you press, reads what you copy and takes pictures of your screen at regular intervals.",
+      "sources": ["sophos"]
+    },
+    {
+      "text": "Contacts from your email program can be taken as well. A version from 2020 also collected the names and passwords of saved Wi-Fi networks.",
+      "sources": ["knowbe4-2026", "malwarebytes"]
+    },
+    {
+      "text": "The stolen data leaves quickly, most often as an ordinary email to the attacker. In a sample that KnowBe4 described in August 2026, the logins were gone within seconds of starting it.",
+      "sources": ["unit42-originlogger", "sophos", "knowbe4-2026"]
+    },
+    {
+      "text": "Removing the program does not undo the theft. KnowBe4 advises changing every password that could be reached from the infected computer.",
+      "sources": ["knowbe4-2026"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and lineage",
+      "claims": [
+        {
+          "text": "Agent Tesla closed on March 4, 2019 citing legal trouble, and its Discord post recommended OriginLogger. Unit 42 calls OriginLogger a variant and found public analyses that were labeled AgentTeslav3 but describe OriginLogger.",
+          "sources": ["unit42-originlogger"]
+        },
+        {
+          "text": "Malwation dates OriginLogger 1.0.0.0 to August 29, 2018, says the same developers built it on the code of Agent Tesla v2 and lists AgentTeslav3, Negasteal and ZPAQ as other names. Its slides show a retirement post of July 1, 2024.",
+          "sources": ["vb2024"]
+        },
+        {
+          "text": "Version numbers are used loosely. Sophos described v2 and v3 in 2021, and KnowBe4 calls the sample in its August 2026 report v4. Malwation shows a real Agent Tesla builder from 2018 numbered 3.2.9.0 and notes that it is not the later so-called AgentTeslav3.",
+          "sources": ["sophos", "knowbe4-2026", "vb2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Delivery chains in 2025 and 2026",
+      "claims": [
+        {
+          "text": "Microsoft, September 2026: a RAR archive with a Spanish order name ending in .pdf.uu holds a .pdf.js downloader, which fetches Lincoln.ps1 from Firebase Storage. The payroll variant, a RAR named .xml.001, contains the .xml.exe payload directly.",
+          "sources": ["microsoft-2026"]
+        },
+        {
+          "text": "Of that campaign's messages 63% used the purchase order and 37% the payroll theme. Colombia received 15% of them, the United States and Mexico 12% each, Chile 11% and Spain 8%. SPF, DKIM and DMARC all passed.",
+          "sources": ["microsoft-2026"]
+        },
+        {
+          "text": "Fortinet, February 2026: PO0172.rar holds a JSE file that downloads an encrypted PowerShell script from a public file host. AES-CBC decryption happens in memory, and the payload replaces the code of Aspnet_compiler.exe.",
+          "sources": ["fortinet-2026"]
+        },
+        {
+          "text": "KnowBe4, August 2026: a 6.94 MB JScript file padded with emoji characters drops a program and a fake .ttf font that holds the encoded payload. Donut shellcode then loads the final .NET binary from memory, so that file never reaches the disk.",
+          "sources": ["knowbe4-2026"]
+        },
+        {
+          "text": "Unit 42 described a chain from December 2024 that starts with a JSE file in a 7z archive and splits into a .NET or an AutoIt dropper. The AutoIt branch injects into RegSvcs and loads an Agent Tesla variant packed with .NET Reactor.",
+          "sources": ["unit42-chain"]
+        }
+      ]
+    },
+    {
+      "heading": "Exfiltration channels",
+      "claims": [
+        {
+          "text": "OriginLogger can send data by SMTP, by FTP, to a web panel or to a Telegram bot. In 2022 Unit 42 extracted 1,917 configurations and found SMTP settings in 1,909 samples and Telegram settings in 1,732, with 181 different bots.",
+          "sources": ["unit42-originlogger"]
+        },
+        {
+          "text": "In the versions Sophos studied in 2021, only the HTTP channel encrypts its content, with Triple DES, and only it can receive an uninstall command. Version 3 can route it through a Tor client that it downloads.",
+          "sources": ["sophos"]
+        },
+        {
+          "text": "Mail and FTP credentials sit in the binary. KnowBe4 could read them without running the sample, and its files are named by type: PW_ for passwords, KL_ for keystrokes, SC_ for screenshots and Contacts_ for address books.",
+          "sources": ["knowbe4-2026", "sophos"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and builder",
+      "claims": [
+        {
+          "text": "OriginLogger joins all strings into one byte array and carves values out by offset and length. Each byte is XORed with its index and with 170, which let Unit 42 script the extraction for many samples.",
+          "sources": ["unit42-originlogger"]
+        },
+        {
+          "text": "Features are fixed when the sample is built. Keylogging, screenshots, clipboard capture, persistence and Tor are separate switches; in KnowBe4's sample the code for them was present but turned off.",
+          "sources": ["sophos", "knowbe4-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Collection targets",
+      "claims": [
+        {
+          "text": "The sample in KnowBe4's August 2026 report has 21 harvesting modules. They cover 27 Chromium-based and 13 Mozilla-based browsers, Outlook, Foxmail, Discord tokens, Thunderbird contacts and the Windows Credential Manager.",
+          "sources": ["knowbe4-2026"]
+        },
+        {
+          "text": "The keylogger installs a WH_KEYBOARD_LL hook with SetWindowsHookEx and records window titles. The clipboard logger registers through SetClipboardViewer.",
+          "sources": ["knowbe4-2026"]
+        },
+        {
+          "text": "The Wi-Fi module of 2020 lists profiles with netsh wlan show profile and then reads each password by adding key=clear.",
+          "sources": ["malwarebytes"]
+        }
+      ]
+    },
+    {
+      "heading": "Evasion and persistence",
+      "claims": [
+        {
+          "text": "The .NET downloader studied by Sophos overwrites the first 8 bytes of AmsiScanBuffer so that it always returns the error 0x80070057. This blinds AMSI for every later stage in that process.",
+          "sources": ["sophos"]
+        },
+        {
+          "text": "Recent samples query WMI for VMware, VirtualBox and Hyper-V and look for the DLLs snxhk.dll, SbieDll.dll and cmdvrt32.dll. KnowBe4's sample also asks ip-api[.]com whether the address belongs to a hosting provider and quits if so.",
+          "sources": ["fortinet-2026", "knowbe4-2026"]
+        },
+        {
+          "text": "When persistence is on, it copies itself to a folder marked hidden and system and adds a value under Software\\Microsoft\\Windows\\CurrentVersion\\Run. KnowBe4's sample holds the same option for a folder with a random-looking name under %APPDATA%.",
+          "sources": ["sophos", "knowbe4-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "These chains leave three things to look for: script files that start PowerShell, aspnet_compiler.exe or RegSvcs.exe with network traffic, and mail or FTP connections from programs that are not mail or FTP clients.",
+          "sources": ["fortinet-2026", "unit42-chain", "knowbe4-2026"]
+        },
+        {
+          "text": "KnowBe4's binary claims to be Python 3.11.3 (64-bit) in its metadata but is a 32-bit .NET 4.0 file protected with ConfuserEx. That contradiction is easy to test for.",
+          "sources": ["knowbe4-2026"]
+        },
+        {
+          "text": "Shared loaders make attribution by the first stage unreliable. The same PowerShell loader has been seen with XLoader, AsyncRAT, VIP Keylogger and Agent Tesla.",
+          "sources": ["d01a"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "Mail about orders, payments or payroll carries a RAR, 7z or similar archive with the first stage.",
+      "sources": ["microsoft-2026", "unit42-chain", "attack"]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "The victim has to open a script or program with a double extension such as .pdf.js or .xml.exe.",
+      "sources": ["microsoft-2026", "attack"]
+    },
+    {
+      "id": "T1059.007",
+      "name": "JavaScript",
+      "use": "Obfuscated JS or JSE files run by Windows act as the first downloader or dropper.",
+      "sources": ["fortinet-2026", "knowbe4-2026"]
+    },
+    {
+      "id": "T1059.001",
+      "name": "PowerShell",
+      "use": "A script downloads PowerShell code. In Fortinet's case that code decrypts the next stage and runs it in memory.",
+      "sources": ["fortinet-2026", "microsoft-2026"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "The payload replaces the code of a suspended Aspnet_compiler.exe process.",
+      "sources": ["fortinet-2026", "attack"]
+    },
+    {
+      "id": "T1620",
+      "name": "Reflective Code Loading",
+      "use": "Donut shellcode or a PowerShell stage loads the .NET payload straight from memory.",
+      "sources": ["knowbe4-2026", "fortinet-2026"]
+    },
+    {
+      "id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "use": "It checks the hardware maker through WMI, sandbox DLLs, recent user input and the type of internet address.",
+      "sources": ["fortinet-2026", "sophos", "knowbe4-2026", "attack"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "Saved logins are read from dozens of Chromium-based and Mozilla-based browsers.",
+      "sources": ["knowbe4-2026", "attack"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "An optional low-level keyboard hook records keystrokes, which are uploaded on a timer.",
+      "sources": ["knowbe4-2026", "sophos", "attack"]
+    },
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "use": "Stolen data is sent over SMTP or FTP with credentials that are stored in the binary.",
+      "sources": ["unit42-originlogger", "knowbe4-2026", "attack"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "If persistence is enabled, a Run key value starts the copied program at each sign-in.",
+      "sources": ["sophos", "attack"]
+    },
+    {
+      "id": "T1016.002",
+      "name": "Wi-Fi Discovery",
+      "use": "A variant from 2020 calls netsh to list saved wireless networks and their passwords.",
+      "sources": ["malwarebytes", "attack"]
+    }
+  ],
+  "papers": ["originlogger", "agent-tesla-amps-up"],
+  "sources": [
+    {
+      "id": "microsoft-2026",
+      "title": "Email threat landscape: Q3 2026 trends and insights",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/",
+      "published": "2026-11-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "d01a",
+      "title": "The road to Xloader",
+      "publisher": "d01a (Mohamed Adel)",
+      "url": "https://d01a.github.io/xloader/",
+      "published": "2026-09-05",
+      "kind": "research"
+    },
+    {
+      "id": "knowbe4-2026",
+      "title": "Anatomy of an Agent Tesla BEC Attack: From Inbox to In-Memory Infostealer",
+      "publisher": "KnowBe4",
+      "url": "https://blog.knowbe4.com/anatomy-agent-tesla-bec-attack-in-memory-infostealer",
+      "published": "2026-08-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet-2026",
+      "title": "Unmasking Agent Tesla: A Deep Dive into a Multi-Stage Campaign",
+      "publisher": "Fortinet FortiGuard Labs",
+      "url": "https://www.fortinet.com/blog/threat-research/unmasking-agent-tesla-deep-dive-into-multi-stage-campaign",
+      "published": "2026-02-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42-chain",
+      "title": "Cascading Shadows: An Attack Chain Approach to Avoid Detection and Complicate Analysis",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/phishing-campaign-with-complex-attack-chain/",
+      "published": "2025-04-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "vb2024",
+      "title": "Origins of a logger - Agent Tesla (slides)",
+      "publisher": "Malwation, Virus Bulletin 2024",
+      "url": "https://virusbulletin.com/uploads/pdf/conference/vb2024/slides/Slides-Origins-of-a-logger-Agent-Tesla.pdf",
+      "published": "2024",
+      "kind": "research"
+    },
+    {
+      "id": "unit42-originlogger",
+      "title": "OriginLogger: A Look at Agent Tesla's Successor",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/originlogger/",
+      "published": "2022-09-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "cisa",
+      "title": "2021 Top Malware Strains (AA22-216A)",
+      "publisher": "CISA and ACSC",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-216a",
+      "published": "2022-08-04",
+      "kind": "government"
+    },
+    {
+      "id": "sophos",
+      "title": "Agent Tesla amps up information stealing attacks",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/agent-tesla-amps-up-information-stealing-attacks",
+      "published": "2021-02-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "malwarebytes",
+      "title": "New AgentTesla variant steals WiFi credentials",
+      "publisher": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/news/2020/04/new-agenttesla-variant-steals-wifi-credentials",
+      "published": "2020-04-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "krebs",
+      "title": "Who Is Agent Tesla?",
+      "publisher": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2018/10/who-is-agent-tesla/",
+      "published": "2018-10-22",
+      "kind": "press"
+    },
+    {
+      "id": "attack",
+      "title": "Agent Tesla (S0331)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0331/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

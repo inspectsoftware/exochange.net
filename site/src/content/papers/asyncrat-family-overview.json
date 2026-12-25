@@ -1,0 +1,11 @@
+{
+  "id": "asyncrat-family-overview",
+  "title": "AsyncRAT Family Threat Overview",
+  "authors": ["Aidan Holland"],
+  "publisher": "Censys",
+  "year": 2026,
+  "url": "https://censys.com/blog/asyncrat-family-threat-overview/",
+  "topics": ["remote access", "detection"],
+  "families": ["asyncrat", "dcrat"],
+  "summary": "Maps roughly 40 named AsyncRAT variants and confirms live servers for 13 of them. Argues that inherited certificate fields are the strongest network sign of the whole family."
+}

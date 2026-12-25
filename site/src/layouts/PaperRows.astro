@@ -1,0 +1,30 @@
+---
+import { families as knownFamilies } from "../../../shared/families.ts";
+import { topicName, topicSlug } from "../knowledge/paper-index.ts";
+import type { Paper } from "../knowledge/schema.ts";
+import Authors from "./Authors.astro";
+
+type Props = { papers: Paper[]; dated?: boolean };
+const { papers, dated = false } = Astro.props;
+---
+
+{
+  papers.map((paper) => (
+    <article class="paper" id={`paper-${paper.id}`}>
+      <div class="paper-what">
+        <h3>
+          <a href={paper.url} rel="noreferrer" hreflang={paper.language}>{paper.title}</a>
+        </h3>
+        <p>{paper.summary}</p>
+      </div>
+      <div class="paper-who">
+        {paper.authors.join() !== paper.publisher && <Authors authors={paper.authors} />}
+        <p>{paper.publisher}{dated && <>, <time datetime={String(paper.year)}>{paper.year}</time></>}</p>
+        <ul class="plain inline">
+          {paper.topics.map((topic) => <li><a href={`/papers/topic/${topicSlug(topic)}/`}>{topicName(topic)}</a></li>)}
+          {paper.families.map((slug) => <li><a href={`/papers/family/${slug}/`}>{knownFamilies[slug].name}</a></li>)}
+        </ul>
+      </div>
+    </article>
+  ))
+}

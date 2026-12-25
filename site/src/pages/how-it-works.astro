@@ -1,0 +1,198 @@
+---
+import { measuredResults } from "../knowledge/results.ts";
+import Page from "../layouts/Page.astro";
+
+const answers = [
+  {
+    level: "malicious",
+    name: "Malicious",
+    meaning: "There is strong evidence that this file is malware.",
+    fires:
+      "A rule written for one known malware family matches the file or something inside it, or YARAify reports such a match for exactly this file.",
+  },
+  {
+    level: "suspicious",
+    name: "Suspicious",
+    meaning: "The file does something malware often does, or an antivirus has flagged it before.",
+    fires:
+      "One strong sign is enough, or three weak ones together. Honest programs can look like this too, so it's a warning and not a proof.",
+  },
+  {
+    level: "no-known-threats",
+    name: "No known threats found",
+    meaning:
+      "We looked inside the file and found nothing that points to malware. That doesn't prove it is safe.",
+    fires:
+      "New malware can give the same answer, because no list and no rule knows it yet. If the file came as a surprise, leave it closed.",
+  },
+  {
+    level: "not-analyzed",
+    name: "Couldn't analyze",
+    meaning: "We couldn't look inside the file, or only into part of it.",
+    fires:
+      "The type isn't supported, it's locked with a password, it's too big, or a check stopped early. We say so and don't guess.",
+  },
+];
+
+const strongSigns = [
+  "A more general malware rule matches.",
+  "The ClamAV antivirus has detected this exact file as malware.",
+  "A program or script pretends to be a document or a picture, or hides its real file type in its name.",
+  "A macro, a small program inside an Office file, runs by itself and starts or downloads something.",
+  "An Office file loads parts of itself from somewhere else when you open it.",
+  "An Office file has a program tucked inside.",
+  "A PDF starts a program or a script when you open it, or has a program tucked inside.",
+  "A script unpacks hidden code and runs it, or downloads something and runs it.",
+  "The file carries a digital signature that doesn't match its contents.",
+];
+
+const weakSigns = [
+  "The contents are squeezed or scrambled, which is called packing.",
+  "Nobody has signed it.",
+  "It can place its own code into other running programs.",
+  "It mentions the places where browsers keep passwords or where crypto wallets live.",
+  "It checks whether somebody is studying it.",
+];
+
+const limits = [
+  {
+    heading: "It never runs the file",
+    text: "Security labs run suspicious files on a sealed-off test computer, called a sandbox, and watch what happens. A web page can't do that. We see what is in the file, not everything it would do.",
+  },
+  {
+    heading: "Packed malware",
+    text: "Malware is often packed, so its real code only appears once it runs. We can tell that a file is packed, but often not what is inside. Many honest programs are packed too.",
+  },
+  {
+    heading: "Macros that show a false text",
+    text: "Office stores a macro twice: as text you can read, and in a compiled form that Office can run. Attackers can swap the text for something harmless. We also run our rules over the raw macro data, but the text we show you may not be what runs.",
+  },
+  {
+    heading: "Archives",
+    text: "We can't look inside ZIP, RAR, 7z, ISO and MSI files. We only compare their outside with our rules and look up their fingerprint. Unpack them and check the files inside, without opening those files.",
+  },
+  {
+    heading: "Windows files that look unsigned",
+    text: "Windows signs many of its own files in a separate list, called a catalog, and not in the file itself. We can't see that list, so even Notepad looks unsigned here.",
+  },
+  {
+    heading: "Signatures are not a promise",
+    text: "We can check that a signature matches the file. We can't check whether it was withdrawn or whether Windows trusts the signer, and criminals steal signing certificates. That is why a signature never improves an answer.",
+  },
+  {
+    heading: "Size and time",
+    text: "We look inside files of up to 100 MB on a computer, and up to 32 MB on phones and on computers with little memory. Bigger files, up to 2 GB, only get a lookup. We stop when loading the scanner or checking the file takes more than 60 seconds.",
+  },
+  {
+    heading: "Other kinds of files",
+    text: "We look inside Windows programs, scripts, Office files and PDFs. We can't look inside programs for Mac, Linux and phones, RTF documents, saved web pages or Windows shortcuts. We only compare their outside with our rules and look up their fingerprint. If a document holds a file of a type we can't look inside, the answer is \"Couldn't analyze\", unless we find a warning sign.",
+  },
+  {
+    heading: "It is not an antivirus",
+    text: "It checks one file when you ask. It doesn't watch your computer and it can't remove anything. Keep your antivirus on.",
+  },
+];
+---
+
+<Page
+  title="How it works"
+  description="What the four answers mean, how the scanner reaches them, and what it can't see."
+>
+  <div class="head">
+    <h1>How it works</h1>
+    <div class="halves">
+      <p class="lead">The scanner reads your file inside your browser and compares it with what is known about malware. It never runs the file and never uploads it.</p>
+      <p>You always get one of four answers, with the reasons and what to do next. Fixed rules decide which one, in the same order every time. All explanations are written in advance; no chatbot makes them up.</p>
+    </div>
+  </div>
+  <section aria-labelledby="answers">
+    <h2 class="visually-hidden" id="answers">The four answers</h2>
+    {
+      answers.map(({ level, name, meaning, fires }) => (
+        <div class="answer halves" data-level={level}>
+          <h3 class="big">{name}</h3>
+          <div class="stack">
+            <p class="lead">{meaning}</p>
+            <p>{fires}</p>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+  <section class="band entries">
+    <div class="halves opening">
+      <h2 class="big">How an answer is reached</h2>
+      <p class="lead">The scanner goes through these in order. The first one that fits decides.</p>
+    </div>
+    <div class="quarters">
+      <h3>First, a match with known malware</h3>
+      <p class="body">
+        The answer is Malicious. There is one exception: when CIRCL, a list of published software, knows the file and only a rule speaks against it, the rule is probably wrong. Then the answer is Suspicious, and we say that our sources disagree.
+      </p>
+    </div>
+    <div class="quarters">
+      <h3>Then, one strong sign</h3>
+      <div class="body stack">
+        <p>Any of these makes the answer Suspicious:</p>
+        <ul>{strongSigns.map((sign) => <li>{sign}</li>)}</ul>
+      </div>
+    </div>
+    <div class="quarters">
+      <h3>Then, three weak signs</h3>
+      <div class="body stack">
+        <p>Each of these is common in honest software, so only three or more together count, and never for software CIRCL knows:</p>
+        <ul>{weakSigns.map((sign) => <li>{sign}</li>)}</ul>
+      </div>
+    </div>
+    <div class="quarters">
+      <h3>Then, a check that is missing</h3>
+      <p class="body">When we couldn't look inside the file, or a check of its contents couldn't finish, the answer is Couldn't analyze. You still see everything that did finish.</p>
+    </div>
+    <div class="quarters">
+      <h3>Last, nothing found</h3>
+      <p class="body">Only when every check of the file's contents has finished without a sign is the answer No known threats found. If a list didn't answer, or Offline check was on, we say so beside it.</p>
+    </div>
+  </section>
+  <section class="band surface entries">
+    <h2 class="big" id="limits">What it can't see</h2>
+    {
+      limits.map(({ heading, text }) => (
+        <div class="quarters">
+          <h3>{heading}</h3>
+          <p class="body">{text}</p>
+        </div>
+      ))
+    }
+  </section>
+  <section class="band entries">
+    <h2 class="big" id="sources">What we compare with</h2>
+    <div class="quarters">
+      <h3>Rules</h3>
+      <p class="body">
+        Descriptions of malware written by researchers, in a format called YARA. They come with the page and run in your browser. Every rule that matches is shown with its author. <a href="/credits/">Who wrote them</a>
+      </p>
+    </div>
+    <div class="quarters">
+      <h3>YARAify</h3>
+      <p class="body">
+        A public list by <a href="https://yaraify.abuse.ch/" rel="noreferrer">abuse.ch</a> that knows which rules and which ClamAV detections matched files people sent in. It also holds harmless files, so being on the list means nothing by itself.
+      </p>
+    </div>
+    <div class="quarters">
+      <h3>CIRCL hashlookup</h3>
+      <p class="body">
+        A list of published software, run by <a href="https://www.circl.lu/services/hashlookup/" rel="noreferrer">Luxembourg's computer incident response center</a>. It helps us avoid false alarms. It holds hacking tools too, so being on it doesn't prove a file is safe.
+      </p>
+    </div>
+  </section>
+  <section class="band surface entries" id="measured">
+    <h2 class="big">How often it is right</h2>
+    {
+      measuredResults ? (
+        <div class="stack measured" set:html={measuredResults} />
+      ) : (
+        <p class="lead">We haven't measured this yet. Before launch we will test the scanner on harmless Windows files and on real malware, and publish the numbers here, whatever they are.</p>
+      )
+    }
+  </section>
+</Page>

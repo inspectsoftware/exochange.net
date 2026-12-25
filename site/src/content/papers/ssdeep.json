@@ -1,0 +1,11 @@
+{
+  "id": "ssdeep",
+  "title": "Identifying almost identical files using context triggered piecewise hashing",
+  "authors": ["Jesse Kornblum"],
+  "publisher": "Digital Investigation",
+  "year": 2006,
+  "url": "https://doi.org/10.1016/j.diin.2006.06.015",
+  "topics": ["detection", "theory"],
+  "families": [],
+  "summary": "The paper behind ssdeep. Cuts a file into pieces at points chosen by its content and hashes each piece, so two versions of a file can be matched even after data was inserted or removed."
+}

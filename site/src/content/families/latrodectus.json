@@ -1,0 +1,444 @@
+{
+  "slug": "latrodectus",
+  "aliases": ["BlackWidow", "IceNova", "Lotus", "Unidentified 111"],
+  "oneLine": "Latrodectus lets criminals into a Windows computer and downloads more malware. It often comes from fake \"prove you are human\" pages that tell you to paste a command.",
+  "firstSeen": {
+    "year": 2023,
+    "sources": ["proofpoint", "attack"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active. Police action from May 19 to 22, 2025 disrupted its servers, but new versions appeared afterwards. In February 2026 the Polish response team CERT Polska described an attack on a large organization with version 2.3. We found no later police action against it as of December 2026.",
+    "sources": ["eurojust", "virus-bulletin", "cert-polska"]
+  },
+  "whatItIs": [
+    {
+      "text": "Latrodectus is a loader. It is small and quiet, and its job is to stay on the computer and fetch whatever its owners want to run next.",
+      "sources": ["proofpoint", "attack", "expel"]
+    },
+    {
+      "text": "The name comes from a group of spiders, the widows. Researchers believe that the people behind an older malware called IcedID also wrote this one.",
+      "sources": ["expel", "proofpoint"]
+    },
+    {
+      "text": "Its users mostly want a way into companies, but the fake pages that spread it do not choose their visitors. Anyone who follows the instructions on a Windows computer can be infected.",
+      "sources": ["proofpoint", "cert-polska"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake \"prove you are human\" pages on hacked websites. They tell you to press the Windows key and R, paste something and press Enter. What you paste is the attackers' command.",
+      "sources": ["cert-polska", "nviso", "unit42"]
+    },
+    {
+      "text": "Treat any page that asks you to paste something into Windows as an attack, and close it. Real checks from companies such as Google and Cloudflare never ask for that. The trick only works if you run the command yourself.",
+      "sources": ["cert-polska", "eset", "malwarebytes"]
+    },
+    {
+      "text": "The hacked sites are ordinary ones. The security company NVISO found many of them in Europe, so a site that you know and trust can show the fake check.",
+      "sources": ["nviso"]
+    },
+    {
+      "text": "Emails. Known messages threatened legal action over copyright, with links that led to a harmful script file, a small program written as text.",
+      "sources": ["proofpoint", "microsoft"]
+    },
+    {
+      "text": "Fake tax papers. In a 2024 case, a file that looked like the American W-9 tax form started the attack, and a harmful ad had probably led to it.",
+      "sources": ["dfir-report"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies itself into your user folder and starts again each time you sign in.",
+      "sources": ["virus-bulletin", "proofpoint"]
+    },
+    {
+      "text": "Its owners receive a description of the computer: user name, Windows version, running programs and the names of files on the desktop.",
+      "sources": ["virus-bulletin", "netskope"]
+    },
+    {
+      "text": "An extra part can steal browser passwords, cookies (small files that keep you signed in to websites) and account details from the email program Outlook.",
+      "sources": ["dfir-report"]
+    },
+    {
+      "text": "Other malware can follow. In one campaign of May 2025 the final program was Lumma, a password stealer.",
+      "sources": ["unit42"]
+    },
+    {
+      "text": "In a company, one infected computer can open the whole network. In the documented 2024 case the attackers stayed for almost two months and copied files from a server.",
+      "sources": ["dfir-report"]
+    },
+    {
+      "text": "If you ran such a command, disconnect the computer from the internet, run a full security scan, and change your passwords from another device that you trust. If it is a work computer, tell your IT team.",
+      "sources": ["eset"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and origin",
+      "claims": [
+        {
+          "text": "Walmart's researchers reported the family in October 2023 and Proofpoint saw it in email campaigns from November. ATT&CK lists IceNova and Unidentified 111 as other names, NVISO adds BlackWidow and Lotus, and Eurojust spells it Lactrodectus.",
+          "sources": ["proofpoint", "elastic", "attack", "nviso", "eurojust"]
+        },
+        {
+          "text": "Proofpoint calls it new code that was probably written by the IcedID developers. Team Cymru saw its operators use backend hosts and jump boxes known from IcedID since the setup in July or August 2023.",
+          "sources": ["proofpoint"]
+        },
+        {
+          "text": "NVISO attributes development to Lunar Spider, also called Gold SwathMore, the Russian-speaking group that ran IcedID, and describes Latrodectus as malware offered as a service.",
+          "sources": ["nviso"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "TA577 used it in three campaigns in November 2023. From January 2024 it was almost exclusively TA578, which filled in website contact forms with copyright threats that led to a JavaScript file and an MSI on a WebDAV share.",
+          "sources": ["proofpoint"]
+        },
+        {
+          "text": "Oversized JavaScript files use WMI to call msiexec.exe with a remote MSI. In the DFIR Report case of May 2024 that MSI installed Brute Ratel, which then injected Latrodectus into explorer.exe.",
+          "sources": ["elastic", "dfir-report"]
+        },
+        {
+          "text": "In March and April 2025 the operators moved to ClickFix. Unit 42 saw ClearFake infrastructure redirect visitors, and Microsoft saw Storm-0249 switch from email to compromised websites at the same time.",
+          "sources": ["unit42", "microsoft"]
+        },
+        {
+          "text": "NVISO's 2025 chain overlays a hacked site with an iframe, reports clicks to a Telegram channel and places a curl command piped to PowerShell on the clipboard. CERT Polska met the same command pattern.",
+          "sources": ["nviso", "cert-polska"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and packing",
+      "claims": [
+        {
+          "text": "Recent MSI files pair a legitimate program with the malicious DLL. Reported pairs are Intel's igfxSDK.exe with wtsapi32.dll and an NVIDIA notification program with libcef.dll.",
+          "sources": ["nviso", "cert-polska", "red-canary"]
+        },
+        {
+          "text": "Version 1.4 came as nvidia.dll inside the Dave crypter, which was used earlier for Emotet and Black Basta. An older sample carried version data of the Bitdefender driver TRUFOS.SYS.",
+          "sources": ["netskope", "elastic"]
+        },
+        {
+          "text": "Older DLLs had four exports with one address. The first-stage DLLs of version 2 carry 400 to 500 exports with random names. NVISO found most DLLs signed with GlobalSign certificates that were later revoked.",
+          "sources": ["virus-bulletin", "nviso"]
+        }
+      ]
+    },
+    {
+      "heading": "Anti-analysis",
+      "claims": [
+        {
+          "text": "It exits with fewer than 75 processes on Windows 10 and 11, or fewer than 50 on older systems, and also checks for a debugger, a valid six-byte MAC address and a 64-bit host.",
+          "sources": ["virus-bulletin", "proofpoint"]
+        },
+        {
+          "text": "API addresses are resolved from CRC32 hashes. Version 2.3 refuses to start under rundll32.exe or regsvr32.exe and loads a fresh copy of ntdll.dll from disk to get around hooks.",
+          "sources": ["virus-bulletin", "cert-polska"]
+        },
+        {
+          "text": "String protection went from a pseudorandom XOR stream to a simple rolling XOR, and then to AES-256 in CTR mode from version 1.4. The AES key that Netskope published for 1.4 also appears in CERT Polska's script for 2.3.",
+          "sources": ["virus-bulletin", "netskope", "cert-polska"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Check-ins are HTTP POST requests with RC4-encrypted, Base64-encoded data and a fixed old Internet Explorer user agent ending in Tob 1.1. Fields include guid, os, arch, username, group, ver, up and direction.",
+          "sources": ["virus-bulletin", "netskope", "cert-polska"]
+        },
+        {
+          "text": "The group value is an FNV-1a hash of the campaign name and can be reversed with a word list. The hardware ID is the volume serial number multiplied by a constant.",
+          "sources": ["virus-bulletin", "cert-polska"]
+        },
+        {
+          "text": "Observed URL paths are /live in early versions, /test in 1.4 and /work in 2.3. Server replies use the keywords URLS, CLEARURL, COMMAND and ERROR.",
+          "sources": ["netskope", "cert-polska", "bitsight", "virus-bulletin"]
+        },
+        {
+          "text": "Commands 2, 3 and 4 collect desktop file names, processes and system data. 12, 13 and 14 run an EXE, DLL or shellcode, 15 updates, 18 loads IcedID and 21 starts the stealer. Version 1.4 added 22 and 25.",
+          "sources": ["virus-bulletin", "netskope"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence",
+      "claims": [
+        {
+          "text": "The bot copies itself to %APPDATA%\\Custom_update or, in newer versions, %APPDATA%\\falsify_steward, and registers a logon task named Updater or anxiety through the COM interface instead of schtasks.exe.",
+          "sources": ["virus-bulletin"]
+        },
+        {
+          "text": "The side-loading chain relies on a Run key that starts the legitimate Intel program. The misspelled mutex runnung has stayed the same in all versions that VMRay examined.",
+          "sources": ["nviso", "virus-bulletin"]
+        }
+      ]
+    },
+    {
+      "heading": "Follow-on activity",
+      "claims": [
+        {
+          "text": "In the DFIR Report case, remote control by VNC began after about six hours. On day three the intruders found domain administrator credentials in an unattend.xml file, and on day 20 they copied data out with Rclone. No ransomware followed.",
+          "sources": ["dfir-report"]
+        },
+        {
+          "text": "The stealer module covers at least 29 Chromium-based browsers, Firefox cookies and Outlook settings. CERT Polska found the Supper backdoor next to Latrodectus and labels it as often preceding ransomware.",
+          "sources": ["dfir-report", "cert-polska"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline and takedowns",
+      "claims": [
+        {
+          "text": "First compile dates in the Virus Bulletin paper are September 29, 2023 for 1.1, May 9, 2024 for 1.3 and July 29, 2024 for 1.4. Version 1.9 followed in February 2025, and CERT Polska found samples up to at least 2.5.",
+          "sources": ["virus-bulletin", "red-canary", "cert-polska"]
+        },
+        {
+          "text": "Sources disagree on May 2024. The DFIR Report and Red Canary count Latrodectus among the targets of Operation Endgame, while Bitsight says that it was not named but went offline too. It was active again in June 2024.",
+          "sources": ["dfir-report", "red-canary", "bitsight"]
+        },
+        {
+          "text": "Recorded Future wrote in March 2026, looking back at 2025, that Latrodectus had continued to grow in popularity although it was targeted in 2024. Spamhaus tied 370 C2 servers to it in the second half of 2025, rank 14 on its list, and it left that top 20 in the first half of 2026.",
+          "sources": ["recorded-future", "spamhaus-2025", "spamhaus-2026"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Fake CAPTCHA pages make the victim paste a prepared command into the Run dialog.",
+      "sources": ["nviso", "cert-polska", "unit42"]
+    },
+    {
+      "id": "T1566.002",
+      "name": "Spearphishing Link",
+      "use": "Email and contact form messages link to a JavaScript file that starts the installation.",
+      "sources": ["attack", "proofpoint"]
+    },
+    {
+      "id": "T1059.007",
+      "name": "JavaScript",
+      "use": "Oversized script files full of filler text download the installer package.",
+      "sources": ["attack", "elastic", "dfir-report"]
+    },
+    {
+      "id": "T1218.007",
+      "name": "Msiexec",
+      "use": "msiexec.exe installs a remote MSI file that contains the loader DLL.",
+      "sources": ["attack", "proofpoint", "elastic"]
+    },
+    {
+      "id": "T1574.001",
+      "name": "DLL",
+      "use": "A legitimate Intel or NVIDIA program loads the malicious DLL from its own folder.",
+      "sources": ["nviso", "red-canary"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "A task created through COM starts the copied DLL whenever the user logs on.",
+      "sources": ["attack", "virus-bulletin"]
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "use": "It counts running processes and validates the MAC address before it continues.",
+      "sources": ["attack", "virus-bulletin"]
+    },
+    {
+      "id": "T1027.007",
+      "name": "Dynamic API Resolution",
+      "use": "Windows functions are looked up at run time by comparing CRC32 hashes of their names.",
+      "sources": ["attack", "virus-bulletin"]
+    },
+    {
+      "id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "use": "Check-in data is encrypted with an RC4 key that is stored in the sample.",
+      "sources": ["attack", "netskope"]
+    },
+    {
+      "id": "T1482",
+      "name": "Domain Trust Discovery",
+      "use": "Its system survey runs nltest to list the trusts of a company domain.",
+      "sources": ["attack", "elastic"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "Separate commands download and run EXE files, DLL files and shellcode.",
+      "sources": ["attack", "virus-bulletin"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "The stealer module, requested with command 21, copies logins from Chromium-based browsers.",
+      "sources": ["dfir-report"]
+    }
+  ],
+  "papers": ["latrodectus-arachnid-alert", "latrodectus-spider-bytes"],
+  "sources": [
+    {
+      "id": "recorded-future",
+      "title": "2025 Year in Review: Malicious Infrastructure",
+      "publisher": "Recorded Future Insikt Group",
+      "url": "https://assets.recordedfuture.com/insikt-report-pdfs/2026/cta-2026-0319.pdf",
+      "published": "2026-03-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "cert-polska",
+      "title": "ClickFix in action: how fake captcha can lead to a company-wide infection",
+      "publisher": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/02/fake-captcha-in-action/",
+      "published": "2026-02-17",
+      "kind": "government"
+    },
+    {
+      "id": "nviso",
+      "title": "Lunar Spider Expands their Web via FakeCaptcha",
+      "publisher": "NVISO",
+      "url": "https://blog.nviso.eu/2025/10/01/lunar-spider-expands-their-web-via-fakecaptcha/",
+      "published": "2025-10-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "dfir-report",
+      "title": "From a Single Click: How Lunar Spider Enabled a Near Two-Month Intrusion",
+      "publisher": "The DFIR Report",
+      "url": "https://thedfirreport.com/2025/09/29/from-a-single-click-how-lunar-spider-enabled-a-near-two-month-intrusion/",
+      "published": "2025-09-29",
+      "kind": "research"
+    },
+    {
+      "id": "virus-bulletin",
+      "title": "Arachnid alert: Latrodectus loader crawls through defences",
+      "publisher": "Virus Bulletin",
+      "url": "https://www.virusbulletin.com/uploads/pdf/conference/vb2025/papers/Arachnid-alert-Latrodectus-loader-crawls-through-defences.pdf",
+      "published": "2025-09",
+      "kind": "research"
+    },
+    {
+      "id": "microsoft",
+      "title": "Think before you Click(Fix): Analyzing the ClickFix social engineering technique",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/",
+      "published": "2025-08-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42",
+      "title": "Fix the Click: Preventing the ClickFix Attack Vector",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/preventing-clickfix-attack-vector/",
+      "published": "2025-07-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "expel",
+      "title": "Following the spiders: Investigating Latrodectus malware",
+      "publisher": "Expel",
+      "url": "https://expel.com/blog/following-the-spiders-investigating-lactrodectus-malware/",
+      "published": "2025-05-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "eurojust",
+      "title": "Coordinated action to take down the most dangerous malware variants",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/coordinated-action-take-down-most-dangerous-malware-variants",
+      "published": "2025-05-23",
+      "kind": "government"
+    },
+    {
+      "id": "red-canary",
+      "title": "Intelligence Insights: Amber Albatross, Latrodectus emerges",
+      "publisher": "Red Canary",
+      "url": "https://www.zscaler.com/blogs/product-insights/intelligence-insights-may-2025",
+      "published": "2025-05-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "netskope",
+      "title": "Latrodectus Rapid Evolution Continues With Latest New Payload Features",
+      "publisher": "Netskope Threat Labs",
+      "url": "https://threatlabs.netskope.com/blog/2024/08/latrodectus-rapid-evolution-continues-with-latest-new-payload-features",
+      "published": "2024-08-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "bitsight",
+      "title": "Latrodectus, are you coming back?",
+      "publisher": "Bitsight",
+      "url": "https://www.bitsight.com/blog/latrodectus-are-you-coming-back",
+      "published": "2024-06-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "elastic",
+      "title": "Spring Cleaning with LATRODECTUS: A Potential Replacement for ICEDID",
+      "publisher": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/spring-cleaning-with-latrodectus",
+      "published": "2024-05-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint",
+      "title": "Latrodectus: This Spider Bytes Like Ice",
+      "publisher": "Proofpoint and Team Cymru",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/latrodectus-spider-bytes-ice",
+      "published": "2024-04-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Latrodectus, Software S1160",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1160/",
+      "kind": "attack"
+    },
+    {
+      "id": "eset",
+      "title": "Fake CAPTCHA scam: How to spot ClickFix and what to do next",
+      "publisher": "ESET",
+      "url": "https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/fake-captcha-scam-clickfix/",
+      "published": "2026-10-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "malwarebytes",
+      "title": "Fake Google and Cloudflare verification pages spread multiple malware families",
+      "publisher": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/threat-intel/2026/07/fake-google-and-cloudflare-verification-pages-spread-multiple-malware-families",
+      "published": "2026-07-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://content.spamhaus.org/d32359a1-1665-4dd8-8cf4-a75d2f66fc1d.pdf",
+      "published": "2026-07-10",
+      "kind": "research"
+    },
+    {
+      "id": "spamhaus-2025",
+      "title": "Botnet Threat Update July to December 2025",
+      "publisher": "Spamhaus",
+      "url": "https://content.spamhaus.org/30bc0262-14ee-42d9-93bb-31985ef89497.pdf",
+      "published": "2026-01-12",
+      "kind": "research"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

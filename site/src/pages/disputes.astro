@@ -1,0 +1,59 @@
+---
+import { CONTACT } from "../knowledge/contact.ts";
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Dispute a result"
+  description="Did we warn about a file that does no harm? What to send us, what never to send, and what happens next."
+>
+  <div class="head">
+    <h1>Dispute a result</h1>
+    <div class="halves">
+      <p class="lead">Rules can be wrong. If we warned about a file that does no harm, or got something wrong on a page, tell us and we will check it.</p>
+      {
+        CONTACT === null ? (
+          <p class="lead"><strong>There is no address yet.</strong> We will add it here before the site opens.</p>
+        ) : (
+          <p class="lead">Write to <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+        )
+      }
+    </div>
+  </div>
+  <section class="band raised halves">
+    <div class="stack">
+      <h2>Send this</h2>
+      <ul>
+        <li>The file's SHA-256 fingerprint. You find it on the result page.</li>
+        <li>The name of the rule that matched, if the result shows one.</li>
+        <li>What the file is, who makes it, and the public page where it can be downloaded.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h2>Never send this</h2>
+      <ul>
+        <li>The file itself, not even packed in an archive.</li>
+        <li>Passwords, documents or anything else that is private.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="band entries">
+    <h2 class="big">What happens next</h2>
+    <div class="quarters">
+      <h3>A rule of ours is wrong</h3>
+      <p class="body">We test it again. If it hits software that does no harm, we remove the rule or make it count for less. The next version of the rules then changes the answer for everyone.</p>
+    </div>
+    <div class="quarters">
+      <h3>A list we ask is wrong</h3>
+      <p class="body">If the warning comes from ClamAV or from a rule on YARAify, only they can correct their entry. You can report it to <a href="https://www.clamav.net/reports/fp" rel="noreferrer">ClamAV</a> or <a href="https://yaraify.abuse.ch/" rel="noreferrer">YARAify</a>. Tell us too, so we can look at how much weight we give it.</p>
+    </div>
+    <div class="quarters">
+      <h3>The warning is right</h3>
+      <p class="body">Then it stays, and we explain why.</p>
+    </div>
+    <div class="quarters">
+      <h3>A security problem on this site</h3>
+      <p class="body">Use the same address{CONTACT !== null && <>, which is also in our <a href="/.well-known/security.txt">security.txt</a></>}. Please give us time to fix it before you publish it.</p>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,27 @@
+---
+import { shortAddress } from "../../knowledge/addresses.ts";
+import { guides } from "../../knowledge/library.ts";
+import Page from "../../layouts/Page.astro";
+import Situations from "../../layouts/Situations.astro";
+---
+
+<Page
+  title="My computer may be infected. What now?"
+  description="Step by step guides for when malware ran on your computer: stolen passwords, remote access, ransomware, or something you can't name."
+>
+  <div class="head">
+    <h1>My computer may be infected. What now?</h1>
+    <div class="halves">
+      <p class="lead">
+        Disconnect that computer from the internet first: turn off Wi-Fi or pull the cable. Then read on from your phone or another device, at <b class="address">{shortAddress(Astro.site, "/guides/")}</b>
+      </p>
+      <p>
+        Pick what fits best. Each guide has steps for right now, for today and for later. If two fit, start with stolen passwords.
+      </p>
+    </div>
+  </div>
+  <section class="band guide-list">
+    <h2 class="visually-hidden">Guides</h2>
+    {guides.length === 0 ? <p>The guides are still being written.</p> : <Situations />}
+  </section>
+</Page>

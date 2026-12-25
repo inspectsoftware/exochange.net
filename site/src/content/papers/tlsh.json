@@ -1,0 +1,11 @@
+{
+  "id": "tlsh",
+  "title": "TLSH - A Locality Sensitive Hash",
+  "authors": ["Jonathan Oliver", "Chun Cheng", "Yanggui Chen"],
+  "publisher": "Cybercrime and Trustworthy Computing Workshop",
+  "year": 2013,
+  "url": "https://github.com/trendmicro/tlsh/blob/master/TLSH_CTC_final.pdf",
+  "topics": ["detection", "theory"],
+  "families": [],
+  "summary": "Origin of TLSH, a fingerprint that stays similar when a file changes only a little. Explains how it is built and scored, and compares it with ssdeep and sdhash."
+}

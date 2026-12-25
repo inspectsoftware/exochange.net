@@ -1,0 +1,17 @@
+{
+  "id": "pdf-dangerous-paths",
+  "title": "Processing Dangerous Paths – On Security and Privacy of the Portable Document Format",
+  "authors": [
+    "Jens Müller",
+    "Dominik Noss",
+    "Christian Mainka",
+    "Vladislav Mladenov",
+    "Jörg Schwenk"
+  ],
+  "publisher": "NDSS Symposium",
+  "year": 2021,
+  "url": "https://www.ndss-symposium.org/ndss-paper/processing-dangerous-paths-on-security-and-privacy-of-the-portable-document-format/",
+  "topics": ["documents", "theory"],
+  "families": [],
+  "summary": "Looks at what a PDF can do with regular features and no software bug, from leaking data to running code. Of 28 popular PDF programs, 26 were open to at least one of the attacks."
+}

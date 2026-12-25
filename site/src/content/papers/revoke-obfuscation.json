@@ -1,0 +1,11 @@
+{
+  "id": "revoke-obfuscation",
+  "title": "Revoke-Obfuscation: PowerShell Obfuscation Detection Using Science",
+  "authors": ["Daniel Bohannon", "Lee Holmes"],
+  "publisher": "Mandiant and Microsoft",
+  "year": 2017,
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/revoke-obfuscation-powershell",
+  "topics": ["scripts", "detection", "evasion"],
+  "families": [],
+  "summary": "Instead of listing known tricks, this work measures how far a PowerShell script differs from a large collection of ordinary ones. Based on 408,000 scripts, with links to the full paper and a detection framework."
+}

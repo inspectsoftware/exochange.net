@@ -1,0 +1,385 @@
+{
+  "slug": "raccoon",
+  "aliases": ["Raccoon Infostealer", "RecordBreaker", "Racealer", "Mohazo"],
+  "oneLine": "Raccoon copies saved passwords, login cookies, card details and crypto wallet files from a Windows computer. It was rented out by the month, and old copies still circulate.",
+  "firstSeen": {
+    "year": 2019,
+    "sources": ["rapid7", "sekoia-part1"]
+  },
+  "status": {
+    "short": "Fading",
+    "text": "Fading, though old copies still circulate. The last version we could confirm is 2.3.0 from August 2023. In December 2026 a blog, Virus Tracker, described a version 4, but we found nobody else who has seen it. The security company Rapid7 saw sellers use it less in the first half of 2025. In May 2026 researchers at VMRay ran a setup file that installed Raccoon 1.7.2 along with other malware.",
+    "sources": ["cyberint", "rapid7", "vmray", "virustracker-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "Raccoon is a password stealer. It searches a Windows computer for logins, cards and crypto wallets, copies what it finds and sends it to criminals.",
+      "sources": ["sekoia-part2", "doj"]
+    },
+    {
+      "text": "Many criminals could rent it. The US Justice Department says customers paid about $200 a month in cryptocurrency for access.",
+      "sources": ["doj"]
+    },
+    {
+      "text": "There have been two versions. The first ran from early 2019 until March 2022, and a rewritten second one has been sold since May 2022.",
+      "sources": ["sekoia-part1"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake downloads, which the security company Sekoia names as the main route. Version 2 posed as installers for F-Secure Freedome VPN, Proton VPN and R-Studio, or came with cracked copies of popular software (paid programs offered for free).",
+      "sources": ["sekoia-part1", "s2w"]
+    },
+    {
+      "text": "Search results and videos. In 2021 a group pushed websites with cracked programs up in Google results and promoted them on YouTube. The download was a compressed file (a package that holds other files). It was locked with a password, given in a text file. This trick keeps virus scanners from looking inside.",
+      "sources": ["sophos"]
+    },
+    {
+      "text": "Emails. The US Justice Department says customers used tricks such as phishing emails, which pose as someone you trust, to get the program onto people's computers. The security company Sophos adds that such emails carried a compressed program or a harmful document.",
+      "sources": ["doj", "sophos"]
+    },
+    {
+      "text": "Harmful ads and lure pages, according to Rapid7. Some of those pages offered software that looked real, others tried to infect visitors through security flaws.",
+      "sources": ["rapid7"]
+    },
+    {
+      "text": "Bundles. One setup file that VMRay ran in May 2026 dropped about 40 to 50 programs, with Raccoon next to other password stealers and a program that mines cryptocurrency.",
+      "sources": ["vmray"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies passwords, card details, cookies and autofill details (what your browser fills in for you) from browsers such as Edge, Chrome and Firefox. Cookies are small files that keep you signed in to websites, so a thief may be able to use an account without its password.",
+      "sources": ["sekoia-part2", "sophos"]
+    },
+    {
+      "text": "Crypto wallets are a target too, both wallet programs and wallet add-ons in the browser.",
+      "sources": ["sekoia-part2", "s2w"]
+    },
+    {
+      "text": "If the person renting it turned these options on, it also takes a picture of your screen and copies files of the chat app Telegram.",
+      "sources": ["sekoia-part2"]
+    },
+    {
+      "text": "It can collect other files that match a list from its operator, and it can download and start more malware.",
+      "sources": ["sekoia-part2"]
+    },
+    {
+      "text": "Stolen data is used for fraud or sold on. An FBI office tied Raccoon to more than 52 million stolen logins that were used for fraud, identity theft and ransomware attacks, which lock files and demand money.",
+      "sources": ["doj"]
+    },
+    {
+      "text": "Once the data is sent, it deletes itself. A computer without any trace of it can still have been robbed.",
+      "sources": ["rapid7", "sekoia-part1"]
+    },
+    {
+      "text": "The US Justice Department keeps an information page for people whose data was stolen by Raccoon: www.justice.gov/usao-wdtx/victim-assistance-raccoon-infostealer.",
+      "sources": ["doj", "doj-victims"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and versions",
+      "claims": [
+        {
+          "text": "Rapid7 lists Mohazo and Racealer as other names. Sekoia says RecordBreaker, a name from the researcher James_inthe_box, may simply be another name for version 2. S2W recorded that version's HTTP User-Agent as the string record.",
+          "sources": ["rapid7", "sekoia-part1", "s2w"]
+        },
+        {
+          "text": "S2W's comparison: version 1 took a JSON configuration, wrote its log to disk, compressed it and could find its C2 through Google Drive or Telegram. Version 2 parses a custom text format, sends items directly and has the C2 address hardcoded.",
+          "sources": ["s2w"]
+        },
+        {
+          "text": "Version 2 was advertised on Telegram on May 17, 2022 at $125 a week or $275 a month, $50 and $75 more than version 1.",
+          "sources": ["s2w"]
+        }
+      ]
+    },
+    {
+      "heading": "Execution flow of version 2",
+      "claims": [
+        {
+          "text": "Sekoia describes a binary of about 56 KB in C/C++ that resolves WinAPI functions at run time, then decodes Base64 strings with RC4. One key covers the strings and a second key covers the C2 list.",
+          "sources": ["sekoia-part1", "sekoia-part2"]
+        },
+        {
+          "text": "S2W found the string key fixed as edinayarossiya. The key for the C2 list is stored in plain text in the binary and is also sent to the server as configId.",
+          "sources": ["s2w"]
+        },
+        {
+          "text": "The mutex check was the only step that could stop execution in Sekoia's sample, where its value was 8724643052. The test for SID S-1-5-18 leads to a process listing whose result is thrown away.",
+          "sources": ["sekoia-part2"]
+        },
+        {
+          "text": "S2W saw the sample compare the locale with ru but take no action on a match. Downloaded libraries are stored in %USERPROFILE%\\AppData\\LocalLow.",
+          "sources": ["s2w"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Version 2 holds up to five C2 addresses and uses the first one that answers. It registers with a POST body of the form machineId=<MachineGuid>|<UserName>&configId=<RC4 key>.",
+          "sources": ["sekoia-part2"]
+        },
+        {
+          "text": "The server replies with plain text. Prefixes decide the work: libs_ for DLL downloads, ews_ for browser extensions, wlts_ for wallets, sstmnfo_ for host data, scrnsht_ for a screenshot, tlgrm_ for Telegram and ldr_ for a next stage.",
+          "sources": ["s2w", "sekoia-part2"]
+        },
+        {
+          "text": "A token in the configuration becomes the URL path for later uploads. Each stolen item leaves in its own POST over HTTP, and Sekoia saw no payload encryption although the seller had advertised it.",
+          "sources": ["sekoia-part1", "sekoia-part2"]
+        },
+        {
+          "text": "Late version 1 samples read the C2 gate from the description of a Telegram channel. Sophos describes trimming both ends of that text and decrypting the rest with an RC4 key built into the sample.",
+          "sources": ["sophos"]
+        }
+      ]
+    },
+    {
+      "heading": "Collection targets",
+      "claims": [
+        {
+          "text": "Eight legitimate DLLs are fetched from addresses in the configuration: nss3, nssdbm3, msvcp140, vcruntime140, mozglue, freebl3, softokn3 and sqlite3. The malware uses sqlite3 and nss3 to read the browser databases.",
+          "sources": ["s2w", "sekoia-part2"]
+        },
+        {
+          "text": "The configuration published by S2W names wallets such as Exodus, Atomic, Electrum, Ledger Live and Monero, and extensions such as MetaMask, Phantom, Coinbase and TronLink. A separate routine searches for wallet.dat.",
+          "sources": ["s2w", "sekoia-part2"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline",
+      "claims": [
+        {
+          "text": "Sources differ on the start. Rapid7 dates the first sighting by researchers to April 2019, while the Justice Department's page for victims speaks of infections from 2018 through early 2022.",
+          "sources": ["rapid7", "doj-victims"]
+        },
+        {
+          "text": "On March 25, 2022 the operators announced a pause and blamed the loss of a developer in the war in Ukraine. The Justice Department says Dutch police arrested Mark Sokolovsky that same month while the FBI, Italy and the Netherlands took the servers offline.",
+          "sources": ["sekoia-part1", "doj"]
+        },
+        {
+          "text": "Some vendor and press reports place the arrest in October 2022. CyberScoop dates the indictment to that month, and the Justice Department dates the arrest to March.",
+          "sources": ["cyberint", "bleepingcomputer", "cyberscoop", "doj"]
+        },
+        {
+          "text": "Sekoia dates the first version 2 samples in the wild to May 16, 2022 and found panels titled Raccoon Stealer 2.0 through Shodan on June 10, 2022.",
+          "sources": ["sekoia-part1"]
+        },
+        {
+          "text": "In mid-August 2023, after about six months of silence, the operators announced version 2.3.0 with faster searches in stolen data, automatic bot blocking, blocking of IP addresses used by researchers and log statistics.",
+          "sources": ["cyberint", "bleepingcomputer"]
+        },
+        {
+          "text": "On December 18, 2024 Sokolovsky was sentenced to 60 months in prison in Austin, Texas, for conspiracy to commit computer intrusion. He agreed to forfeit $23,975 and to pay at least $910,844.61 in restitution.",
+          "sources": ["doj"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Sekoia's YARA rule for version 2 combines the byte pattern of the RC4 routine with more than 20 calls to the string decoder and a file size below 70 KB.",
+          "sources": ["sekoia-part2"]
+        },
+        {
+          "text": "Useful network signs of version 2 are the User-Agent record, POST bodies with machineId= and configId=, downloads of the eight DLLs and an upload of System Info.txt with the content type application/x-object.",
+          "sources": ["s2w", "sekoia-part2"]
+        },
+        {
+          "text": "S2W saw the same packer on Raccoon 1, Raccoon 2, Vidar and KPot. A match on the packer alone therefore does not identify the family.",
+          "sources": ["s2w"]
+        },
+        {
+          "text": "The 16.65 MB NSIS installer VMRay ran on May 13, 2026 also carried RedLine, Amadey, Smoke Loader, Socelars, Glupteba and XMRig. It turned off Defender protections with PowerShell, and VMRay reads its request for a proxy list as a sign of a proxy botnet.",
+          "sources": ["vmray"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "Victims start Raccoon themselves when they open a fake installer or a cracked program that contains it.",
+      "sources": ["sekoia-part1", "s2w"]
+    },
+    {
+      "id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "use": "Strings and C2 addresses are stored as Base64 text encrypted with RC4, with separate keys for each group.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1027.007",
+      "name": "Dynamic API Resolution",
+      "use": "Version 2 links the WinAPI functions it needs while it runs instead of listing them as imports.",
+      "sources": ["sekoia-part1", "attack"]
+    },
+    {
+      "id": "T1012",
+      "name": "Query Registry",
+      "use": "It reads MachineGuid under HKLM\\SOFTWARE\\Microsoft\\Cryptography to identify the infected host.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "Version 2 downloads eight legitimate DLLs from attacker servers and can fetch a next stage named in the ldr_ field.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "It runs SQL queries through sqlite3.dll and uses nss3.dll to pull saved logins from Chrome, Edge and Firefox.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "Browser cookies are extracted along with passwords, card numbers and autofill data.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1005",
+      "name": "Data from Local System",
+      "use": "It collects wallet files, Telegram Desktop data and other files that match patterns in the received configuration.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "A screenshot is taken when the scrnsht_ field is present in the configuration.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "use": "Registration, configuration and uploads all run over HTTP, mostly as POST requests.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "use": "Stolen items go out one by one to the C2 path that is set by the token in the configuration.",
+      "sources": ["sekoia-part2", "attack"]
+    },
+    {
+      "id": "T1070.004",
+      "name": "File Deletion",
+      "use": "Raccoon removes its own files after the data has been sent.",
+      "sources": ["sekoia-part1", "attack"]
+    }
+  ],
+  "papers": ["raccoon-v2-in-depth", "raccoon-trash-panda", "russian-market-botnets"],
+  "sources": [
+    {
+      "id": "vmray",
+      "title": "Operation STANDOFF: A Russian-Speaking Campaign Hiding C2 Behind GitHub Redirects",
+      "publisher": "VMRay",
+      "url": "https://www.vmray.com/execution-level-analysis-of-a-russian-speaking-multi-operator-intrusion-campaign-operation-standoff/",
+      "published": "2026-07-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "rapid7",
+      "title": "Inside Russian Market: Uncovering the Botnet Empire",
+      "publisher": "Rapid7",
+      "url": "https://www.rapid7.com/blog/post/tr-inside-russian-market-uncovering-the-botnet-empire/",
+      "published": "2025-10-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "doj",
+      "title": "Ukrainian National Sentenced to Federal Prison in \"Raccoon Infostealer\" Cybercrime Case",
+      "publisher": "US Attorney's Office, Western District of Texas",
+      "url": "https://www.justice.gov/usao-wdtx/pr/ukrainian-national-sentenced-federal-prison-raccoon-infostealer-cybercrime-case",
+      "published": "2024-12-18",
+      "kind": "government"
+    },
+    {
+      "id": "doj-victims",
+      "title": "Victim Assistance - Raccoon Infostealer",
+      "publisher": "US Attorney's Office, Western District of Texas",
+      "url": "https://www.justice.gov/usao-wdtx/victim-assistance-raccoon-infostealer",
+      "kind": "government"
+    },
+    {
+      "id": "cyberscoop",
+      "title": "Ukrainian sentenced to five years in jail for work on Raccoon Stealer",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/mark-sokolovsky-raccoon-infostealer-sentenced/",
+      "published": "2024-12-19",
+      "kind": "press"
+    },
+    {
+      "id": "cyberint",
+      "title": "Raccoon Stealer Announce Return After Hiatus",
+      "publisher": "Cyberint",
+      "url": "https://cyberint.com/blog/financial-services/raccoon-stealer/",
+      "published": "2023-08-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "bleepingcomputer",
+      "title": "Raccoon Stealer malware returns with new stealthier version",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/raccoon-stealer-malware-returns-with-new-stealthier-version/",
+      "published": "2023-08-15",
+      "kind": "press"
+    },
+    {
+      "id": "sekoia-part2",
+      "title": "Raccoon Stealer v2 - Part 2: In-depth analysis",
+      "publisher": "Sekoia",
+      "url": "https://www.sekoia.com/blog/raccoon-stealer-v2-part-2-in-depth-analysis",
+      "published": "2022-06-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "sekoia-part1",
+      "title": "Raccoon Stealer v2 - Part 1: The return of the dead",
+      "publisher": "Sekoia",
+      "url": "https://www.sekoia.com/blog/raccoon-stealer-v2-part-1-the-return-of-the-dead",
+      "published": "2022-06-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "s2w",
+      "title": "Raccoon Stealer is Back with a New Version",
+      "publisher": "S2W",
+      "url": "https://medium.com/s2wblog/raccoon-stealer-is-back-with-a-new-version-5f436e04b20d",
+      "published": "2022-06-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "sophos",
+      "title": "Trash Panda as a Service: Raccoon Stealer steals cookies, cryptocoins, and more",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/trash-panda-as-a-service-raccoon-stealer-steals-cookies-cryptocoins-and-more",
+      "published": "2021-08-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Raccoon Stealer (S1148)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1148/",
+      "kind": "attack"
+    },
+    {
+      "id": "virustracker-2026",
+      "title": "Raccoon Stealer v4: What We Are Seeing Six Months In",
+      "publisher": "Virus Tracker",
+      "url": "https://virustracker.info/raccoon-stealer-v4-six-months-in/",
+      "published": "2026-12-10",
+      "kind": "research"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

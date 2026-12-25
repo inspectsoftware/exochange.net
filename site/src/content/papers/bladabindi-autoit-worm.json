@@ -1,0 +1,11 @@
+{
+  "id": "bladabindi-autoit-worm",
+  "title": "AutoIt-Compiled Worm Sends Fileless BLADABINDI/njRAT",
+  "authors": ["Carl Maverick Pascual", "Michael Jhon Ofiaza", "Patrick Angelo Roderno"],
+  "publisher": "Trend Micro",
+  "year": 2018,
+  "url": "https://www.trendmicro.com/en_us/research/18/k/autoit-compiled-worm-affecting-removable-media-delivers-fileless-version-of-bladabindi-njrat-backdoor.html",
+  "topics": ["remote access", "scripts", "evasion"],
+  "families": ["njrat"],
+  "summary": "Analyzes a worm that copies itself to USB drives, stores njRAT in the Windows registry and starts it from there with PowerShell, so the main program is not kept as a normal file on disk."
+}

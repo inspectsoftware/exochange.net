@@ -1,0 +1,366 @@
+{
+  "slug": "gootloader",
+  "aliases": [],
+  "oneLine": "Gootloader opens your computer, and your company's network, to criminals. It hides in a download that looks like the contract or legal form you searched for.",
+  "firstSeen": {
+    "year": 2018,
+    "sources": ["doj"]
+  },
+  "status": {
+    "short": "Disrupted, November 2026",
+    "text": "Disrupted. On November 12, 2026 the US Justice Department said Gootloader had been removed from more than 100 servers. Operation Endgame, an international police operation, reported that 218 of its domains (web addresses) were taken down. No arrests were announced, according to The Hacker News. Gootloader came back in late 2025 after a quiet period, so it could return again.",
+    "sources": ["doj", "endgame", "hacker-news", "huntress"]
+  },
+  "whatItIs": [
+    {
+      "text": "Gootloader is a trap set around web searches. Criminals hack real websites and make them appear in search results for contracts, agreements and other legal or business papers.",
+      "sources": ["red-canary", "endgame", "hacker-news"]
+    },
+    {
+      "text": "The download is a loader: a script, meaning a program written as a text file, that opens the way for other criminals. They buy the access and may use it for ransomware, which locks files and demands money.",
+      "sources": ["doj", "expel"]
+    },
+    {
+      "text": "People who search for contracts, templates and similar business papers are the typical victims. The malware checks whether a computer belongs to a company network. The security company Red Canary warns that an infection left in place can well end in data theft or ransomware.",
+      "sources": ["red-canary", "mandiant"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "You search for something like a sample employment agreement, and one of the results is a hacked website. In one documented case the search was for an implied employment agreement.",
+      "sources": ["dfir-report", "red-canary"]
+    },
+    {
+      "text": "On some of these sites the page looks like a forum where somebody asked exactly your question, and an answer contains the download link. Newer ones show a list of documents with download buttons. Either way the page is a fake placed on a hacked website.",
+      "sources": ["sophos", "dfir-report", "huntress"]
+    },
+    {
+      "text": "The download is a ZIP file, a package that holds other files, and it is named after your search. Inside is a file ending in .js, which is a program and not a document. The infection starts when you double-click it.",
+      "sources": ["red-canary", "expel"]
+    },
+    {
+      "text": "A ZIP from such a page should hold a document. If you find a .js file in it instead, delete it and do not open it. Windows may hide these endings, so switch on file name extensions in File Explorer to see them.",
+      "sources": ["red-canary", "expel", "sophos"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "After the double-click the script works in the background. It sets itself up to start again whenever you sign in to Windows.",
+      "sources": ["expel", "huntress"]
+    },
+    {
+      "text": "It collects a description of the computer, such as the Windows version, the open windows, the files on the desktop and the connected drives, and sends it to the criminals.",
+      "sources": ["huntress"]
+    },
+    {
+      "text": "Later, more tools can be installed that let a person control the computer from far away. In two cases in autumn 2025 the attackers controlled the company's central server within 17 hours, and in another case in under an hour.",
+      "sources": ["huntress"]
+    },
+    {
+      "text": "The attack can end in ransomware. The US Justice Department counts at least 44 victims in the United States with losses of about $28.8 million.",
+      "sources": ["doj"]
+    },
+    {
+      "text": "If you opened the .js file on a work computer, tell your IT team at once, even if nothing seems wrong. In recorded cases the attackers were exploring the network about 20 minutes after the click.",
+      "sources": ["huntress", "red-canary"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming, operators and relationships",
+      "claims": [
+        {
+          "text": "Mandiant attributes the malware and its infrastructure only to UNC2565. Huntress reports that Storm-0494 runs the access operation and hands victims to Vanilla Tempest, formerly DEV-0832, which has deployed Rhysida ransomware.",
+          "sources": ["mandiant", "huntress"]
+        },
+        {
+          "text": "Sophos gave the delivery method its own name in 2021 to separate it from the Gootkit trojan that it had long delivered. Red Canary split the two in 2022, because the loader sometimes brought other payloads.",
+          "sources": ["red-canary", "sophos"]
+        },
+        {
+          "text": "Sources differ on its age and size. The US Justice Department counts at least 25,000 infected computers since 2018. German police, as reported by The Hacker News, speak of millions since it first appeared in 2020, the year ATT&CK also gives.",
+          "sources": ["doj", "hacker-news", "attack"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "Compromised WordPress sites are pushed up in search results for legal and business terms. In 2021 Sophos estimated about 400 hacked servers in use at any time and saw targeting of South Korea, Germany, France and North America.",
+          "sources": ["hacker-news", "sophos"]
+        },
+        {
+          "text": "In the version Sophos studied in 2021, the lure was shown only to visitors who fit. The server checked the User-Agent, the referring search engine and possibly the location, and showed everyone else a forged article that drifts into word salad.",
+          "sources": ["sophos"]
+        },
+        {
+          "text": "Since late 2025 the page carries a custom WOFF2 font, encoded with Z85, that swaps glyph shapes. The source holds meaningless characters while the browser shows a readable file name, so keyword scans of the page find nothing.",
+          "sources": ["huntress"]
+        },
+        {
+          "text": "The payload is requested by POST from the WordPress comment endpoint and arrives XOR-encrypted, with one key per lure file hardcoded in the page.",
+          "sources": ["huntress"]
+        }
+      ]
+    },
+    {
+      "heading": "Malformed ZIP archive",
+      "claims": [
+        {
+          "text": "The browser decodes one small archive and appends it to itself until a set size is reached, which gives 500 to 1,000 concatenated ZIP files. In Expel's example, 76.1 MB of archive held a 287 KB script and 803 repeated headers.",
+          "sources": ["expel"]
+        },
+        {
+          "text": "The End of Central Directory record lacks two bytes, disk number fields are random, and CRC32 and other metadata differ between the local header and the central directory.",
+          "sources": ["expel"]
+        },
+        {
+          "text": "Expel found that many unpackers, such as 7-Zip and WinRAR, fail on these files while the one built into Windows opens them. In observations The DFIR Report shared with Huntress, 7-Zip produced a harmless-looking .txt file where the Windows tool produced the script.",
+          "sources": ["expel", "huntress"]
+        },
+        {
+          "text": "Every download is unique, so file hashes have almost no value for hunting. Expel published a YARA rule that counts more than 100 repeated local file headers and end records instead.",
+          "sources": ["expel"]
+        }
+      ]
+    },
+    {
+      "heading": "Script stages and persistence",
+      "claims": [
+        {
+          "text": "The first script is JScript hidden in legitimate code, for example roughly 100 malicious lines among 10,000. Mandiant tracked three obfuscation variants that trojanized jQuery, Chroma.js and Underscore.js among others.",
+          "sources": ["expel", "mandiant"]
+        },
+        {
+          "text": "Older chains used a scheduled task that starts a second script in AppData. In the 2025 wave a shortcut in the Startup folder opens a second shortcut, which runs the next script by its 8.3 short name.",
+          "sources": ["mandiant", "red-canary", "huntress", "expel"]
+        },
+        {
+          "text": "The resulting process chain is `wscript.exe`, `cscript.exe`, `powershell.exe` and then a second `powershell.exe` with an obfuscated command.",
+          "sources": ["red-canary", "expel"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "The PowerShell stage gathers environment variables, the OS caption, window titles, desktop files and drive space. The result is compressed with GZip, encoded in Base64 and sent to one of ten domains chosen at random, in a loop of 20 seconds.",
+          "sources": ["huntress"]
+        },
+        {
+          "text": "In the variant Mandiant named GOOTLOADER.POWERSHELL, first seen in November 2022, the host data traveled in the Cookie header and the reply was run with Invoke-Expression.",
+          "sources": ["mandiant"]
+        }
+      ]
+    },
+    {
+      "heading": "Follow-on payloads",
+      "claims": [
+        {
+          "text": "Mandiant documented FONELAUNCH, a .NET launcher kept in per-user registry keys such as `Software\\Microsoft\\Phone`, which loads Cobalt Strike BEACON or SNOWCONE from a neighboring key.",
+          "sources": ["mandiant"]
+        },
+        {
+          "text": "Sophos listed REvil, Gootkit, Kronos and Cobalt Strike as final payloads and saw hollowing of `ImagingDevices.exe`, later of a signed Embarcadero program.",
+          "sources": ["sophos"]
+        },
+        {
+          "text": "In the late 2025 intrusions Huntress found the Supper backdoor, which offers a shell and a SOCKS5 proxy over TCP port 443 with a custom XOR scheme.",
+          "sources": ["huntress"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Alert on `wscript.exe` running a .js file from `AppData\\Local\\Temp`, on `cscript.exe` running a script by its short name, and on `cscript.exe` starting PowerShell.",
+          "sources": ["expel", "red-canary"]
+        },
+        {
+          "text": "Opening .js and .jse files with Notepad by default, set through Group Policy, stops the first step. Expel and Red Canary both recommend it.",
+          "sources": ["expel", "red-canary"]
+        }
+      ]
+    },
+    {
+      "heading": "Takedown of November 2026",
+      "claims": [
+        {
+          "text": "Europol counted 14 servers and 218 domains taken down and 681 infected websites cleaned. The US Justice Department spoke of removal from more than 100 servers, which includes compromised WordPress sites, so the two figures appear to count different things.",
+          "sources": ["endgame", "doj"]
+        },
+        {
+          "text": "Danish police, who helped to clean the sites, believe that the attackers got in with stolen passwords obtained through criminal channels and then installed a backdoor.",
+          "sources": ["politi-dk"]
+        },
+        {
+          "text": "No arrests were announced. The Hacker News reports that Dutch police also carried out further investigations aimed at Gootloader's main suspect.",
+          "sources": ["hacker-news"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1584.001",
+      "name": "Domains",
+      "use": "Legitimate domains are taken over and used as the delivery network for lures and archives.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1608.006",
+      "name": "SEO Poisoning",
+      "use": "Hacked pages are tuned to rank for searches such as agreement or contract templates.",
+      "sources": ["red-canary", "dfir-report"]
+    },
+    {
+      "id": "T1204.001",
+      "name": "Malicious Link",
+      "use": "The victim follows a search result and presses the download link on the fake page.",
+      "sources": ["attack", "sophos"]
+    },
+    {
+      "id": "T1059.007",
+      "name": "JavaScript",
+      "use": "A .js file from the ZIP runs in Windows Script Host and starts the infection.",
+      "sources": ["attack", "expel"]
+    },
+    {
+      "id": "T1059.001",
+      "name": "PowerShell",
+      "use": "The script stages end in PowerShell, which profiles the host, polls the servers and runs what they return.",
+      "sources": ["attack", "huntress"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "Shortcuts in the Startup folder lead to the second script at every sign-in.",
+      "sources": ["attack", "huntress", "expel"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "Earlier versions registered a task that started the second script at logon.",
+      "sources": ["mandiant", "red-canary"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "A Delphi stage was placed into a hollowed ImagingDevices.exe process.",
+      "sources": ["attack", "sophos"]
+    },
+    {
+      "id": "T1497.003",
+      "name": "Time Based Checks",
+      "use": "The script waits more than 22 seconds between some stages to outlast automated analysis.",
+      "sources": ["attack", "sophos"]
+    },
+    {
+      "id": "T1069.002",
+      "name": "Domain Groups",
+      "use": "It expands the USERDNSDOMAIN variable to learn whether the computer belongs to a company domain.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "Further stages are fetched from hardcoded web domains, among them Cobalt Strike.",
+      "sources": ["attack", "mandiant"]
+    }
+  ],
+  "papers": ["goot-camp", "gootloader-malformed-zip"],
+  "sources": [
+    {
+      "id": "doj",
+      "title": "Gootloader Malware Disrupted in International Cyber Operation",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/gootloader-malware-disrupted-international-cyber-operation",
+      "published": "2026-11-12",
+      "kind": "government"
+    },
+    {
+      "id": "endgame",
+      "title": "6.4 million victim datasets secured in international operation against malware networks",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/64-million-victim-datasets-secured-in-international-operation-against-malware-networks",
+      "published": "2026-11-12",
+      "kind": "government"
+    },
+    {
+      "id": "hacker-news",
+      "title": "Operation Endgame Takes Down Gootloader, CastleRAT and StealC Servers, Seizes 6.4M Stolen Logins",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/operation-endgame-takes-down-gootloader.html",
+      "published": "2026-11-13",
+      "kind": "press"
+    },
+    {
+      "id": "politi-dk",
+      "title": "Skadelig kode fjernet fra over 600 hjemmesider (in Danish)",
+      "publisher": "Danish National Special Crime Unit (NSK)",
+      "url": "https://politi.dk/national-enhed-for-saerlig-kriminalitet/nyhedsliste/skadelig-kode-fjernet-fra-over-600-hjemmesider/2026/11/12",
+      "published": "2026-11-12",
+      "kind": "government"
+    },
+    {
+      "id": "expel",
+      "title": "Planned failure: Gootloader's malformed ZIP actually works perfectly",
+      "publisher": "Expel",
+      "url": "https://expel.com/blog/gootloaders-malformed-zip/",
+      "published": "2026-01-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "huntress",
+      "title": "Gootloader Returns: What Goodies Did They Bring?",
+      "publisher": "Huntress",
+      "url": "https://www.huntress.com/blog/gootloader-threat-detection-woff2-obfuscation",
+      "published": "2025-11-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "red-canary",
+      "title": "Threat Detection Report: Gootloader",
+      "publisher": "Red Canary",
+      "url": "https://redcanary.com/threat-detection-report/threats/gootloader/",
+      "published": "2025",
+      "kind": "vendor"
+    },
+    {
+      "id": "dfir-report",
+      "title": "SEO Poisoning to Domain Control: The Gootloader Saga Continues",
+      "publisher": "The DFIR Report",
+      "url": "https://thedfirreport.com/2024/02/26/seo-poisoning-to-domain-control-the-gootloader-saga-continues/",
+      "published": "2024-02-26",
+      "kind": "research"
+    },
+    {
+      "id": "mandiant",
+      "title": "Welcome to Goot Camp: Tracking the Evolution of GOOTLOADER Operations",
+      "publisher": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-evolution-gootloader-operations",
+      "published": "2023-01-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "sophos",
+      "title": "\"Gootloader\" expands its payload delivery options",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/gootloader-expands-its-payload-delivery-options",
+      "published": "2021-03-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Gootloader, Software S1138",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1138/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

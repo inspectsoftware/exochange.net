@@ -1,0 +1,18 @@
+{
+  "id": "schrodingers-rat",
+  "title": "Schrödinger's RAT: Profiling the Stakeholders in the Remote Access Trojan Ecosystem",
+  "authors": [
+    "Mohammad Rezaeirad",
+    "Brown Farinholt",
+    "Hitesh Dharmdasani",
+    "Paul Pearce",
+    "Kirill Levchenko",
+    "Damon McCoy"
+  ],
+  "publisher": "USENIX Security Symposium",
+  "year": 2018,
+  "url": "https://www.usenix.org/conference/usenixsecurity18/presentation/rezaeirad",
+  "topics": ["remote access"],
+  "families": ["njrat"],
+  "summary": "Measures who attacks whom with njRAT and DarkComet by taking over expired server names. Of 828,137 addresses that connected, over 99 percent were likely not real victims, a warning for anyone who counts infections."
+}

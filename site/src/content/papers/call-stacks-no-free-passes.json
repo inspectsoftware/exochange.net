@@ -1,0 +1,11 @@
+{
+  "id": "call-stacks-no-free-passes",
+  "title": "Call Stacks: No More Free Passes For Malware",
+  "authors": ["John Uhlmann"],
+  "publisher": "Elastic Security Labs",
+  "year": 2025,
+  "url": "https://www.elastic.co/security-labs/threat-command/call-stacks-no-more-free-passes-for-malware",
+  "topics": ["detection", "evasion", "injection"],
+  "families": [],
+  "summary": "A call stack shows which code asked Windows to do something. Explains how security products record it, where it can mislead, and why malware that fakes its call stack often creates new traces."
+}

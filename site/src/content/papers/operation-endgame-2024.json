@@ -1,0 +1,11 @@
+{
+  "id": "operation-endgame-2024",
+  "title": "Major Botnets Disrupted via Global Law Enforcement Takedown",
+  "authors": ["Proofpoint Threat Research"],
+  "publisher": "Proofpoint",
+  "year": 2024,
+  "url": "https://www.proofpoint.com/us/blog/threat-insight/major-botnets-disrupted-global-law-enforcement-takedown",
+  "topics": ["loader", "takedown"],
+  "families": ["smoke-loader", "bumblebee"],
+  "summary": "Overview of the May 2024 action of Operation Endgame. For each targeted loader it sums up who used it, how often it appeared in email campaigns and what it installed next."
+}

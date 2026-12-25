@@ -1,0 +1,19 @@
+{
+  "id": "ransomware-economics",
+  "title": "Ransomware Economics: A Two-Step Approach To Model Ransom Paid",
+  "authors": [
+    "Tom Meurs",
+    "Edward Cartwright",
+    "Anna Cartwright",
+    "Marianne Junger",
+    "Raphael Hoheisel",
+    "Erik Tews",
+    "Abhishta Abhishta"
+  ],
+  "publisher": "APWG Symposium on Electronic Crime Research",
+  "year": 2023,
+  "url": "https://docs.apwg.org/ecrimeresearch/2023/20240079631286198.pdf",
+  "topics": ["ransomware", "economics"],
+  "families": [],
+  "summary": "Uses 382 attacks known to Dutch police or an incident response company to ask who pays and how much. Backups strongly affect the decision to pay, while insurance and stolen data go with higher sums."
+}

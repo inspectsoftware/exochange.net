@@ -1,0 +1,15 @@
+---
+import { situations } from "../knowledge/labels.ts";
+import { guides } from "../knowledge/library.ts";
+---
+
+<ul class="situations plain">
+  {
+    guides.map(({ slug, summary }) => (
+      <li>
+        <a href={`/guides/${slug}/`}>{situations[slug]}</a>
+        <p>{summary}</p>
+      </li>
+    ))
+  }
+</ul>

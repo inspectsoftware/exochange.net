@@ -1,0 +1,11 @@
+{
+  "id": "trusting-trust",
+  "title": "Reflections on Trusting Trust",
+  "authors": ["Ken Thompson"],
+  "publisher": "Communications of the ACM",
+  "year": 1984,
+  "url": "https://doi.org/10.1145/358198.358210",
+  "topics": ["theory", "history"],
+  "families": [],
+  "summary": "Turing Award lecture that builds a compiler which quietly plants a back door and then hides itself from the source code. Its lesson is that reading source code alone can't establish trust."
+}

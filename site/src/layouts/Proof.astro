@@ -1,0 +1,18 @@
+---
+import type { Citation } from "../knowledge/citations.ts";
+import { readableDate } from "../knowledge/dates.ts";
+
+type Props = { citations: Citation[] };
+const { citations } = Astro.props;
+---
+
+<ul class="proof-list plain">
+  {
+    citations.map(({ number, anchor, source }) => (
+      <li>
+        <a href={`#${anchor}`}>[{number}]<span class="publisher"> {source.publisher}</span></a>
+        {source.published && <time datetime={source.published}>{readableDate(source.published)}</time>}
+      </li>
+    ))
+  }
+</ul>

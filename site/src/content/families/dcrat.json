@@ -1,0 +1,359 @@
+{
+  "slug": "dcrat",
+  "aliases": ["Dark Crystal RAT", "DarkCrystal RAT", "DcRat"],
+  "oneLine": "DCRat lets criminals watch and control a Windows computer. It is cheap, and it is often hidden in game cheats and cracked programs.",
+  "firstSeen": {
+    "year": 2018,
+    "sources": ["kaspersky-2025", "blackberry-2022"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active. On August 13, 2026 the security company Trellix described an attack from that year, and in September researchers at Huntress found an old copy in a fake Grand Theft Auto VI download. Spamhaus, which tracks harmful servers, counted 447 DCRat control servers (computers that send it orders) in the first half of 2026, down 11%. The reports used here record no arrest or takedown. Two programs share this name.",
+    "sources": ["trellix-2026", "huntress-2026", "spamhaus-2026", "blackberry-2022"]
+  },
+  "whatItIs": [
+    {
+      "text": "DCRat, short for Dark Crystal RAT, is a remote access trojan: a hidden program that lets a stranger use your computer. It first appeared in 2018 and is sold mainly on Russian-language forums, for about $5 to $7 for two months.",
+      "sources": ["kaspersky-2025", "blackberry-2022", "ibm-2025"]
+    },
+    {
+      "text": "A second program, DcRat, is free on GitHub, a site where programmers share code. It grew out of AsyncRAT, another remote access trojan, and reports often mix the two up. For an ordinary person the effect is much the same: someone else can spy on and control the computer.",
+      "sources": ["blackberry-2022", "eset-2025", "attack"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "YouTube videos about game cheats, game bots and cracked programs (paid software offered for free). The link below the video leads to a compressed file (a package that holds other files), and its password is in the description too. Some of these videos came from stolen accounts.",
+      "sources": ["kaspersky-2025"]
+    },
+    {
+      "text": "Fake game downloads. A supposed leak of Grand Theft Auto VI, reported by Huntress in September 2026, installed DCRat and njRAT along with a password stealer and a program that destroyed files. Most of these programs were already years old.",
+      "sources": ["huntress-2026"]
+    },
+    {
+      "text": "Tools that promise to activate Windows for free. The security company EclecticIQ found such tools aimed at people in Ukraine, one of them on a file-sharing network (as a torrent). They installed DCRat in the background. The company is highly confident that Sandworm, a group tied to Russia's military intelligence, was behind it.",
+      "sources": ["eclecticiq-2025"]
+    },
+    {
+      "text": "Fake booking emails. In a campaign reported in January 2026, hotel staff got a message about a canceled reservation. The page behind it showed a fake blue error screen and told them to paste a \"repair\" command. Never paste a command that a web page gives you.",
+      "sources": ["securonix-2026"]
+    },
+    {
+      "text": "Emails that look like letters from a court. They were seen in Colombia in 2025, and similar legal letters in Spanish were still used in 2026.",
+      "sources": ["zscaler-2025", "ibm-2025", "trellix-2026"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It records what you type and takes pictures of your screen.",
+      "sources": ["blackberry-2022", "kaspersky-2025"]
+    },
+    {
+      "text": "From your browser it copies passwords, payment cards and cookies, the small files that keep you signed in to websites. Cookies can let criminals into your accounts without a password.",
+      "sources": ["blackberry-2022"]
+    },
+    {
+      "text": "It also looks for accounts of the game store Steam and the chat apps Discord and Telegram.",
+      "sources": ["blackberry-2022", "splunk-2022"]
+    },
+    {
+      "text": "Extra parts can switch on the webcam and the microphone.",
+      "sources": ["kaspersky-2025", "ibm-2025", "eset-2025"]
+    },
+    {
+      "text": "More malware can follow. In the hotel campaign the attackers used DCRat to install a program that uses the computer to earn cryptocurrency for them.",
+      "sources": ["securonix-2026"]
+    },
+    {
+      "text": "It can set itself to start again after a restart in several ways, so deleting one file may not be enough.",
+      "sources": ["blackberry-2022", "splunk-2022"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming: two programs, one name",
+      "claims": [
+        {
+          "text": "Dark Crystal RAT is a commercial product run by one developer, with a PHP backend over HTTP or HTTPS. The open-source DcRat by GitHub user qwqdanchun is an AsyncRAT descendant. BlackBerry judged them most likely unrelated.",
+          "sources": ["blackberry-2022", "eset-2025"]
+        },
+        {
+          "text": "ATT&CK S9017 covers the AsyncRAT variant. Some reports blend both: Censys and Tao Goldi call the qwqdanchun code Dark Crystal RAT. Trellix uses that name, and IBM describes the sold product, although their samples carry the mutex DcRatMutex_qwqdanchun.",
+          "sources": ["attack", "censys-2026", "taogoldi-2026", "ibm-2025", "trellix-2026"]
+        },
+        {
+          "text": "Spamhaus does not say which program its DCRat count covers, so trend figures may include both.",
+          "sources": ["spamhaus-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Dark Crystal RAT: product and configuration",
+      "claims": [
+        {
+          "text": "It was relaunched in 2019 with a plugin format named DCLIB, followed by a plugin editor, DCRat Studio, in October 2020. The client is .NET and the admin tool is JPHP, with a remote kill switch read from the developer's GitHub space.",
+          "sources": ["blackberry-2022"]
+        },
+        {
+          "text": "The settings are a Base64 string that decodes to JSON with keys such as H1 and H2 (C2 addresses), TAG, MUTEX, DBG, BCS, AUR and AS (automatic stealer). The default mutex is DCR_MUTEX- plus 20 random alphanumeric characters.",
+          "sources": ["blackberry-2022"]
+        },
+        {
+          "text": "Splunk's sample added a compression stage to the settings, matched operator commands by hash and asked ipinfo[.]io/json for the public address.",
+          "sources": ["splunk-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Dark Crystal RAT: persistence and delays",
+      "claims": [
+        {
+          "text": "It uses Run keys in HKLM or HKCU, the Winlogon Shell value, a logon task with the highest run level and a second task that repeats every 5 to 15 minutes. The copy takes the name of a random running process.",
+          "sources": ["blackberry-2022"]
+        },
+        {
+          "text": "Batch files use w32tm /stripchart /computer:localhost /period:5 /dataonly /samples:2 as a delay. DisableTaskMgr set to 1 is another trace on the host.",
+          "sources": ["blackberry-2022", "splunk-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Open-source DcRat: configuration and plugins",
+      "claims": [
+        {
+          "text": "A 48 KB stub, version 1.0.7, encrypts each field with AES-256-CBC and HMAC-SHA256. Keys come from PBKDF2 with 50,000 rounds and the salt DcRatByqwqdanchun; the layout is HMAC (32 bytes), IV (16 bytes), ciphertext.",
+          "sources": ["taogoldi-2026"]
+        },
+        {
+          "text": "Plugins arrive from the server and are kept as GZip data in HKCU\\Software\\<HWID>\\<hash>. Settings names are split, for example Hos_ts, Por_ts and BS_OD, which breaks simple string rules.",
+          "sources": ["taogoldi-2026"]
+        },
+        {
+          "text": "It patches AMSI and ETW, talks in MessagePack and ends processes on a list that includes Taskmgr.exe and MsMpEng.exe. Plugins cover webcam, microphone, Discord tokens and a simple AES-256 file encryptor.",
+          "sources": ["eset-2025"]
+        },
+        {
+          "text": "Zscaler's sample checked the server against an embedded certificate, a feature it says was added later. That let Zscaler list 24 hosts with the same issuer, only some of them likely run by this actor.",
+          "sources": ["zscaler-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Campaigns",
+      "claims": [
+        {
+          "text": "Kaspersky, March 2025 (Dark Crystal RAT): at least 57 new second-level domains since January, many with the word nyashka, and 34 plugins collected over the years. 80% of the samples using these domains reached users in Russia.",
+          "sources": ["kaspersky-2025"]
+        },
+        {
+          "text": "EclecticIQ, February 2025: it assesses with high confidence that Sandworm spreads trojanized KMS activators, likely since late 2023. The BACKORDER loader adds Defender exclusions and saves DCRat as kms2023.exe with a copy named staticfile.exe. DCRat then creates two scheduled tasks for the copy.",
+          "sources": ["eclecticiq-2025"]
+        },
+        {
+          "text": "CERT-UA, March 2025: Signal messages, some from hijacked accounts of known contacts, carried archives with a PDF and the DarkTortilla crypter, which launched DCRat. Targets were staff of defense companies and individual members of Ukraine's Defense Forces. The cluster is UAC-0200, active since at least summer 2024.",
+          "sources": ["certua-2025"]
+        },
+        {
+          "text": "Open-source line in Colombia: SVG attachment, fake judicial site, JavaScript and PowerShell, then the Caminho loader (also called VMDetectLoader), which hollows MSBuild.exe. Zscaler attributes it to BlindEagle with medium confidence.",
+          "sources": ["zscaler-2025"]
+        },
+        {
+          "text": "PHALT#BLYX: pasted PowerShell fetches an MSBuild project, adds Defender exclusions, runs staxs.exe and hollows aspnet_compiler.exe. DeleteApp.url in the Startup folder keeps it alive. Securonix calls it DCRat but notes that its structure matches AsyncRAT.",
+          "sources": ["securonix-2026"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "A fake blue screen in the browser tells the visitor to paste a PowerShell command into the Run box.",
+      "sources": ["securonix-2026"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "Both programs called DCRat can log keystrokes.",
+      "sources": ["attack", "blackberry-2022", "kaspersky-2025"]
+    },
+    {
+      "id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "use": "The open-source variant keeps its settings encrypted with AES-256.",
+      "sources": ["attack", "zscaler-2025"]
+    },
+    {
+      "id": "T1573.002",
+      "name": "Asymmetric Cryptography",
+      "use": "A certificate in the settings is used to authenticate the C2 server.",
+      "sources": ["attack", "zscaler-2025"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "It patches the Antimalware Scan Interface in memory, and some loaders add Defender exclusions first.",
+      "sources": ["attack", "taogoldi-2026", "securonix-2026"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "Dark Crystal RAT creates a logon task and a task that repeats every 5 to 15 minutes.",
+      "sources": ["blackberry-2022", "eclecticiq-2025"]
+    },
+    {
+      "id": "T1547.004",
+      "name": "Winlogon Helper DLL",
+      "use": "Dark Crystal RAT adds its path to the Winlogon Shell value next to explorer.exe.",
+      "sources": ["blackberry-2022", "splunk-2022"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "The stealer function of Dark Crystal RAT reads passwords and cards saved in browsers.",
+      "sources": ["blackberry-2022"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "The stealer function also collects browser cookies.",
+      "sources": ["blackberry-2022"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "Loaders run DCRat inside MSBuild.exe or AddInProcess32.exe after replacing the original code.",
+      "sources": ["zscaler-2025", "trellix-2026"]
+    },
+    {
+      "id": "T1574.001",
+      "name": "DLL",
+      "use": "In the 2026 campaign a decoy program loads fake Brotli libraries that decrypt and start the payload.",
+      "sources": ["trellix-2026"]
+    }
+  ],
+  "papers": ["dcrat-returns", "asyncrat-family-overview", "asyncrat-forks"],
+  "sources": [
+    {
+      "id": "attack",
+      "title": "DCRAT, Software S9017",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S9017/",
+      "kind": "attack"
+    },
+    {
+      "id": "huntress-2026",
+      "title": "Grand Theft Auto VI hype leads to malware",
+      "publisher": "Huntress",
+      "url": "https://web.archive.org/web/20261218114252/https://www.huntress.com/blog/fake-gta6-download-malware-analysis",
+      "published": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "trellix-2026",
+      "title": "Signed, sealed, injected: The mechanics of DCRat in 2026",
+      "publisher": "Trellix",
+      "url": "https://web.archive.org/web/20261126054328/https://www.trellix.com/blogs/research/signed-sealed-injected-dcrat-mechanics-2026/",
+      "published": "2026-08-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://www.spamhaus.org/resource-hub/botnet-c-c/botnet-threat-update-january-to-june-2026/",
+      "published": "2026-07-10",
+      "kind": "research"
+    },
+    {
+      "id": "censys-2026",
+      "title": "AsyncRAT Family Threat Overview",
+      "publisher": "Censys",
+      "url": "https://censys.com/blog/asyncrat-family-threat-overview/",
+      "published": "2026-06-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "taogoldi-2026",
+      "title": "DcRAT in 48KB: Cracking the Config, Mapping the Plugin Loader, and Why the Stub IS the Malware",
+      "publisher": "Tao Goldi",
+      "url": "https://web.archive.org/web/20261024163022/https://taogoldi.github.io/reverse-engineer/blog/dcrat-48kb-config-crack/",
+      "published": "2026-04-10",
+      "kind": "research"
+    },
+    {
+      "id": "securonix-2026",
+      "title": "Analyzing PHALT#BLYX: How Fake BSODs and Trusted Build Tools Are Used to Construct a Malware Infection",
+      "publisher": "Securonix",
+      "url": "https://www.securonix.com/blog/analyzing-phaltblyx-how-fake-bsods-and-trusted-build-tools-are-used-to-construct-a-malware-infection/",
+      "published": "2026-01-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "zscaler-2025",
+      "title": "BlindEagle Targets Colombian Government Agency with Caminho and DCRAT",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/blindeagle-targets-colombian-government-agency-caminho-and-dcrat",
+      "published": "2025-12-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "eset-2025",
+      "title": "Unmasking AsyncRAT: Navigating the labyrinth of forks",
+      "publisher": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/unmasking-asyncrat-navigating-labyrinth-forks/",
+      "published": "2025-07-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "ibm-2025",
+      "title": "IBM X-Force Threat Analysis: DCRat presence growing in Latin America",
+      "publisher": "IBM X-Force",
+      "url": "https://www.ibm.com/think/x-force/dcrat-presence-growing-in-latin-america",
+      "published": "2025-06-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "certua-2025",
+      "title": "UAC-0200: Шпигунство за оборонно-промисловим комплексом за допомогою DarkCrystal RAT (CERT-UA#14045)",
+      "publisher": "CERT-UA",
+      "url": "https://cert.gov.ua/article/6282737",
+      "published": "2025-03",
+      "kind": "government"
+    },
+    {
+      "id": "kaspersky-2025",
+      "title": "DCRat backdoor returns",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/new-wave-of-attacks-with-dcrat-backdoor-distributed-by-maas/115850/",
+      "published": "2025-03-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "eclecticiq-2025",
+      "title": "Sandworm APT Targets Ukrainian Users with Trojanized Microsoft KMS Activation Tools in Cyber Espionage Campaigns",
+      "publisher": "EclecticIQ",
+      "url": "https://blog.eclecticiq.com/sandworm-apt-targets-ukrainian-users-with-trojanized-microsoft-kms-activation-tools-in-cyber-espionage-campaigns",
+      "published": "2025-02-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "splunk-2022",
+      "title": "Dark Crystal RAT Agent Deep Dive",
+      "publisher": "Splunk Threat Research Team",
+      "url": "https://www.splunk.com/en_us/blog/security/dark-crystal-rat-agent-deep-dive.html",
+      "published": "2022-10-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "blackberry-2022",
+      "title": "How DCRat (AKA Dark Crystal) Works",
+      "publisher": "BlackBerry",
+      "url": "https://web.archive.org/web/20250118095932/https://blogs.blackberry.com/en/2022/05/dirty-deeds-done-dirt-cheap-russian-rat-offers-backdoor-bargains",
+      "published": "2022-05-09",
+      "kind": "vendor"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

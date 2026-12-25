@@ -1,0 +1,11 @@
+{
+  "id": "vidar-vm-string-obfuscation",
+  "title": "Vidar Adds Virtual Machine and Custom Stream Ciphers For String Obfuscation",
+  "authors": ["Ismael Garcia Perez"],
+  "publisher": "Zscaler ThreatLabz",
+  "year": 2026,
+  "url": "https://www.zscaler.com/blogs/security-research/vidar-adds-virtual-machine-and-custom-stream-ciphers-string-obfuscation",
+  "topics": ["stealer", "evasion", "reverse engineering"],
+  "families": ["vidar"],
+  "summary": "Tracks Vidar's string protection from single-byte XOR through ChaCha20 to a small bytecode interpreter whose opcodes and stream cipher change with every build. Useful for anyone who writes extractors for it."
+}

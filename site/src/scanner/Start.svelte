@@ -1,0 +1,109 @@
+<script lang="ts">
+import { findHash } from "./hash-text.ts";
+
+type Props = {
+  offline: boolean;
+  fileProblem: string;
+  dragging: boolean;
+  takesFocus: boolean;
+  onfile: (file: File) => void;
+  onhash: (hash: string) => void;
+  onfiletouched: () => void;
+  onhashtouched: () => void;
+};
+
+let {
+  offline = $bindable(),
+  fileProblem,
+  dragging,
+  takesFocus,
+  onfile,
+  onhash,
+  onfiletouched,
+  onhashtouched,
+}: Props = $props();
+
+let hashText = $state("");
+let hashProblem = $state("");
+let hashField = $state<HTMLInputElement>();
+
+function choose({ currentTarget }: { currentTarget: HTMLInputElement }) {
+  const [file] = currentTarget.files ?? [];
+  if (file) onfile(file);
+}
+
+function reject(problem: string) {
+  hashProblem = problem;
+  hashField?.focus();
+}
+
+function lookUp(event: SubmitEvent) {
+  event.preventDefault();
+  const search = findHash(hashText);
+  if ("problem" in search) {
+    return reject(
+      search.problem === "several"
+        ? "Paste one fingerprint at a time."
+        : "That isn't a fingerprint. It should be 32, 40 or 64 characters, using only 0-9 and a-f.",
+    );
+  }
+  if (offline) {
+    return reject("Turn off Offline check first, because a lookup sends the fingerprint.");
+  }
+  onhash(search.found);
+}
+</script>
+
+<section class="desk start" class:dragging>
+  <h1 tabindex="-1" {@attach takesFocus && ((heading) => heading.focus())}>Is this file malware?</h1>
+  <div class="halves">
+    <div class="stack">
+      <div class="choose">
+        <input
+          id="file"
+          class="visually-hidden"
+          type="file"
+          aria-describedby="file-help"
+          onchange={choose}
+          onfocus={onfiletouched}
+        />
+        <label class="button" for="file" onpointerenter={onfiletouched}>Choose a file</label>
+        <p id="file-help"><span class="for-computers">Or drop it anywhere on this page.</span> Any type, up to 2 GB.</p>
+      </div>
+      <p>Email attachment? Save it without opening it, then choose it here.</p>
+      <p class="problem" role="alert">{fileProblem}</p>
+      <p>
+        {#if offline}
+          Nothing about your file is sent, so we won't check the known-malware lists. The page may still
+          download the scanner itself.
+        {:else}
+          The file stays on your device. We send only its fingerprint, a code worked out from its
+          contents, to look it up in lists of known malware.
+        {/if}
+      </p>
+      <label class="option">
+        <input type="checkbox" bind:checked={offline} onchange={onfiletouched} />
+        Offline check: send nothing about the file
+      </label>
+    </div>
+    <form class="stack" onsubmit={lookUp} novalidate>
+      <label for="hash">Or paste the file's fingerprint (MD5, SHA-1 or SHA-256)</label>
+      <div class="row">
+        <input
+          id="hash"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          bind:this={hashField}
+          bind:value={hashText}
+          onfocus={onhashtouched}
+          aria-invalid={hashProblem !== ""}
+          aria-describedby="hash-problem"
+        />
+        <button class="quiet">Look up</button>
+      </div>
+      <p class="problem" id="hash-problem" role="alert">{hashProblem}</p>
+    </form>
+  </div>
+</section>

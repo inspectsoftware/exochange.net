@@ -1,0 +1,11 @@
+{
+  "id": "sayonara-socgholish",
+  "title": "Sayonara, SocGholish: Operation Endgame Disrupts Major Cybercrime Operation",
+  "authors": ["The Proofpoint Threat Research Team"],
+  "publisher": "Proofpoint",
+  "year": 2026,
+  "url": "https://www.proofpoint.com/us/blog/threat-insight/sayonara-socgholish-operation-endgame-disrupts-major-cybercrime-operation",
+  "topics": ["loader", "takedown", "scripts"],
+  "families": ["socgholish"],
+  "summary": "What SocGholish looked like when police acted in June 2026, from the injected website code to the payloads. The action took down over 100 servers and domains, and 14,971 websites were repaired."
+}

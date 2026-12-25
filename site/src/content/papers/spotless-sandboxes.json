@@ -1,0 +1,16 @@
+{
+  "id": "spotless-sandboxes",
+  "title": "Spotless Sandboxes: Evading Malware Analysis Systems using Wear-and-Tear Artifacts",
+  "authors": [
+    "Najmeh Miramirkhani",
+    "Mahathi Priya Appini",
+    "Nick Nikiforakis",
+    "Michalis Polychronakis"
+  ],
+  "publisher": "IEEE Symposium on Security and Privacy",
+  "year": 2017,
+  "url": "https://www.securitee.org/files/wearntear-oakland2017.pdf",
+  "topics": ["evasion", "detection"],
+  "families": [],
+  "summary": "Real computers show signs of use, analysis machines usually don't. Simple checks for such signs identified sandboxes with 92.86 percent accuracy, and the paper shows how to age a sandbox realistically."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "remcos-part-one",
+  "title": "Dissecting REMCOS RAT: An in-depth analysis of a widespread 2024 malware, Part One",
+  "authors": ["Cyril François", "Samir Bousseaden"],
+  "publisher": "Elastic Security Labs",
+  "year": 2024,
+  "url": "https://www.elastic.co/security-labs/threat-command/dissecting-remcos-rat-part-one",
+  "topics": ["remote access", "injection", "reverse engineering"],
+  "families": ["remcos"],
+  "summary": "First part of a full reverse engineering of Remcos 4.9.3 Pro. Covers the encrypted settings resource, how it stays installed, raises its rights and injects itself, and the clearing of browser data."
+}

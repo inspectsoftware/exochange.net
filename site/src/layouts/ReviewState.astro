@@ -1,0 +1,12 @@
+---
+import { readableDate } from "../knowledge/dates.ts";
+
+type Props = { drafted: string; reviewed: string | null };
+const { drafted, reviewed } = Astro.props;
+---
+
+<p class="review">
+  {reviewed === null && <strong>Draft: not yet reviewed by a person.</strong>}
+  Written <time datetime={drafted}>{readableDate(drafted)}</time>.
+  {reviewed !== null && <>Reviewed by a person <time datetime={reviewed}>{readableDate(reviewed)}</time>.</>}
+</p>

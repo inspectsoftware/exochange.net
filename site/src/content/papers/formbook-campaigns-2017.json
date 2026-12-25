@@ -1,0 +1,11 @@
+{
+  "id": "formbook-campaigns-2017",
+  "title": "Significant FormBook Distribution Campaigns Impacting the U.S. and South Korea",
+  "authors": ["Nart Villeneuve", "Randi Eitzman", "Sandor Nemes", "Tyler Dean"],
+  "publisher": "Mandiant",
+  "year": 2017,
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/formbook-malware-distribution-campaigns",
+  "topics": ["stealer", "injection", "history"],
+  "families": ["formbook"],
+  "summary": "An early detailed study of FormBook: how it was sold, how it hooks other programs to read web forms, and how loading a fresh copy of ntdll.dll gets around monitoring."
+}

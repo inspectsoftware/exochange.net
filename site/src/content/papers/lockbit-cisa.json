@@ -1,0 +1,22 @@
+{
+  "id": "lockbit-cisa",
+  "title": "Understanding Ransomware Threat Actors: LockBit",
+  "authors": [
+    "CISA",
+    "FBI",
+    "MS-ISAC",
+    "ACSC",
+    "CCCS",
+    "NCSC-UK",
+    "ANSSI",
+    "BSI",
+    "CERT NZ",
+    "NCSC NZ"
+  ],
+  "publisher": "CISA",
+  "year": 2023,
+  "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+  "topics": ["ransomware"],
+  "families": ["lockbit"],
+  "summary": "Joint advisory from seven countries, written before the 2024 police action. Follows LockBit from its forerunner ABCD to version 3.0 and later builds, lists the everyday tools its partners misused, and counts about 1,700 attacks in the United States since 2020."
+}

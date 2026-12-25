@@ -1,0 +1,11 @@
+{
+  "id": "computer-viruses-cohen",
+  "title": "Computer Viruses - Theory and Experiments",
+  "authors": ["Fred Cohen"],
+  "publisher": "Fred Cohen & Associates",
+  "year": 1984,
+  "url": "https://all.net/books/virus/index.html",
+  "topics": ["theory", "history"],
+  "families": [],
+  "summary": "Defines the computer virus, reports experiments on real systems and shows that no program can perfectly tell viruses from every other program. That limit still applies to every scanner, including ours."
+}

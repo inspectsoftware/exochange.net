@@ -1,0 +1,11 @@
+{
+  "id": "redline-backend",
+  "title": "Life on a crooked RedLine: Analyzing the infamous infostealer's backend",
+  "authors": ["Alexandre Côté Cyr"],
+  "publisher": "ESET Research",
+  "year": 2024,
+  "url": "https://www.eset.com/blog/en/research/life-crooked-redline-analyzing-infamous-infostealers-backend/",
+  "topics": ["stealer", "economics", "reverse engineering"],
+  "families": ["redline"],
+  "summary": "Examines the server side of a rented stealer: the customer panel, the backend modules and the GitHub dead drops used for login. Source code comparison leads ESET to one creator for RedLine and META."
+}

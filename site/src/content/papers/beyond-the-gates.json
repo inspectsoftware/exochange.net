@@ -1,0 +1,20 @@
+{
+  "id": "beyond-the-gates",
+  "title": "Beyond The Gates: An Empirical Analysis of HTTP-Managed Password Stealers and Operators",
+  "authors": [
+    "Athanasios Avgetidis",
+    "Omar Alrawi",
+    "Kevin Valakuzhy",
+    "Charles Lever",
+    "Paul Burbage",
+    "Angelos D. Keromytis",
+    "Fabian Monrose",
+    "Manos Antonakakis"
+  ],
+  "publisher": "USENIX Security Symposium",
+  "year": 2023,
+  "url": "https://www.usenix.org/conference/usenixsecurity23/presentation/avgetidis",
+  "topics": ["stealer", "economics"],
+  "families": [],
+  "summary": "Follows more than 4,500 operators of ten password stealer families. Shows how they hide behind proxies, how services lower the skill needed, and that providers may keep up to 98 percent as profit."
+}

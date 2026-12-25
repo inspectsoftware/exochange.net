@@ -1,0 +1,11 @@
+{
+  "id": "bumblebee-adaptixc2-akira",
+  "title": "From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira",
+  "authors": ["Jake", "Dino", "Ahmed Farouk", "Mattison Schuch"],
+  "publisher": "The DFIR Report",
+  "year": 2026,
+  "url": "https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/",
+  "topics": ["loader", "ransomware", "detection"],
+  "families": ["bumblebee", "akira"],
+  "summary": "Step by step account of a break-in that began with a search for an IT tool and ended with Akira ransomware on two domains. Shows each step in the logs, from the fake installer to data theft."
+}

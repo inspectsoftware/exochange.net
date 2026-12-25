@@ -1,0 +1,378 @@
+{
+  "slug": "lockbit",
+  "aliases": [
+    "ABCD",
+    "LockBit Red",
+    "LockBit Black",
+    "LockBit Green",
+    "LockBit 2.0",
+    "LockBit 3.0",
+    "LockBit 5.0"
+  ],
+  "oneLine": "LockBit locks files on a whole network and demands money. It is rented out to many criminals, and a leaked copy is used by people outside the group.",
+  "firstSeen": {
+    "year": 2019,
+    "sources": ["cisa-lockbit-2023", "ahnlab-2026"]
+  },
+  "status": {
+    "short": "Weakened, still active",
+    "text": "Weakened, but still active. Police took over its systems in February 2024, and version 5.0 followed in September 2025. The security company Check Point counted 163 claimed victims in the first quarter of 2026, then fewer in each quarter. The group makes these claims itself.",
+    "sources": ["nca-2024", "trend-2025", "checkpoint-2026", "helpnet-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "LockBit is ransomware: it locks files and asks for money to unlock them. The people behind it rent it to other criminals, called affiliates, who carry out the attacks.",
+      "sources": ["cisa-lockbit-2023"]
+    },
+    {
+      "text": "It is mostly used against organizations. Britain's National Crime Agency found that more than 7,000 attacks were built with it between June 2022 and February 2024, including attacks on over 100 hospitals and healthcare companies.",
+      "sources": ["nca-2024"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Email. In April 2024, millions of messages a day under the name Jenny Green carried a ZIP file, a package that holds other files. Opening the program inside it downloaded LockBit, which then locked the files on that computer.",
+      "sources": ["proofpoint-2024"]
+    },
+    {
+      "text": "Stolen or guessed passwords for the tools people use to work on a company computer from outside, such as Remote Desktop or a VPN.",
+      "sources": ["cisa-lockbit-2023"]
+    },
+    {
+      "text": "Security flaws in programs and devices that can be reached from the internet and were not updated.",
+      "sources": ["cisa-lockbit-2023", "ahnlab-2026"]
+    },
+    {
+      "text": "Harmful or hacked websites that someone visits during normal browsing.",
+      "sources": ["cisa-lockbit-2023"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It locks the files on the computer and in shared folders and adds a random ending to their names. A text file explains how to contact the criminals.",
+      "sources": ["trend-2025", "cisa-lockbit3-2023"]
+    },
+    {
+      "text": "Version 3.0 also changes the desktop picture and the file icons to its own.",
+      "sources": ["cisa-lockbit3-2023"]
+    },
+    {
+      "text": "The backup copies that Windows keeps by itself are deleted and backup programs are stopped, so a separate backup that was not connected matters a lot.",
+      "sources": ["cisa-lockbit3-2023", "ahnlab-2026"]
+    },
+    {
+      "text": "Attackers also copy files and threaten to publish them if nobody pays. Your data can be exposed this way through a company you deal with.",
+      "sources": ["cisa-lockbit3-2023", "cisa-lockbit-2023"]
+    },
+    {
+      "text": "Paying did not always help. Britain's National Crime Agency found many cases where the unlocking tool failed, and stolen data was not routinely deleted after payment.",
+      "sources": ["nca-2024"]
+    },
+    {
+      "text": "Some victims from before the 2024 police action may be able to recover files. In June 2024 the FBI said that it held over 7,000 keys for unlocking them, and it asked victims to report at ic3.gov.",
+      "sources": ["fbi-2024"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and versions",
+      "claims": [
+        {
+          "text": "CISA's timeline: ABCD in September 2019, the LockBit name in January 2020, LockBit 2.0 (Red) with StealBit in June 2021, a Linux and ESXi locker in October 2021, LockBit 3.0 (Black) in March 2022, and LockBit Green with Conti code in January 2023.",
+          "sources": ["cisa-lockbit-2023"]
+        },
+        {
+          "text": "The LockBit 3.0 builder leaked in September 2022, so a LockBit Black sample does not prove that the group itself was involved. Proofpoint did not attribute the 2024 Phorpiex campaign to any known actor.",
+          "sources": ["cisa-lockbit-2023", "proofpoint-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline",
+      "claims": [
+        {
+          "text": "In February 2024 the NCA announced control of the group's services, including its leak site. In May 2024 the UK, US and Australia named and sanctioned Dmitry Khoroshev as LockBitSupp. The NCA counted 194 affiliates before the action and 69 active ones after it.",
+          "sources": ["nca-2024"]
+        },
+        {
+          "text": "Rostislav Panev, accused of developing LockBit code, was arrested in Israel in August 2024 and extradited to the United States in March 2025. By then US authorities had charged seven people; Khoroshev remained at large.",
+          "sources": ["securityweek-2025"]
+        },
+        {
+          "text": "Court records show that a hearing on a plea agreement for Panev was planned for December 1, 2026. That day the court extended the deadlines instead. We found no plea or verdict up to December 25, 2026.",
+          "sources": ["docket-panev"]
+        },
+        {
+          "text": "In May 2025 it became known that the group's own affiliate panel had been hacked. The database, apparently copied on April 29, held 4,442 negotiation messages from December 19 on and 75 user accounts with plaintext passwords.",
+          "sources": ["bleeping-2025"]
+        },
+        {
+          "text": "LockBit 5.0 was launched on the RAMP forum in September 2025. Check Point counted 163 listed victims in Q1 2026, up 106% from the previous quarter, and reported that the group left the top ten in Q3 2026 after falling every quarter.",
+          "sources": ["checkpoint-2026", "helpnet-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "CISA lists RDP, valid accounts, phishing, drive-by compromise and public-facing flaws. Named examples are Log4Shell (CVE-2021-44228), GoAnywhere (CVE-2023-0669), PaperCut (CVE-2023-27350) and Fortinet SSL VPN (CVE-2018-13379).",
+          "sources": ["cisa-lockbit-2023"]
+        },
+        {
+          "text": "The Phorpiex wave began on April 24, 2024. The ZIP attachment held an .exe that fetched LockBit Black from Phorpiex infrastructure and ran it at once, which Proofpoint calls highly unusual for ransomware at that volume.",
+          "sources": ["proofpoint-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Encryption scheme",
+      "claims": [
+        {
+          "text": "ATT&CK records AES with elliptic curve cryptography for 2.0, and AES-256, ChaCha20 and RSA-2048 for 3.0.",
+          "sources": ["attack-2", "attack-3"]
+        },
+        {
+          "text": "Reports on 5.0 name the ciphers differently. Acronis describes XChaCha20 with Curve25519 on all platforms, while AhnLab describes ChaCha20-Poly1305 with an X25519 and BLAKE2b key exchange.",
+          "sources": ["acronis-2026", "ahnlab-2026"]
+        },
+        {
+          "text": "AhnLab found that files above `0x5000000` bytes are encrypted in units of `0x800000` bytes. The victim public key, file size and Poly1305 value are written to the end of the file, and local data alone is not enough to decrypt it.",
+          "sources": ["ahnlab-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and packing",
+      "claims": [
+        {
+          "text": "LockBit 3.0 can require a 32-character password passed with `-pass`. The password is the key that decrypts the main code, so a sample without it cannot be run or read, and each build has a different hash.",
+          "sources": ["cisa-lockbit3-2023"]
+        },
+        {
+          "text": "The packed 5.0 Windows sample decrypts a PE file in memory. Acronis saw it start `defrag.exe` in a suspended state for process hollowing and patch the first byte of an event tracing function to C3, a plain return.",
+          "sources": ["acronis-2026", "trend-2025"]
+        },
+        {
+          "text": "Trend Micro found the same string hashing and API resolution code in 4.0 and 5.0, and concludes that 5.0 is a continuation and not an imitation.",
+          "sources": ["trend-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Targets beyond Windows",
+      "claims": [
+        {
+          "text": "Version 5.0 has separate Windows, Linux and ESXi builds with similar command-line options. The ESXi build can shut down chosen virtual machines before encryption, and the group also advertises support for Proxmox.",
+          "sources": ["trend-2025", "acronis-2026"]
+        },
+        {
+          "text": "Encryptors for macOS were seen on VirusTotal in April 2023.",
+          "sources": ["cisa-lockbit-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "LockBit 3.0 creates the mutex `Global\\<MD4 hash of machine GUID>`, drops `<Ransomware ID>.README.txt`, and removes shadow copies over WMI with `Win32_ShadowCopy` and `DeleteInstance`.",
+          "sources": ["cisa-lockbit3-2023"]
+        },
+        {
+          "text": "LockBit 5.0 adds a random 16-character extension, compares service names against 63 hardcoded hashes and clears the event logs through `EvtClearLog` after encryption. It exits on systems with Russian language settings or location.",
+          "sources": ["trend-2025"]
+        },
+        {
+          "text": "Data theft tools seen with affiliates include StealBit, Rclone, MEGA and FileZilla. Tools used against security software include Backstab, Defender Control, GMER, PCHunter and TDSSKiller.",
+          "sources": ["cisa-lockbit-2023"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "use": "LockBit encrypts files on local drives and reachable network shares and skips the files Windows needs to run.",
+      "sources": ["attack-3", "cisa-lockbit3-2023"]
+    },
+    {
+      "id": "T1490",
+      "name": "Inhibit System Recovery",
+      "use": "It deletes Volume Shadow Copies through WMI so that Windows cannot restore earlier versions of files.",
+      "sources": ["attack-3", "cisa-lockbit3-2023"]
+    },
+    {
+      "id": "T1489",
+      "name": "Service Stop",
+      "use": "It stops backup, database, security and other services that could get in the way of encryption.",
+      "sources": ["attack-3", "ahnlab-2026"]
+    },
+    {
+      "id": "T1484.001",
+      "name": "Group Policy Modification",
+      "use": "On a domain controller it can push itself to every computer in the domain through Group Policy.",
+      "sources": ["attack-2", "attack-3", "cisa-lockbit3-2023"]
+    },
+    {
+      "id": "T1021.002",
+      "name": "SMB/Windows Admin Shares",
+      "use": "It spreads to other computers over SMB, with PsExec or a list of credentials built into the sample.",
+      "sources": ["attack-3", "cisa-lockbit3-2023"]
+    },
+    {
+      "id": "T1548.002",
+      "name": "Bypass User Account Control",
+      "use": "LockBit 3.0 uses an elevated COM interface through dllhost.exe to get around the User Account Control prompt.",
+      "sources": ["attack-3", "cisa-lockbit3-2023"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "It can turn off Windows Defender and other security software so that it is not detected.",
+      "sources": ["attack-2", "attack-3"]
+    },
+    {
+      "id": "T1685.005",
+      "name": "Clear Windows Event Logs",
+      "use": "It deletes Windows event logs, which removes part of the evidence of what happened.",
+      "sources": ["attack-2", "attack-3", "trend-2025"]
+    },
+    {
+      "id": "T1614.001",
+      "name": "System Language Discovery",
+      "use": "It checks the system language and stops on a list of mainly Eastern European languages.",
+      "sources": ["attack-2", "attack-3"]
+    },
+    {
+      "id": "T1480",
+      "name": "Execution Guardrails",
+      "use": "LockBit 3.0 can depend on a passphrase given at start, which blocks analysis of a sample found alone.",
+      "sources": ["attack-3", "cisa-lockbit3-2023"]
+    }
+  ],
+  "papers": ["lockbit-5", "lockbit-cronos-fallout", "lockbit-cisa"],
+  "sources": [
+    {
+      "id": "cisa-lockbit-2023",
+      "title": "Understanding Ransomware Threat Actors: LockBit (AA23-165A)",
+      "publisher": "CISA, FBI, MS-ISAC and partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+      "published": "2023-06-14",
+      "kind": "government"
+    },
+    {
+      "id": "cisa-lockbit3-2023",
+      "title": "#StopRansomware: LockBit 3.0 (AA23-075A)",
+      "publisher": "CISA, FBI and MS-ISAC",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-075a",
+      "published": "2023-03-16",
+      "kind": "government"
+    },
+    {
+      "id": "nca-2024",
+      "title": "LockBit leader unmasked and sanctioned",
+      "publisher": "UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/lockbit-leader-unmasked-and-sanctioned",
+      "published": "2024-05-07",
+      "kind": "government"
+    },
+    {
+      "id": "fbi-2024",
+      "title": "Remarks at the 2024 Boston Conference on Cyber Security",
+      "publisher": "FBI, Bryan Vorndran",
+      "url": "https://www.fbi.gov/news/speeches-and-testimony/fbi-cyber-assistant-director-bryan-vorndran-s-remarks-at-the-2024-boston-conference-on-cyber-security",
+      "published": "2024-06-05",
+      "kind": "government"
+    },
+    {
+      "id": "attack-2",
+      "title": "LockBit 2.0, Software S1199",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1199/",
+      "kind": "attack"
+    },
+    {
+      "id": "attack-3",
+      "title": "LockBit 3.0, Software S1202",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1202/",
+      "kind": "attack"
+    },
+    {
+      "id": "trend-2025",
+      "title": "New LockBit 5.0 Targets Windows, Linux, ESXi",
+      "publisher": "Trend Micro (TrendAI)",
+      "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/lockbit-5-targets-windows-linux-esxi",
+      "published": "2025-09-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "acronis-2026",
+      "title": "LockBit strikes with new 5.0 version, targeting Windows, Linux and ESXI systems",
+      "publisher": "Acronis Threat Research Unit",
+      "url": "https://www.acronis.com/en/tru/posts/lockbit-strikes-with-new-50-version-targeting-windows-linux-and-esxi-systems/",
+      "published": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "ahnlab-2026",
+      "title": "In-Depth Analysis Report on LockBit 5.0: Operation and Countermeasures",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/91945/",
+      "published": "2026-01-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-2026",
+      "title": "The State of Ransomware - Q1 2026",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/",
+      "published": "2026-05-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint-2024",
+      "title": "Security Brief: Millions of Messages Distribute LockBit Black Ransomware",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-millions-messages-distribute-lockbit-black-ransomware",
+      "published": "2024-05-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "helpnet-2026",
+      "title": "Ransomware gangs keep multiplying, even as fewer victims pay",
+      "publisher": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/check-point-ransomware-attacks-q3-2026-report/",
+      "published": "2026-11-24",
+      "kind": "press"
+    },
+    {
+      "id": "bleeping-2025",
+      "title": "LockBit ransomware gang hacked, victim negotiations exposed",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/lockbit-ransomware-gang-hacked-victim-negotiations-exposed/",
+      "published": "2025-05-07",
+      "kind": "press"
+    },
+    {
+      "id": "securityweek-2025",
+      "title": "LockBit Ransomware Developer Extradited to US",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/lockbit-ransomware-developer-extradited-to-us/",
+      "published": "2025-03-14",
+      "kind": "press"
+    },
+    {
+      "id": "docket-panev",
+      "title": "United States v. Panev, 2:26-cr-00551, list of court filings",
+      "publisher": "U.S. District Court for the District of New Jersey, copy on CourtListener",
+      "url": "https://www.courtlistener.com/docket/75079053/united-states-v-panev/",
+      "published": "2026-12-02",
+      "kind": "government"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

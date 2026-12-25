@@ -1,0 +1,15 @@
+{
+  "id": "stealc-amadey-microsoft",
+  "title": "StealC and Amadey: Breaking down infostealers and the cybercrime services that deliver them",
+  "authors": [
+    "Microsoft Threat Intelligence",
+    "Microsoft Defender Security Research Team",
+    "Microsoft Digital Crimes Unit"
+  ],
+  "publisher": "Microsoft Security Blog",
+  "year": 2026,
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/06/24/stealc-and-amadey-breaking-down-infostealers-and-the-cybercrime-services-that-deliver-them/",
+  "topics": ["stealer", "loader", "takedown"],
+  "families": ["stealc", "amadey"],
+  "summary": "Technical breakdown published with the June 2026 disruption. Shows how the Amadey loader registers a victim, takes numbered commands from its server and delivers StealC, and what StealC then collects."
+}

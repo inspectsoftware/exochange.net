@@ -1,0 +1,11 @@
+{
+  "id": "socgholish-ta569",
+  "title": "Unmasking SocGholish: Silent Push Untangles the Malware Web Behind the \"Pioneer of Fake Updates\" and Its Operator, TA569",
+  "authors": ["Silent Push"],
+  "publisher": "Silent Push",
+  "year": 2025,
+  "url": "https://www.silentpush.com/blog/socgholish/",
+  "topics": ["loader", "scripts", "economics"],
+  "families": ["socgholish"],
+  "summary": "Maps the fake browser update business: hacked websites, the traffic filters that choose victims, the use of hijacked subdomains and the criminal groups that buy access from the operator."
+}

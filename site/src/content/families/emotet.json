@@ -1,0 +1,387 @@
+{
+  "slug": "emotet",
+  "aliases": ["Geodo", "Heodo"],
+  "oneLine": "Emotet copies messages, contacts and saved passwords, and lets other criminals put more malware on the same computer. It arrives by email.",
+  "firstSeen": {
+    "year": 2014,
+    "sources": ["eset-2023", "attack"]
+  },
+  "status": {
+    "short": "Quiet since April 2023",
+    "text": "Quiet, but it has come back before. Police took over its servers in January 2021 and it returned in November 2021. The security company ESET reported in July 2023 that it had been silent since the beginning of April 2023, and The Hacker News still knew of no new activity in June 2024. An overview by the security company Radware, edited in November 2026, lists no attack later than 2023.",
+    "sources": ["eurojust-2021", "vmware-2023", "eset-2023", "thn-2024", "radware-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "Emotet is a harmful program for Windows. It appeared in 2014 as a tool for stealing bank details and grew into a large network of infected computers run by one criminal group.",
+      "sources": ["eset-2023", "unit42-2022"]
+    },
+    {
+      "text": "Its operators offered it for hire as a loader, a program that brings in other malware. The EU justice agency Eurojust says access to infected computers was sold to other criminal groups, who used it for data theft and for ransomware, which locks files and demands money.",
+      "sources": ["eurojust-2021"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "It comes by email, with a document attached or a link to one. Past emails posed as invoices, shipping notices or information about COVID-19.",
+      "sources": ["eurojust-2021"]
+    },
+    {
+      "text": "The email can look like a reply from someone you know. Emotet takes real conversations from infected computers and answers in the same thread with a harmful file attached.",
+      "sources": ["cisa-2020", "eset-2023"]
+    },
+    {
+      "text": "Opening the document was often not enough. It asked people to allow macros, which are small programs inside the file, and that click let the hidden code run.",
+      "sources": ["eurojust-2021", "cisa-2020"]
+    },
+    {
+      "text": "In November 2022, an Excel file told people to copy it into a folder that Microsoft Office trusts, so that its hidden code would start without the usual warning.",
+      "sources": ["proofpoint-2022"]
+    },
+    {
+      "text": "In March 2023, ESET saw files for the note program OneNote with a View button that hid the harmful code. Other emails posed as the US tax office, with an attachment named W-9 form.zip.",
+      "sources": ["eset-2023"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It can copy passwords saved in web browsers and email programs. For this it uses password recovery tools that were not written as malware.",
+      "sources": ["eset-2023"]
+    },
+    {
+      "text": "Emails and contacts from the mail programs Outlook and Thunderbird can be read too. The stolen messages are then used to fool the people you write to.",
+      "sources": ["eset-2023"]
+    },
+    {
+      "text": "One part looks for payment card details saved in Google Chrome.",
+      "sources": ["eset-2023"]
+    },
+    {
+      "text": "With stolen logins it can send harmful replies from email accounts, so your contacts may get a bad message that seems to come from you.",
+      "sources": ["eset-2023"]
+    },
+    {
+      "text": "Other malware can follow. TrickBot, IcedID and the Ryuk ransomware are reported examples, so an infected computer may have more than one problem.",
+      "sources": ["attack", "eurojust-2021", "proofpoint-2022"]
+    },
+    {
+      "text": "Some versions tried to reach other computers by guessing passwords, both inside the same network and over nearby Wi-Fi networks.",
+      "sources": ["binarydefense-2020", "attack"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming",
+      "claims": [
+        {
+          "text": "Malpedia lists Geodo and Heodo as synonyms. Unit 42 also mentions Feodo, but Malpedia uses that name for a different banking trojan, also known as Cridex or Bugat. ESET attributes Emotet to the group it calls Mealybug, also tracked as TA542 and MUMMY SPIDER.",
+          "sources": ["malpedia", "malpedia-feodo", "unit42-2022", "eset-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline",
+      "claims": [
+        {
+          "text": "Kaspersky's 2015 analysis covers the banking trojan stage. Version 3 targeted clients of a small number of German, Austrian and Swiss banks and switched to a list of false C2 servers when it detected a virtual machine.",
+          "sources": ["kaspersky-2015"]
+        },
+        {
+          "text": "The January 2021 action by eight countries took control of several hundred servers and redirected victims to police infrastructure. A 2023 paper by VMware and UC Santa Barbara authors adds that Ukraine detained two infrastructure operators and that an uninstall update was pushed to bots.",
+          "sources": ["eurojust-2021", "vmware-2023"]
+        },
+        {
+          "text": "In November 2021 TrickBot began distributing a DLL that turned out to be Emotet, which restarted the botnet as Epochs 4 and 5.",
+          "sources": ["vmware-2023", "unit42-2022"]
+        },
+        {
+          "text": "ESET ties the sharp fall in the summer of 2022 to Microsoft disabling VBA macros in documents from the internet, completed at the end of July 2022. Proofpoint saw the actor vanish on July 13, 2022 and return on November 2, 2022 with hundreds of thousands of emails per day.",
+          "sources": ["eset-2023", "proofpoint-2022"]
+        },
+        {
+          "text": "In 2023 ESET counted three campaigns: Word invoices with VBA from around March 8, OneNote files with embedded VBScript from March 13 to 18, and the fake W-9 archive from March 20. Both Epochs then went quiet at the beginning of April 2023.",
+          "sources": ["eset-2023"]
+        },
+        {
+          "text": "In mid-2024 the agencies behind Operation Endgame publicly asked for information about a person known as Odd, alleged to be behind Emotet, with aliases such as Aron, C700, Mors and Veron.",
+          "sources": ["thn-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "The common 2022 chain was a malicious Office document, a macro, a series of PowerShell commands and then the Emotet DLL. The VMware dataset shows nine waves from January to June 2022.",
+          "sources": ["vmware-2023"]
+        },
+        {
+          "text": "On November 30, 2021, Unit 42 saw fake Google Drive pages lead to a malicious .appinstaller file that posed as an Adobe PDF component, abusing the App Installer protocol that Microsoft later disabled.",
+          "sources": ["unit42-2022"]
+        },
+        {
+          "text": "In March 2023 Epoch 4 used binary padding: both the Word document and the DLL were inflated to more than 500 MB. The macro tried seven hardcoded URLs for a ZIP file and loaded the DLL silently through regsvr32.exe.",
+          "sources": ["trend-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and packing",
+      "claims": [
+        {
+          "text": "Proofpoint describes a packer change in November 2022. The payload moved from an encrypted resource to the .data section, around offset 20, and is still decrypted by XOR with a random plaintext string found in the sample.",
+          "sources": ["proofpoint-2022"]
+        },
+        {
+          "text": "ESET documents control flow flattening, randomized structure member order and masked constants. In late 2022 modules also moved their main and communication functions into timer queue callbacks shared across threads.",
+          "sources": ["eset-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Before the takedown the loader used an embedded RSA public key to protect an AES key generated on the fly. After the return each sample carried two elliptic curve keys, one for ECDH key exchange and one for ECDSA signature checks.",
+          "sources": ["vmware-2023", "eset-2023"]
+        },
+        {
+          "text": "The two Epochs are told apart by their pair of hardcoded keys. From 24,276 DLL payloads seen in early 2022, the VMware team extracted 328 unique C2 IP addresses.",
+          "sources": ["vmware-2023"]
+        },
+        {
+          "text": "Messages are serialized with Protocol Buffers. Binary Defense shows a Deliverable message with a module ID, a binary blob and an execute flag that decides whether the file is dropped, run with a duplicated user token or loaded in memory.",
+          "sources": ["binarydefense-2020"]
+        },
+        {
+          "text": "In November 2022 the bot supported five commands. Number 16343 was new and called rundll32.exe on a randomly named DLL with the export PluginInit, an export also common in IcedID infections.",
+          "sources": ["proofpoint-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Collection targets",
+      "claims": [
+        {
+          "text": "The Chrome card module queries the credit_cards table in %LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Web Data using a statically linked SQLite3 library.",
+          "sources": ["eset-2023"]
+        },
+        {
+          "text": "The Thunderbird modules parse MBOX files. The contact module builds a graph of who writes to whom from the message headers and sends the best connected people first.",
+          "sources": ["eset-2023"]
+        },
+        {
+          "text": "A hardware profiling module delivered on October 10, 2022 picks one of 64 small functions based on the job ID and returns the result, which Proofpoint reads as a way to weed out fake bots.",
+          "sources": ["proofpoint-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Unit 42 found the persistent DLL in a randomly named folder under AppData\\Local\\Temp, kept alive through the registry, with a modified date set exactly one week before the infection.",
+          "sources": ["unit42-2022"]
+        },
+        {
+          "text": "Before sending spam, samples from January 2019 checked whether the infected address was on blocklists such as SpamCop, Spamhaus and SORBS. C2 ran over HTTP on ports including 20, 80, 443, 7080, 8443 and 50000.",
+          "sources": ["talos-2019"]
+        },
+        {
+          "text": "The Wi-Fi spreader arrives as a self-extracting RAR with worm.exe and service.exe and calls wlanAPI.dll to list networks. Binary Defense first saw it delivered on January 23, 2020, although worm.exe carried a timestamp from April 16, 2018.",
+          "sources": ["binarydefense-2020"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "Emotet emails carry Office documents, OneNote files or archives, often placed inside a stolen email conversation.",
+      "sources": ["attack", "eset-2023"]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "The infection depends on the reader opening the attachment and enabling its content or clicking a fake View button.",
+      "sources": ["attack", "eset-2023"]
+    },
+    {
+      "id": "T1027.001",
+      "name": "Binary Padding",
+      "use": "In March 2023 the document and the DLL were padded to more than 500 MB to get past security scanning.",
+      "sources": ["attack", "trend-2023"]
+    },
+    {
+      "id": "T1218.010",
+      "name": "Regsvr32",
+      "use": "The macro loads the downloaded DLL with regsvr32.exe and the /s switch, so that no window appears.",
+      "sources": ["attack", "trend-2023"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "The downloaded payload is added to HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run so it starts again at sign-in.",
+      "sources": ["attack", "cisa-2020"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "A module abuses the NirSoft tool WebBrowserPassView to read passwords stored in web browsers.",
+      "sources": ["attack", "eset-2023"]
+    },
+    {
+      "id": "T1114.001",
+      "name": "Local Email Collection",
+      "use": "Separate modules copy messages from Outlook and from Thunderbird mail files for reuse in reply lures.",
+      "sources": ["attack", "eset-2023"]
+    },
+    {
+      "id": "T1110.001",
+      "name": "Password Guessing",
+      "use": "The spreader modules try a hardcoded list of passwords against accounts on other computers.",
+      "sources": ["attack", "binarydefense-2020"]
+    },
+    {
+      "id": "T1016.002",
+      "name": "Wi-Fi Discovery",
+      "use": "The Wi-Fi module lists the wireless networks in range and then tries to break into them by guessing the password.",
+      "sources": ["attack", "binarydefense-2020"]
+    },
+    {
+      "id": "T1571",
+      "name": "Non-Standard Port",
+      "use": "Emotet has sent HTTP traffic over unusual ports such as 20, 7080 and 50000.",
+      "sources": ["attack", "talos-2019"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "The bot downloads further modules and third-party malware such as IcedID on command.",
+      "sources": ["attack", "proofpoint-2022"]
+    }
+  ],
+  "papers": ["emotet-multi-infrastructure", "emotet-whats-up"],
+  "sources": [
+    {
+      "id": "eset-2023",
+      "title": "What's up with Emotet?",
+      "publisher": "ESET Research",
+      "url": "https://www.welivesecurity.com/2023/07/06/whats-up-with-emotet/",
+      "published": "2023-07-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "eurojust-2021",
+      "title": "World's most dangerous malware EMOTET disrupted through global action",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/worlds-most-dangerous-malware-emotet-disrupted-through-global-action",
+      "published": "2021-01-27",
+      "kind": "government"
+    },
+    {
+      "id": "cisa-2020",
+      "title": "Emotet Malware (AA20-280A)",
+      "publisher": "CISA and MS-ISAC",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-280a",
+      "published": "2020-10-06",
+      "kind": "government"
+    },
+    {
+      "id": "attack",
+      "title": "Emotet, Software S0367",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0367/",
+      "kind": "attack"
+    },
+    {
+      "id": "vmware-2023",
+      "title": "Keeping Up with the Emotets: Tracking a Multi-infrastructure Botnet",
+      "publisher": "ACM Digital Threats: Research and Practice",
+      "url": "https://sites.cs.ucsb.edu/~vigna/publications/2023_DigitalThreats_Emotet.pdf",
+      "published": "2023-10",
+      "kind": "research"
+    },
+    {
+      "id": "proofpoint-2022",
+      "title": "A Comprehensive Look at Emotet's Fall 2022 Return",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/comprehensive-look-emotets-fall-2022-return",
+      "published": "2022-11-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend-2023",
+      "title": "Emotet Returns, Now Adopts Binary Padding for Evasion",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/23/c/emotet-returns-now-adopts-binary-padding-for-evasion.html",
+      "published": "2023-03-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42-2022",
+      "title": "Emotet Summary: November 2021 Through January 2022",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/emotet-malware-summary-epoch-4-5/",
+      "published": "2022-05-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "binarydefense-2020",
+      "title": "Emotet Evolves With new Wi-Fi Spreader",
+      "publisher": "Binary Defense",
+      "url": "https://binarydefense.com/resources/blog/emotet-evolves-with-new-wi-fi-spreader/",
+      "published": "2020-02-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "talos-2019",
+      "title": "Emotet re-emerges after the holidays",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/return-of-emotet/",
+      "published": "2019-01-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "kaspersky-2015",
+      "title": "The Banking Trojan Emotet: Detailed Analysis",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/the-banking-trojan-emotet-detailed-analysis/69560/",
+      "published": "2015-04-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "malpedia",
+      "title": "Emotet (Malware Family)",
+      "publisher": "Malpedia, Fraunhofer FKIE",
+      "url": "https://malpedia.caad.fkie.fraunhofer.de/details/win.emotet",
+      "kind": "research"
+    },
+    {
+      "id": "malpedia-feodo",
+      "title": "Feodo (Malware Family)",
+      "publisher": "Malpedia, Fraunhofer FKIE",
+      "url": "https://malpedia.caad.fkie.fraunhofer.de/details/win.feodo",
+      "kind": "research"
+    },
+    {
+      "id": "thn-2024",
+      "title": "Authorities Ramp Up Efforts to Capture the Mastermind Behind Emotet",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2024/06/authorities-ramp-up-efforts-to-capture.html",
+      "published": "2024-06-03",
+      "kind": "press"
+    },
+    {
+      "id": "radware-2026",
+      "title": "The Emotet Threat in 2026: Anatomy, Attack Examples, and Defenses",
+      "publisher": "Radware",
+      "url": "https://www.radware.com/cyberpedia/bot-management/emotet-anatomy-examples-and-defense/",
+      "published": "2025-08-16",
+      "kind": "vendor"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

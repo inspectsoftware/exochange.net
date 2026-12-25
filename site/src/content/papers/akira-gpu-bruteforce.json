@@ -1,0 +1,11 @@
+{
+  "id": "akira-gpu-bruteforce",
+  "title": "Decrypting Encrypted files from Akira Ransomware (Linux/ESXI variant 2024) using a bunch of GPUs",
+  "authors": ["Yohanes Nugroho"],
+  "publisher": "Tinyhack.com",
+  "year": 2025,
+  "url": "https://tinyhack.com/2025/03/13/decrypting-encrypted-files-from-akira-ransomware-linux-esxi-variant-2024-using-a-bunch-of-gpus/",
+  "topics": ["ransomware", "reverse engineering"],
+  "families": ["akira"],
+  "summary": "One Linux and ESXi variant of Akira derived its keys from the time in nanoseconds. The author explains how he recovered a company's files by trying the possible times on graphics cards. Newer variants resist this method."
+}

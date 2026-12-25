@@ -1,0 +1,20 @@
+{
+  "id": "packin-heat",
+  "title": "When Malware is Packin' Heat; Limits of Machine Learning Classifiers Based on Static Analysis Features",
+  "authors": [
+    "Hojjat Aghakhani",
+    "Fabio Gritti",
+    "Francesco Mecca",
+    "Martina Lindorfer",
+    "Stefano Ortolani",
+    "Davide Balzarotti",
+    "Giovanni Vigna",
+    "Christopher Kruegel"
+  ],
+  "publisher": "NDSS Symposium",
+  "year": 2020,
+  "url": "https://www.ndss-symposium.org/ndss-paper/when-malware-is-packin-heat-limits-of-machine-learning-classifiers-based-on-static-analysis-features/",
+  "topics": ["packing", "detection"],
+  "families": [],
+  "summary": "Tests whether machine learning can judge packed programs without running them. Some useful signal survives packing, but it is not enough to handle packers the model has never seen or files built to fool it, and naive training causes many false alarms."
+}

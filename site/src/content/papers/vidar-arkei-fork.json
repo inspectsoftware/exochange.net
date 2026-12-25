@@ -1,0 +1,11 @@
+{
+  "id": "vidar-arkei-fork",
+  "title": "Let's dig into Vidar - An Arkei Copycat/Forked Stealer (In-depth analysis)",
+  "authors": ["Fumik0"],
+  "publisher": "Fumik0",
+  "year": 2018,
+  "url": "https://fumik0.com/2018/12/24/lets-dig-into-vidar-an-arkei-copycat-forked-stealer-in-depth-analysis/",
+  "topics": ["stealer", "history", "reverse engineering"],
+  "families": ["vidar"],
+  "summary": "An early study that separated Vidar from Arkei after a supposed Arkei sample turned out to be something else. Walks through version 4.1, its settings, its theft routines and the control panel."
+}

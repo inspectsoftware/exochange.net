@@ -1,0 +1,11 @@
+{
+  "id": "deep-packer-inspection",
+  "title": "SoK: Deep Packer Inspection: A Longitudinal Study of the Complexity of Run-Time Packers",
+  "authors": ["Xabier Ugarte-Pedrero", "Davide Balzarotti", "Igor Santos", "Pablo G. Bringas"],
+  "publisher": "IEEE Symposium on Security and Privacy",
+  "year": 2015,
+  "url": "https://www.s3.eurecom.fr/docs/oakland15_packing.pdf",
+  "topics": ["packing", "reverse engineering"],
+  "families": [],
+  "summary": "Sorts packers into six classes of rising complexity and measures how common each is among standard and custom packers. Explains why unpacking tools that wait for one final unpacked moment can fail."
+}

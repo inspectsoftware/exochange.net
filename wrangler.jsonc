@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "exochange",
+  "main": "api/src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "routes": [
+    { "pattern": "exochange.net", "custom_domain": true },
+    { "pattern": "www.exochange.net", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "site/dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": false },
+  "vars": {
+    "YARAIFY_URL": "https://yaraify-api.abuse.ch/api/v1/",
+    "CIRCL_URL": "https://hashlookup.circl.lu/lookup"
+  },
+  "d1_databases": [
+    {
+      "binding": "COUNTS",
+      "database_name": "exochange-counts",
+      "database_id": "9ea039ef-f71f-45e4-9f1e-72c2ccd3e535",
+      "migrations_dir": "api/migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "73101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "SITE_LIMIT", "namespace_id": "73102", "simple": { "limit": 300, "period": 60 } }
+  ]
+}

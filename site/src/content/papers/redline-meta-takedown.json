@@ -1,0 +1,11 @@
+{
+  "id": "redline-meta-takedown",
+  "title": "Malware targeting millions of people taken down by international coalition",
+  "authors": ["Eurojust"],
+  "publisher": "Eurojust",
+  "year": 2024,
+  "url": "https://www.eurojust.europa.eu/news/malware-targeting-millions-people-taken-down-international-coalition",
+  "topics": ["stealer", "takedown"],
+  "families": ["redline"],
+  "summary": "Official account of the October 2024 action against RedLine and META. Gives the servers and domains taken, the people held, the US charges and the more than 1,200 servers found running the malware."
+}

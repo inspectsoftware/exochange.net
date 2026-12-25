@@ -1,0 +1,11 @@
+{
+  "id": "emotet-whats-up",
+  "title": "What's up with Emotet?",
+  "authors": ["Jakub Kaloč"],
+  "publisher": "ESET Research",
+  "year": 2023,
+  "url": "https://www.eset.com/blog/en/research/whats-up-with-emotet/",
+  "topics": ["loader", "history"],
+  "families": ["emotet"],
+  "summary": "Timeline of Emotet after its return in late 2021. Explains the change to elliptic curve cryptography, the new modules and how Microsoft's blocking of macros from the internet hurt its campaigns."
+}

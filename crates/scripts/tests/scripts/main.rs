@@ -1,0 +1,14 @@
+mod batch;
+mod decoding;
+mod evasion;
+mod fixtures;
+mod hostile;
+mod identification;
+mod javascript;
+mod layers;
+mod observations;
+mod on_disk;
+mod pieces;
+mod powershell;
+mod shapes;
+mod vbscript;

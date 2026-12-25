@@ -1,0 +1,94 @@
+@media print {
+  :root {
+    color-scheme: light;
+    --ground: #fff;
+    --surface: #fff;
+    --raised: #fff;
+    --ink: #000;
+    --muted: #333;
+    --edge: 0;
+    --band: 1rem;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .top nav,
+  .skip,
+  .foot,
+  .button,
+  button {
+    display: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  h1 {
+    font-size: 30pt;
+  }
+
+  .big,
+  .band > h2:not(.big) {
+    font-size: 18pt;
+  }
+
+  li,
+  tr,
+  .ledger-row,
+  .paper,
+  .answer {
+    break-inside: avoid;
+  }
+
+  .steps {
+    gap: 0.625rem;
+  }
+
+  .steps > li,
+  .steps p,
+  .mistakes {
+    max-inline-size: none;
+    font-size: 12pt;
+  }
+
+  .steps .why {
+    margin-block-start: 0.125rem;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .proof-list,
+  .rows {
+    font-size: 8pt;
+    line-height: 1.4;
+  }
+
+  .rows > li {
+    display: block;
+    padding-block: 0.125rem;
+  }
+
+  .rows > li > * + * {
+    margin-inline-start: 0.5em;
+  }
+
+  .ledger::before {
+    content: none;
+  }
+
+  .answer,
+  .answer[data-level] {
+    border-block-start: 1px solid #000;
+    background: none;
+    color: #000;
+  }
+
+  main a[href^="https:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}

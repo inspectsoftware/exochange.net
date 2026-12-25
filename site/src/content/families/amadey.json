@@ -1,0 +1,360 @@
+{
+  "slug": "amadey",
+  "aliases": ["Amadey Bot"],
+  "oneLine": "Amadey sits quietly on a Windows computer and downloads other malware, very often a password stealer. It is sold to many unrelated criminals.",
+  "firstSeen": {
+    "year": 2018,
+    "sources": ["attack", "eset", "ahnlab"]
+  },
+  "status": {
+    "short": "Disrupted, June 2026",
+    "text": "Disrupted. On June 24, 2026 Microsoft, the EU police agency Europol and partners announced a joint action against the servers behind Amadey and the password stealer StealC. StealC was back online within months and was hit again in November 2026. We found no public report of Amadey's own return as of December 2026.",
+    "sources": ["microsoft-security", "endgame", "hacker-news-november"]
+  },
+  "whatItIs": [
+    {
+      "text": "Amadey is sold to criminals as a service. The security company ESET reports a price of $600 for a license and $50 for each rebuilt version, so many unrelated groups use it at the same time.",
+      "sources": ["eset"]
+    },
+    {
+      "text": "It is a loader: its main purpose is to bring in other harmful programs. It can also steal passwords, watch what you copy and paste, and let someone control the computer from far away.",
+      "sources": ["eset", "microsoft-security"]
+    },
+    {
+      "text": "Microsoft linked Amadey and StealC together to more than 140,000 infected computers in the first two weeks of May 2026 alone.",
+      "sources": ["microsoft-issues", "endgame"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Cracked software (paid programs offered for free) and key generators, which make fake license keys, are one of the main ways in. People find them while looking for paid software, download them and start them on their own.",
+      "sources": ["eset", "ahnlab"]
+    },
+    {
+      "text": "Fake update messages are another. Update programs only from inside the program itself or from its maker's website.",
+      "sources": ["eset", "bitsight"]
+    },
+    {
+      "text": "Europol says that it was spread mainly through phishing, meaning messages that trick you, while ESET most often saw fake updates and cracked software. Each criminal who buys it chooses their own way, so expect any of these.",
+      "sources": ["endgame", "eset"]
+    },
+    {
+      "text": "Other malware can install it. Smoke Loader has repeatedly been seen doing this, so Amadey can appear without any new mistake by you.",
+      "sources": ["ahnlab", "bitsight"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages are used too, according to the security company Bitsight. They tell you to paste something into Windows and run it. What you paste is the criminals' own command.",
+      "sources": ["bitsight", "microsoft-security"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies itself to a hidden-away folder and sets a timed task, so it keeps running after a restart.",
+      "sources": ["microsoft-security", "ahnlab"]
+    },
+    {
+      "text": "The criminals learn which Windows version, user name, computer name and antivirus program it found.",
+      "sources": ["microsoft-security", "eset"]
+    },
+    {
+      "text": "More malware follows, often several programs at once. In the largest group that ESET followed, each victim received about 14 of them on average.",
+      "sources": ["eset"]
+    },
+    {
+      "text": "Extra parts steal saved passwords and tamper with the clipboard, which holds what you copy. Many people briefly keep passwords or payment addresses there.",
+      "sources": ["bitsight", "microsoft-security"]
+    },
+    {
+      "text": "It can take pictures of your screen, open a remote connection and add a new administrator account to your computer.",
+      "sources": ["microsoft-security"]
+    },
+    {
+      "text": "If it was found on your computer, assume that something else came with it, such as a password stealer. The UK's cyber agency, the NCSC, says a computer that antivirus software cannot clean has to be wiped and set up again.",
+      "sources": ["eset", "microsoft-security", "ncsc-device"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Service model and versions",
+      "claims": [
+        {
+          "text": "The account InCrease has advertised Amadey since October 2018. Buyers receive a panel that they host on their own servers. They get no builder tool, because each build is compiled on request and paid for separately.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "The code was rewritten in August 2020 with v1.99.5. Version 5.03 of October 2024 added hidden VNC with reverse connect, silent MSI installation, RDP activation, commands as SYSTEM and encrypted payloads.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Version 5.x dominated ESET's telemetry from early 2025. Microsoft analyzed 5.34, and The Hacker News gave 5.87 as the latest version in June 2026.",
+          "sources": ["eset", "microsoft-security", "hacker-news-june"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "AhnLab described a 2022 chain in which Smoke Loader, disguised as cracks and serial generators, injected itself into explorer.exe and downloaded Amadey 3.21, which then fetched RedLine.",
+          "sources": ["ahnlab"]
+        },
+        {
+          "text": "Emmenhtal has served as another upstream loader. Bitsight adds malvertising, fake CAPTCHA pages, poisoned search results and abuse of GitHub to the routes seen for Amadey and StealC.",
+          "sources": ["hacker-news-june", "bitsight"]
+        },
+        {
+          "text": "In a case reported by Trellix in December 2025 and summarized by Microsoft, Amadey pulled StealC from a compromised self-hosted GitLab server to profit from its long-established domain and valid certificate.",
+          "sources": ["microsoft-security"]
+        }
+      ]
+    },
+    {
+      "heading": "Installation and persistence",
+      "claims": [
+        {
+          "text": "The 5.34 sample copied itself as nudwee.exe to a folder named e079729711, below the user profile on Windows 10 and 11 and below %TEMP% elsewhere, and then created a scheduled task.",
+          "sources": ["microsoft-security"]
+        },
+        {
+          "text": "Version 3.21 redirected the Startup value under Explorer\\User Shell Folders to its own directory and registered a task that ran every minute.",
+          "sources": ["ahnlab"]
+        },
+        {
+          "text": "Bitsight reports that current builds stay inactive until the server passes a liveness check, and write persistence only after the server has acknowledged the registration. Sandboxes without a live server see little.",
+          "sources": ["bitsight"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Samples hold one to three server URLs, an RC4 key and a six-character hex value called sd. ESET reads sd as a build identifier and uses the RC4 key as the more reliable marker of an affiliate.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Traffic is HTTP POST. A beacon with the body st=s returns a sleep interval, the bot then registers with RC4-encrypted host data, and the server answers with tasks delimited by <c> and <d> and separated by #.",
+          "sources": ["eset", "microsoft-security"]
+        },
+        {
+          "text": "Registration fields include id, vs, sd, os, bi, ar, pc, un, dm, av, lv and og, which cover the bot ID, version, build, system, admin rights, names, domain and antivirus product.",
+          "sources": ["microsoft-security"]
+        },
+        {
+          "text": "Strings and configuration are protected with a Vigenere-style cipher on top of Base64 and are decoded only in memory.",
+          "sources": ["bitsight"]
+        }
+      ]
+    },
+    {
+      "heading": "Commands and plugins",
+      "claims": [
+        {
+          "text": "Microsoft lists commands from 0x0A upward for running EXE, DLL and PowerShell files, injecting a download into a process, a SOCKS proxy, screenshots, VNC, enabling RDP and creating a hidden administrator.",
+          "sources": ["microsoft-security"]
+        },
+        {
+          "text": "The plugins cred.dll and clip.dll are fetched from the server and started through rundll32.exe with the export Main. Stealing credentials and clipboard data is not part of the core bot.",
+          "sources": ["microsoft-security", "bitsight"]
+        }
+      ]
+    },
+    {
+      "heading": "Region checks",
+      "claims": [
+        {
+          "text": "Sources describe the effect differently. Microsoft found that Russian, Ukrainian and Belarusian layouts only switch off some functions such as credential theft, while ESET says that a CIS layout blocks all network communication.",
+          "sources": ["microsoft-security", "eset"]
+        }
+      ]
+    },
+    {
+      "heading": "Clusters and users",
+      "claims": [
+        {
+          "text": "ESET found 53 clusters. It attributes nearly 34% of samples to the largest one and suspects that it runs its own pay-per-install business, because one victim often received several Lumma builds of different affiliates.",
+          "sources": ["eset"]
+        },
+        {
+          "text": "Users have included GandCrab operators and TA505. Microsoft has seen Secret Blizzard, which it calls a Russian-affiliated actor, use Amadey infections to place its own malware on targets in Ukraine.",
+          "sources": ["ahnlab", "microsoft-issues"]
+        }
+      ]
+    },
+    {
+      "heading": "Takedown of June 2026",
+      "claims": [
+        {
+          "text": "Counts differ by scope. Microsoft names over 200 C2 domains and IP addresses for Amadey and StealC, ESET about 50 domains and nearly 200 IP addresses, and Europol 326 servers and 142 domains including SocGholish.",
+          "sources": ["microsoft-security", "eset", "endgame"]
+        },
+        {
+          "text": "Microsoft said that the two tools came from separate developers but relied on the same infrastructure, and that it had cut off control of more than 18,000 victim computers since the start of the operation.",
+          "sources": ["microsoft-issues"]
+        },
+        {
+          "text": "Bitsight counted about 200,000 infected IP addresses at its sinkhole over 90 days, with the highest concentration in India, and calls this a lower bound.",
+          "sources": ["bitsight"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "Victims start it themselves as a cracked installer or a fake update.",
+      "sources": ["eset"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "It points the Startup folder setting in the registry at the directory that holds its own file.",
+      "sources": ["attack", "ahnlab"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "A scheduled task restarts the copied executable, in older versions every minute.",
+      "sources": ["microsoft-security", "ahnlab"]
+    },
+    {
+      "id": "T1518.001",
+      "name": "Security Software Discovery",
+      "use": "It checks for a list of antivirus products and reports the match as a number.",
+      "sources": ["attack", "ahnlab"]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "use": "Beacons, registration and tasks travel in HTTP POST requests.",
+      "sources": ["attack", "eset"]
+    },
+    {
+      "id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "use": "Registration data and tasks are encrypted with an RC4 key that is embedded in the sample.",
+      "sources": ["eset", "microsoft-security"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "It downloads and runs further malware, such as StealC, Lumma or RedLine.",
+      "sources": ["attack", "microsoft-security", "ahnlab"]
+    },
+    {
+      "id": "T1218.011",
+      "name": "Rundll32",
+      "use": "The credential and clipboard plugins are DLL files that are started through rundll32.exe.",
+      "sources": ["microsoft-security", "ahnlab"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "The credential module copies logins that are saved on the computer, including those in browsers.",
+      "sources": ["eset"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "On command it saves a JPG of the desktop to the temporary folder and uploads it.",
+      "sources": ["microsoft-security", "ahnlab"]
+    },
+    {
+      "id": "T1136.001",
+      "name": "Local Account",
+      "use": "One command creates a local user and adds it to the Administrators group.",
+      "sources": ["microsoft-security", "eset"]
+    },
+    {
+      "id": "T1219.002",
+      "name": "Remote Desktop Software",
+      "use": "A VNC module gives the operator remote control of the desktop, including a hidden one.",
+      "sources": ["eset", "microsoft-security"]
+    }
+  ],
+  "papers": ["stealc-amadey-microsoft", "amadey-stealc-eset"],
+  "sources": [
+    {
+      "id": "microsoft-security",
+      "title": "StealC and Amadey: Breaking down infostealers and the cybercrime services that deliver them",
+      "publisher": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/24/stealc-and-amadey-breaking-down-infostealers-and-the-cybercrime-services-that-deliver-them/",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-issues",
+      "title": "Scaling cybercrime disruption through innovation and AI",
+      "publisher": "Microsoft",
+      "url": "https://blogs.microsoft.com/on-the-issues/2026/06/24/scaling-cybercrime-disruption-through-innovation-and-ai/",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "eset",
+      "title": "ESET takes part in Operation Endgame to disrupt Amadey and Stealc",
+      "publisher": "ESET",
+      "url": "https://www.eset.com/blog/en/research/eset-takes-part-operation-endgame-disrupt-amadey-stealc/",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "bitsight",
+      "title": "Amadey and StealC: Malware-as-a-Service Unavailable",
+      "publisher": "Bitsight TRACE",
+      "url": "https://www.bitsight.com/blog/bitsight-aids-disruption-efforts-on-amadey-malware-and-stealc-malware",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "endgame",
+      "title": "Global cyber strike disrupts SocGholish, Amadey, and StealC malware networks",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socgholish-amadey-and-stealc-malware-networks",
+      "published": "2026-06-24",
+      "kind": "government"
+    },
+    {
+      "id": "hacker-news-june",
+      "title": "Amadey and StealC Malware Network Disrupted, 27M Stolen Credentials Recovered",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2026/06/amadey-and-stealc-malware-network.html",
+      "published": "2026-06-24",
+      "kind": "press"
+    },
+    {
+      "id": "hacker-news-november",
+      "title": "Operation Endgame Takes Down Gootloader, CastleRAT and StealC Servers, Seizes 6.4M Stolen Logins",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/operation-endgame-takes-down-gootloader.html",
+      "published": "2026-11-13",
+      "kind": "press"
+    },
+    {
+      "id": "ahnlab",
+      "title": "Amadey Bot Being Distributed Through SmokeLoader",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/36634/",
+      "published": "2022-07-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Amadey, Software S1025",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1025/",
+      "kind": "attack"
+    },
+    {
+      "id": "ncsc-device",
+      "title": "How to recover an infected device",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take",
+      "published": "2018-12-17",
+      "kind": "government"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

@@ -1,0 +1,10 @@
+---
+type Props = { places: { id: string; name: string }[] };
+const { places } = Astro.props;
+---
+
+<nav aria-label="On this page">
+  <ul class="plain inline">
+    {places.map(({ id, name }) => <li><a href={`#${id}`}>{name}</a></li>)}
+  </ul>
+</nav>

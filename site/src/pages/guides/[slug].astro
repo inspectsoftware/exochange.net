@@ -1,0 +1,93 @@
+---
+import { guides as guideKinds } from "../../../../shared/families.ts";
+import { shortAddress } from "../../knowledge/addresses.ts";
+import { citeFrom } from "../../knowledge/citations.ts";
+import { familiesByKind, guides } from "../../knowledge/library.ts";
+import type { GuidePage } from "../../knowledge/schema.ts";
+import JumpLinks from "../../layouts/JumpLinks.astro";
+import Page from "../../layouts/Page.astro";
+import Proof from "../../layouts/Proof.astro";
+import ReviewState from "../../layouts/ReviewState.astro";
+import SourceList from "../../layouts/SourceList.astro";
+
+export const getStaticPaths = () =>
+  guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+
+type Props = { guide: GuidePage };
+const { guide } = Astro.props;
+const cite = citeFrom(guide.sources);
+const phases = [
+  { id: "now", heading: "Now", tone: "raised", steps: guide.now },
+  { id: "today", heading: "Today", tone: "surface", steps: guide.today },
+  { id: "later", heading: "Later", tone: "", steps: guide.later },
+];
+const related = familiesByKind.find(({ kind }) => kind === guideKinds[guide.slug])?.families ?? [];
+const FAMILIES_HEADING = "Families this guide is for";
+const places = [
+  { id: "help", name: "Get help" },
+  ...phases.map(({ id, heading }) => ({ id, name: heading })),
+  { id: "mistakes", name: "Mistakes" },
+  ...(related.length > 0 ? [{ id: "families", name: FAMILIES_HEADING }] : []),
+  { id: "sources", name: "Sources" },
+];
+---
+
+<Page title={guide.title} description={guide.summary}>
+  <div class="head">
+    <h1>{guide.title}</h1>
+    <p class="lead">{guide.summary}</p>
+    <p class="for-computers">To read on from your phone, open <b class="address">{shortAddress(Astro.site, `/guides/${guide.slug}/`)}</b> there.</p>
+    <ReviewState drafted={guide.drafted} reviewed={guide.reviewed} />
+    <JumpLinks places={places} />
+  </div>
+  {
+    phases.map(({ id, heading, tone, steps }) => (
+      <section class:list={["band", "quarters", "phase", tone]}>
+        <h2 class="big" id={id}>{heading}</h2>
+        <ol class="steps">
+          {steps.map(({ text, why, sources }) => (
+            <li>
+              <div class="step">
+                <div>
+                  <p>{text}</p>
+                  {why && <p class="why">{why}</p>}
+                </div>
+                {sources.length > 0 && <Proof citations={cite(sources)} />}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+  <section class="band surface quarters phase">
+    <h2 class="big" id="mistakes">Mistakes</h2>
+    <ul class="mistakes">
+      {guide.mistakes.map((mistake) => <li>{mistake}</li>)}
+    </ul>
+  </section>
+  <section class="band raised quarters phase">
+    <h2 class="big" id="help">Get help</h2>
+    <ul class="plain help">
+      {
+        guide.help.map(({ name, what, url }) => (
+          <li>
+            <a class="entry-name" href={url} rel="noreferrer">{name}</a>
+            <p>{what}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  {
+    related.length > 0 && (
+      <section class="band quarters phase">
+        <h2 id="families">{FAMILIES_HEADING}</h2>
+        <ul class="plain names">
+          {related.map(({ slug, name }) => <li><a href={`/families/${slug}/`}>{name}</a></li>)}
+        </ul>
+      </section>
+    )
+  }
+  <SourceList sources={guide.sources} />
+</Page>

@@ -1,0 +1,11 @@
+{
+  "id": "amadey-stealc-eset",
+  "title": "ESET takes part in Operation Endgame to disrupt Amadey and Stealc",
+  "authors": ["Jakub Tomanek", "Tomáš Procházka"],
+  "publisher": "ESET Research",
+  "year": 2026,
+  "url": "https://www.eset.com/blog/en/research/eset-takes-part-operation-endgame-disrupt-amadey-stealc/",
+  "topics": ["loader", "stealer", "takedown"],
+  "families": ["amadey", "stealc"],
+  "summary": "Three years of tracking, shared with police and partners: how build identifiers, encryption keys and server paths let ESET group samples by customer. Also shows where Amadey activity overlaps with Lumma customers."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rhadamanthys-0-9",
+  "title": "Rhadamanthys 0.9.x - walk through the updates",
+  "authors": ["hasherezade"],
+  "publisher": "Check Point Research",
+  "year": 2025,
+  "url": "https://research.checkpoint.com/2025/rhadamanthys-0-9-x-walk-through-the-updates/",
+  "topics": ["stealer", "evasion", "reverse engineering"],
+  "families": ["rhadamanthys"],
+  "summary": "Explains the changes in Rhadamanthys 0.9 that broke earlier research tools, such as the new module format, string protection and seeded mutex names. Comes with updated converters and unpackers for defenders."
+}

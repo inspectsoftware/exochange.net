@@ -1,0 +1,11 @@
+{
+  "id": "agent-tesla-amps-up",
+  "title": "Agent Tesla amps up information stealing attacks",
+  "authors": ["Sean Gallagher", "Markel Picado"],
+  "publisher": "Sophos",
+  "year": 2021,
+  "url": "https://www.sophos.com/en-us/blog/agent-tesla-amps-up-information-stealing-attacks",
+  "topics": ["stealer", "evasion"],
+  "families": ["agent-tesla"],
+  "summary": "Compares versions 2 and 3 of Agent Tesla, from the installer that switches off Windows script scanning in memory to the choice between email, FTP, web and Telegram for sending out stolen data."
+}

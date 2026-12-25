@@ -1,0 +1,159 @@
+---
+import { licenceTexts, ruleSources } from "../knowledge/credits.ts";
+import Page from "../layouts/Page.astro";
+import { visibleName } from "../scanner/file-name.ts";
+
+const software = [
+  {
+    name: "YARA-X",
+    licence: "BSD-3-Clause",
+    url: "https://github.com/VirusTotal/yara-x",
+    does: "Runs the malware rules",
+  },
+  {
+    name: "cfb",
+    licence: "MIT",
+    url: "https://github.com/mdsteele/rust-cfb",
+    does: "Opens older Office files",
+  },
+  {
+    name: "quick-xml",
+    licence: "MIT",
+    url: "https://github.com/tafia/quick-xml",
+    does: "Reads the text inside newer Office files",
+  },
+  {
+    name: "zip",
+    licence: "MIT",
+    url: "https://github.com/zip-rs/zip2",
+    does: "Opens newer Office files",
+  },
+  {
+    name: "lopdf",
+    licence: "MIT",
+    url: "https://github.com/J-F-Liu/lopdf",
+    does: "Reads PDF files",
+  },
+  {
+    name: "fast-tlsh",
+    licence: "Apache-2.0 or MIT",
+    url: "https://github.com/a4lg/fast-tlsh",
+    does: "Compares similar files",
+  },
+  {
+    name: "ffuzzy",
+    licence: "GPL-2.0-or-later",
+    url: "https://github.com/a4lg/ffuzzy",
+    does: "Compares similar files",
+  },
+  {
+    name: "hash-wasm",
+    licence: "MIT",
+    url: "https://github.com/Daninet/hash-wasm",
+    does: "Works out fingerprints",
+  },
+  {
+    name: "wasm-bindgen",
+    licence: "MIT or Apache-2.0",
+    url: "https://github.com/wasm-bindgen/wasm-bindgen",
+    does: "Connects the engine to the page",
+  },
+  { name: "Svelte", licence: "MIT", url: "https://svelte.dev/", does: "Draws the scanner" },
+  { name: "Astro", licence: "MIT", url: "https://astro.build/", does: "Builds the pages" },
+  { name: "Zod", licence: "MIT", url: "https://zod.dev/", does: "Checks data before we use it" },
+];
+---
+
+<Page
+  title="Credits and licenses"
+  description="The people and projects exochange is built on: malware rules, lists of known files, ATT&CK, guidance, font and software."
+>
+  <div class="head">
+    <h1>Credits and licenses</h1>
+    <p class="lead">exochange stands on work that other people gave away. This is who they are, and under which terms we use it.</p>
+  </div>
+  <section class="band entries">
+    <h2 class="big" id="rules">Malware rules</h2>
+    {
+      ruleSources.length === 0 ? (
+        <p>The rules aren't built into the site yet. Their sources and licenses will be listed here.</p>
+      ) : (
+        <ul class="rows plain">
+          {ruleSources.map(({ name, url, licence, rules, authors }) => (
+            <li class="quarters">
+              <a class="row-label" href={url} rel="noreferrer">{name}</a>
+              <div class="row-main">
+                <p>{rules.toLocaleString("en-US")} rules</p>
+                <details>
+                  <summary>{authors.length.toLocaleString("en-US")} {authors.length === 1 ? "author" : "authors"}</summary>
+                  <p>{authors.map(visibleName).join(", ")}</p>
+                </details>
+              </div>
+              <span class="row-side">{licence}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+  <section class="band surface entries">
+    <h2 class="big" id="knowledge">Knowledge</h2>
+    <div class="quarters">
+      <h3>YARAify</h3>
+      <p class="body">Known files and the rules that match them, from <a href="https://yaraify.abuse.ch/" rel="noreferrer">YARAify by abuse.ch</a>. The data is free for everyone to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0</a>.</p>
+    </div>
+    <div class="quarters">
+      <h3>CIRCL hashlookup</h3>
+      <p class="body">Known published software, from <a href="https://www.circl.lu/services/hashlookup/" rel="noreferrer">CIRCL hashlookup</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY</a>.</p>
+    </div>
+    <div class="quarters">
+      <h3>MITRE ATT&CK®</h3>
+      <div class="body stack">
+        <p>The names and numbers of techniques and malware come from <a href="https://attack.mitre.org/" rel="noreferrer">MITRE ATT&CK®</a>.</p>
+        <p>© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.</p>
+        <p>The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&CK® for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.</p>
+        <p><a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" rel="noreferrer">ATT&CK terms of use</a></p>
+      </div>
+    </div>
+    <div class="quarters">
+      <h3>National Cyber Security Centre (UK)</h3>
+      <p class="body">Our guides are based in part on advice from the <a href="https://www.ncsc.gov.uk/" rel="noreferrer">NCSC</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noreferrer">Open Government Licence v3.0</a>. The NCSC doesn't endorse this site.</p>
+    </div>
+    <div class="quarters">
+      <h3>Authors we cite</h3>
+      <p class="body">Every family page and guide lists its sources, and <a href="/papers/">the papers</a> link to their authors or publishers. We copy none of them.</p>
+    </div>
+  </section>
+  <section class="band entries">
+    <h2 class="big" id="software">Software and font</h2>
+    <ul class="rows plain">
+      <li class="quarters">
+        <a class="row-label" href="https://github.com/inspectsoftware/exochange.net" rel="noreferrer">exochange</a>
+        <span class="row-main">This site and its scanner, with the full source code</span>
+        <span class="row-side">GPL-3.0-or-later</span>
+      </li>
+      <li class="quarters">
+        <a class="row-label" href="https://github.com/Omnibus-Type/Archivo" rel="noreferrer">Archivo</a>
+        <span class="row-main">The typeface, by The Archivo Project Authors</span>
+        <span class="row-side">SIL Open Font License 1.1</span>
+      </li>
+      {software.map(({ name, licence, url, does }) => (
+        <li class="quarters">
+          <a class="row-label" href={url} rel="noreferrer">{name}</a>
+          <span class="row-main">{does}</span>
+          <span class="row-side">{licence}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+  {
+    licenceTexts.length > 0 && (
+      <section class="band surface entries">
+        <h2 class="big" id="license-texts">License texts</h2>
+        <ul class="plain names">
+          {licenceTexts.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}
+        </ul>
+      </section>
+    )
+  }
+</Page>

@@ -1,0 +1,11 @@
+{
+  "id": "goot-camp",
+  "title": "Welcome to Goot Camp: Tracking the Evolution of GOOTLOADER Operations",
+  "authors": ["Govand Sinjari", "Andy Morales"],
+  "publisher": "Mandiant",
+  "year": 2023,
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-evolution-gootloader-operations",
+  "topics": ["loader", "scripts", "reverse engineering"],
+  "families": ["gootloader"],
+  "summary": "Compares Gootloader infection chains from 2021 to the end of 2022, including the PowerShell variant and the FONELAUNCH launchers. Explains how its JavaScript is obscured and offers scripts that undo it."
+}

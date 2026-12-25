@@ -1,0 +1,11 @@
+{
+  "id": "clop-moveit-cisa",
+  "title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability",
+  "authors": ["FBI", "CISA"],
+  "publisher": "CISA",
+  "year": 2023,
+  "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+  "topics": ["ransomware", "detection"],
+  "families": ["clop"],
+  "summary": "Joint advisory on the 2023 data thefts through MOVEit Transfer. Describes the web shell LEMURLOOT that was planted on servers, links the campaign to earlier ones against Accellion and GoAnywhere products, and gives detection rules."
+}

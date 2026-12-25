@@ -1,0 +1,381 @@
+{
+  "slug": "smoke-loader",
+  "aliases": ["SmokeLoader", "Dofoil", "Sharik", "Smoke"],
+  "oneLine": "Smoke Loader lets criminals install whatever they like on a Windows computer, from password stealers to programs that lock files for money. It has been advertised since 2011.",
+  "firstSeen": {
+    "year": 2011,
+    "sources": ["attack", "zscaler-2024", "unit42"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active again. Police weakened it in May 2024, but it has been back since early 2025. The security company Zscaler reported in September 2025 that its author had released new versions and that several groups were using them. We found no later takedown aimed at Smoke Loader as of December 2026.",
+    "sources": ["zscaler-2025", "endgame"]
+  },
+  "whatItIs": [
+    {
+      "text": "Smoke Loader has been advertised on criminal forums since 2011, and its author was still releasing new versions in 2025.",
+      "sources": ["zscaler-2025", "unit42"]
+    },
+    {
+      "text": "It is a loader, a program that brings in other malware. Once it is on a computer, its owner can send in other harmful programs or sell that chance to other criminals, who pay for each installation.",
+      "sources": ["endgame", "zscaler-2024"]
+    },
+    {
+      "text": "Removing Smoke Loader alone may not be enough, because whatever it installed can still be there.",
+      "sources": ["zscaler-2025", "ahnlab"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Cracks and serial number generators (tools that promise paid software for free) have carried it. People download these themselves and run them.",
+      "sources": ["ahnlab"]
+    },
+    {
+      "text": "It also comes by email. Documented messages pretended to be a price quotation or a payment confirmation and carried an Office file or a compressed file, a package that holds other files.",
+      "sources": ["fortinet", "gdata"]
+    },
+    {
+      "text": "Some compressed files hide a shortcut or a program behind a name that looks like a document. In one campaign aimed at a Ukrainian bank, a real-looking PDF lay next to the harmful shortcut.",
+      "sources": ["gdata", "trend-micro"]
+    },
+    {
+      "text": "Programs that were never updated help it. Attacks in 2024 used flaws in Microsoft Office from 2017 and a flaw in 7-Zip, a program that unpacks files. The 7-Zip flaw was fixed in version 24.09, so keeping both programs up to date closes those ways in.",
+      "sources": ["fortinet", "trend-micro"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It hides inside a normal part of Windows, the program that draws your desktop and folders, instead of running as a program of its own.",
+      "sources": ["zscaler-2025", "ahnlab"]
+    },
+    {
+      "text": "To start again after a restart, it adds a task that looks like a browser update.",
+      "sources": ["zscaler-2025"]
+    },
+    {
+      "text": "Other programs follow. Investigators say that buyers used the access to record what people type, look through webcams, lock files for money and use the computer to earn cryptocurrency.",
+      "sources": ["endgame"]
+    },
+    {
+      "text": "With extra parts it steals by itself: passwords and cookies (small files that keep you signed in to websites) from browsers, and logins from email and file transfer programs.",
+      "sources": ["fortinet", "talos"]
+    },
+    {
+      "text": "Stolen logins are sold. A man in the United States pleaded guilty after using Smoke Loader. Court records say that he took data from more than 65,000 people and wrote in a chat that he had sold logins for $1 to $5 each.",
+      "sources": ["vtdigger"]
+    },
+    {
+      "text": "If it was found on your computer, change your passwords from a different device, because those saved in the browser may already have been copied.",
+      "sources": ["fortinet", "vtdigger"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and history",
+      "claims": [
+        {
+          "text": "Smoke Loader is also written SmokeLoader and is known as Dofoil, Sharik or simply Smoke. Zscaler describes the 2011 samples as unversioned and dates the split into stager, main module and plugins to 2014.",
+          "sources": ["unit42", "zscaler-2025", "zscaler-2024"]
+        },
+        {
+          "text": "In March 2018 Microsoft saw more than 400,000 infection attempts within 12 hours by a variant that carried a coin miner. It later traced the outbreak to a poisoned update of a peer-to-peer application.",
+          "sources": ["microsoft-2018", "microsoft-p2p"]
+        },
+        {
+          "text": "Ukraine's cyber agency documented 23 waves of email attacks with Smoke Loader between May 10 and November 23, 2023, by the group UAC-0006. CERT-UA ranked that group first for financial crime as of December 2023.",
+          "sources": ["unit42"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chains",
+      "claims": [
+        {
+          "text": "In September 2024 Fortinet saw quotation emails to Taiwanese manufacturers, health care and IT firms that exploited CVE-2017-0199 and CVE-2017-11882. VBS and PowerShell stages then loaded AndeLoader, partly from a steganographic image, and injected Smoke Loader into RegAsm.exe.",
+          "sources": ["fortinet"]
+        },
+        {
+          "text": "Also in September 2024, Trend Micro found CVE-2025-0411, a 7-Zip flaw in which double archiving drops the Mark of the Web. It was used with homoglyph file extensions against Ukrainian organizations and fixed on November 30, 2024.",
+          "sources": ["trend-micro"]
+        },
+        {
+          "text": "In March 2025 G DATA described a chain against First Ukrainian International Bank: a 7z archive, a shortcut, mshta running a modified DCCW.exe that carries the Emmenhtal script loader, then PowerShell and Smoke Loader.",
+          "sources": ["gdata"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader, injection and evasion",
+      "claims": [
+        {
+          "text": "A stager checks for virtual environments and injects the main module into explorer.exe. Cisco Talos documented the PROPagate method for this in 2018, abusing the UxSubclassInfo window property.",
+          "sources": ["zscaler-2025", "talos"]
+        },
+        {
+          "text": "Versions 2018 to 2022 started a new injection every 10 minutes because the stager did not check for a running copy, which slowed infected systems. The version that Zscaler calls 2025 alpha adds that mutex check.",
+          "sources": ["zscaler-2025"]
+        },
+        {
+          "text": "The mutex used to be the bot ID of 40 uppercase hex characters. Since 2025 alpha it is a string of lowercase letters with variable length, generated from a random number generator seeded with the first four bytes of the bot ID.",
+          "sources": ["zscaler-2025"]
+        },
+        {
+          "text": "Version 2025 stops on a Russian keyboard layout but not on a Ukrainian one. Zscaler notes that the stager already contained a very similar check.",
+          "sources": ["zscaler-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence",
+      "claims": [
+        {
+          "text": "Versions from 2011 to 2017 used Run keys, with a startup shortcut as fallback. Later ones use a scheduled task. It was named Firefox Default Browser Agent plus a bot ID prefix and, since 2025 alpha, MicrosoftEdgeUpdateTaskMachine directly followed by the first 16 characters of the bot ID.",
+          "sources": ["zscaler-2024", "zscaler-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Samples of 2025 alpha report themselves as version 2022 and keep its protocol, which leaves them compatible with older panels. Their compile times go back to about February 2025.",
+          "sources": ["zscaler-2025"]
+        },
+        {
+          "text": "Version 2025 reports 0x7e9 as its version number and inserts a CRC32 value at offset 2 of the request, computed over the bytes from the bot ID onward. This breaks compatibility with earlier panels.",
+          "sources": ["zscaler-2025"]
+        },
+        {
+          "text": "Servers answer with the status 404 Not Found while the body still carries encrypted payloads or plugins, so filtering on HTTP status alone hides the traffic.",
+          "sources": ["fortinet"]
+        }
+      ]
+    },
+    {
+      "heading": "Collection targets",
+      "claims": [
+        {
+          "text": "Fortinet received nine plugins from one server, some in 32-bit and 64-bit pairs. They read browser, mail and FTP credentials, hook WSASend and send for mail and FTP logins, and log keys in processes named by the keylog_rules setting.",
+          "sources": ["fortinet"]
+        },
+        {
+          "text": "In the 2018 set examined by Talos, plugins shared the mutex opera_shared_counter and included one that searched directories recursively for files, plus theft of TeamViewer credentials.",
+          "sources": ["talos"]
+        }
+      ]
+    },
+    {
+      "heading": "Relationship to other families",
+      "claims": [
+        {
+          "text": "It has installed Amadey, which in turn fetched RedLine, and it has been delivered by Emmenhtal. Unit 42 also mentions criminal use that ended in Phobos ransomware.",
+          "sources": ["ahnlab", "gdata", "unit42"]
+        }
+      ]
+    },
+    {
+      "heading": "Law enforcement timeline",
+      "claims": [
+        {
+          "text": "Operation Endgame removed the malware remotely from tens of thousands of systems in May 2024. A seized customer database then led to action, announced on April 9, 2025, against buyers of a pay-per-install botnet run by an actor called Superstar. At least five people were detained.",
+          "sources": ["zscaler-2024", "endgame", "bleepingcomputer"]
+        },
+        {
+          "text": "In October 2025 a US federal court sentenced a Smoke Loader user with the alias scrublord to four years of probation. He had pleaded guilty to conspiracy to commit computer fraud and used the malware between January 2022 and May 2023.",
+          "sources": ["vtdigger"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Look for scheduled tasks named like an Edge update task but with 16 hex characters attached and no separator. Zscaler thinks the missing space is probably an oversight, so it may change.",
+          "sources": ["zscaler-2025"]
+        },
+        {
+          "text": "Zscaler offers SmokeBuster, a free tool that can identify and clean infected systems and was extended to cover the 2025 versions.",
+          "sources": ["zscaler-2025"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "A task disguised as a browser update restarts the stager at a fixed interval.",
+      "sources": ["attack", "zscaler-2025"]
+    },
+    {
+      "id": "T1055",
+      "name": "Process Injection",
+      "use": "The stager and the plugins run inside explorer.exe or other legitimate processes.",
+      "sources": ["attack", "zscaler-2025", "fortinet"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "Older versions start a second explorer.exe and replace its code in memory with the malware.",
+      "sources": ["attack", "microsoft-2018"]
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "use": "The stager looks for signs of virtual machines and ends itself when it finds them.",
+      "sources": ["attack", "zscaler-2025"]
+    },
+    {
+      "id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "use": "Strings and code blocks are stored in encoded form, in older versions with a one-byte XOR.",
+      "sources": ["attack", "talos", "zscaler-2024", "zscaler-2025"]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "use": "Commands, plugins and payloads travel over HTTP, sometimes inside replies marked 404 Not Found.",
+      "sources": ["attack", "fortinet"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "It fetches further malware, plugins and newer copies of itself.",
+      "sources": ["attack", "ahnlab"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "Plugins read saved logins from Firefox, Chromium-based browsers and others.",
+      "sources": ["attack", "fortinet"]
+    },
+    {
+      "id": "T1114.001",
+      "name": "Local Email Collection",
+      "use": "A plugin searches Outlook folders on the computer, including the inbox and sent mail.",
+      "sources": ["attack"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "One plugin records input in explorer.exe or in processes chosen by the operator.",
+      "sources": ["fortinet"]
+    }
+  ],
+  "papers": ["smokeloader-2025", "smoke-loader-propagate", "operation-endgame-2024"],
+  "sources": [
+    {
+      "id": "zscaler-2025",
+      "title": "SmokeLoader Rises From the Ashes",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/smokeloader-rises-ashes",
+      "published": "2025-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "zscaler-2024",
+      "title": "A Brief History of SmokeLoader, Part 1",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/brief-history-smokeloader-part-1",
+      "published": "2024-06-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "endgame",
+      "title": "Operation Endgame follow-up leads to five detentions and interrogations as well as server takedowns",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/operation-endgame-follow-leads-to-five-detentions-and-interrogations-well-server-takedowns",
+      "published": "2025-04-09",
+      "kind": "government"
+    },
+    {
+      "id": "bleepingcomputer",
+      "title": "Police detains Smokeloader malware customers, seizes servers",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/police-detains-smokeloader-malware-customers-seizes-servers/",
+      "published": "2025-04-09",
+      "kind": "press"
+    },
+    {
+      "id": "vtdigger",
+      "title": "Vermont man who admitted to hacking and stole personal data avoids jail time",
+      "publisher": "VTDigger",
+      "url": "https://vtdigger.org/2025/10/27/vermont-man-who-admitted-to-hacking-and-stole-personal-data-avoids-jail-time/",
+      "published": "2025-10-27",
+      "kind": "press"
+    },
+    {
+      "id": "gdata",
+      "title": "Analysis: Emmenhtal distributes SmokeLoader malware",
+      "publisher": "G DATA",
+      "url": "https://www.gdatasoftware.com/blog/2025/03/38160-emmenhtal-smokeloader-malware",
+      "published": "2025-03-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend-micro",
+      "title": "CVE-2025-0411: Ukrainian Organizations Targeted in Zero-Day Campaign and Homoglyph Attacks",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/25/a/cve-2025-0411-ukrainian-organizations-targeted.html",
+      "published": "2025-02-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet",
+      "title": "SmokeLoader Attack Targets Companies in Taiwan",
+      "publisher": "Fortinet FortiGuard Labs",
+      "url": "https://www.fortinet.com/blog/threat-research/sophisticated-attack-targets-taiwan-with-smokeloader",
+      "published": "2024-12-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42",
+      "title": "Unit 42 Collaborative Research With Ukraine's Cyber Agency To Uncover the Smoke Loader Backdoor",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/unit-42-scpc-ssscip-uncover-smoke-loader-phishing/",
+      "published": "2024-03-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "ahnlab",
+      "title": "Amadey Bot Being Distributed Through SmokeLoader",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/36634/",
+      "published": "2022-07-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "talos",
+      "title": "Smoking Guns - Smoke Loader learned new tricks",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/smoking-guns-smoke-loader-learned-new/",
+      "published": "2018-07-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-2018",
+      "title": "Behavior monitoring combined with machine learning spoils a massive Dofoil coin mining campaign",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2018/03/07/behavior-monitoring-combined-with-machine-learning-spoils-a-massive-dofoil-coin-mining-campaign/",
+      "published": "2018-03-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-p2p",
+      "title": "Poisoned peer-to-peer app kicked off Dofoil coin miner outbreak",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2018/03/13/poisoned-peer-to-peer-app-kicked-off-dofoil-coin-miner-outbreak/",
+      "published": "2018-03-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Smoke Loader, Software S0226",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0226/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

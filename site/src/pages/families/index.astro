@@ -1,0 +1,51 @@
+---
+import { kindLabels } from "../../knowledge/labels.ts";
+import { families, familiesByKind } from "../../knowledge/library.ts";
+import Page from "../../layouts/Page.astro";
+---
+
+<Page
+  title="Malware families"
+  description="Common malware families in one table: other names, when each was first seen and whether it is still active."
+>
+  <div class="head">
+    <h1>Malware families</h1>
+    <div class="halves">
+      <p class="lead">
+        A family is malware built from the same code, often sold to many different criminals. Pick a name to see how it gets in, what it does and what to do now.
+      </p>
+      <ul class="plain jumps">
+        {familiesByKind.map(({ kind }) => <li><a href={`#${kind}`}>{kindLabels[kind].effect}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  {families.length === 0 && <p class="band">The first family pages are still being written.</p>}
+  {
+    familiesByKind.map(({ kind, families: ofKind }) => (
+      <section class="band shelf">
+        <h2 class="big" id={kind}>{kindLabels[kind].effect}</h2>
+        <table class="family-table">
+          <caption class="visually-hidden">{kindLabels[kind].term}: {ofKind.length} families</caption>
+          <thead>
+            <tr>
+              <th scope="col">Family</th>
+              <th scope="col">First seen</th>
+              <th scope="col">Also called</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ofKind.map(({ slug, name, aliases, firstSeen, status }) => (
+              <tr>
+                <th scope="row"><a class="entry-name" href={`/families/${slug}/`}>{name}</a></th>
+                <td data-label="First seen">{firstSeen.year}</td>
+                <td data-label="Also called">{aliases.join(", ")}</td>
+                <td data-label="Status">{status.short}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))
+  }
+</Page>

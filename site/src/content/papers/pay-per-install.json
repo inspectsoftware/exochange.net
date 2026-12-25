@@ -1,0 +1,11 @@
+{
+  "id": "pay-per-install",
+  "title": "Measuring Pay-per-Install: The Commoditization of Malware Distribution",
+  "authors": ["Juan Caballero", "Chris Grier", "Christian Kreibich", "Vern Paxson"],
+  "publisher": "USENIX Security Symposium",
+  "year": 2011,
+  "url": "https://www.usenix.org/conference/usenix-security-11/measuring-pay-install-commoditization-malware-distribution",
+  "topics": ["loader", "economics"],
+  "families": [],
+  "summary": "How criminals pay to have their malware installed on other people's computers. The authors got inside four such services, collected over a million program files, and found that 12 of the 20 most common malware families of the time bought infections this way."
+}

@@ -1,0 +1,371 @@
+{
+  "slug": "xworm",
+  "aliases": ["XWorm RAT"],
+  "oneLine": "XWorm lets criminals watch and listen through a Windows computer and take passwords. It can even lock files for money.",
+  "firstSeen": {
+    "year": 2022,
+    "sources": ["fortinet-2026", "proofpoint-2026"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Very active. The security company Netskope wrote on October 12, 2026 that four versions were in use at once and that it saw four times as many detections in the third quarter of 2026 as a year earlier. Spamhaus, which tracks harmful servers, counted fewer control servers (computers that send it orders) in the first half of 2026: 289, down from 860. We found no report that its makers have been arrested.",
+    "sources": ["netskope-2026", "spamhaus-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "XWorm is a remote access trojan: a hidden program that lets a stranger use your Windows computer over the internet. It is sold to criminals through channels on the chat app Telegram, on average for about $500 for lifetime use.",
+      "sources": ["trellix-2026", "fortinet-2026"]
+    },
+    {
+      "text": "Copies of the tool for building it have also leaked, so people can use it without paying. Netskope saw XWorm activity jump after such a leak in mid-2025.",
+      "sources": ["netskope-2026", "trellix-2025"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "A friend on the chat app Discord who asks you to test a game. In a campaign described in April 2026 the friend's account had been taken over, and the game, called Astral Warfare, did not exist. The download was XWorm.",
+      "sources": ["jfrog-2026"]
+    },
+    {
+      "text": "Game mods and add-ons shared on Discord. The security company Trellix saw compressed files, which are packages that hold other files, that use a flaw in the unpacking program WinRAR (7.12 and older) to put harmful files in places where they do not belong.",
+      "sources": ["trellix-2026"]
+    },
+    {
+      "text": "Emails about payments, orders, receipts or deliveries. The attached file looks like an Excel sheet, a PDF or a bank receipt and starts the infection when opened.",
+      "sources": ["fortinet-2026", "splunk-2025", "anyrun-2026"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages. They tell you to open a small Windows box with a key combination, paste something and press Enter. What you paste is a hidden command. In early 2025 Microsoft saw this in emails to hotel staff that pretended to come from Booking.com.",
+      "sources": ["microsoft-2025"]
+    },
+    {
+      "text": "Hacking tools with a hidden extra. A free copy of the XWorm builder itself was infected and hit more than 18,000 devices. It was aimed at beginners who wanted to try such tools.",
+      "sources": ["cloudsek-2025"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "From your browser it takes passwords, payment cards and cookies, the small files that keep you signed in to websites. It also takes logins from programs such as Discord and Telegram.",
+      "sources": ["trellix-2025"]
+    },
+    {
+      "text": "It records what you type, takes pictures of your screen and can use the webcam and the microphone.",
+      "sources": ["netskope-2026", "fortinet-2026", "trellix-2025"]
+    },
+    {
+      "text": "The attacker can operate your browser while you are signed in. They then need neither your password nor two-step login (the extra code or tap when you sign in) to use your accounts.",
+      "sources": ["netskope-2026", "securityweek-2026"]
+    },
+    {
+      "text": "It can find out where you are. One extra part changes a Windows setting so that no question about your location appears.",
+      "sources": ["netskope-2026", "securityaffairs-2026"]
+    },
+    {
+      "text": "An optional part can lock your files and demand money, so not every victim sees this.",
+      "sources": ["trellix-2025", "proofpoint-2026"]
+    },
+    {
+      "text": "It can copy itself to USB sticks together with a shortcut that starts it when somebody clicks on it.",
+      "sources": ["splunk-2025"]
+    },
+    {
+      "text": "Some versions try to come back even after Windows is reset to factory settings.",
+      "sources": ["trellix-2025"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Timeline and versions",
+      "claims": [
+        {
+          "text": "The developer XCoder deleted their account in the second half of 2024 after V5.6. Cracked and trojanized builders followed, and a remote code execution flaw in V5.6 and older became public.",
+          "sources": ["trellix-2025"]
+        },
+        {
+          "text": "An account named XCoderTools announced V6.0 on June 4, 2025; whether it is the same person is disputed. A modified V6.4 builder leaked on August 24, 2025, and its VB.NET source appeared on VirusTotal.",
+          "sources": ["trellix-2025"]
+        },
+        {
+          "text": "Netskope counted V6.4, V6.5 (\"XWorm Reborn\"), V7.2 and V7.4 side by side in 2026, with 1,236 detections at more than 100 customers in the third quarter. September alone accounted for 601.",
+          "sources": ["netskope-2026", "securityaffairs-2026"]
+        },
+        {
+          "text": "Plugin counts differ by source and build: 35 rising to 46 in Netskope's tracking (July 2025 to October 2026), more than 50 in the 7.2 Pro package that Fortinet examined.",
+          "sources": ["netskope-2026", "fortinet-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration",
+      "claims": [
+        {
+          "text": "Settings are AES-ECB encrypted with a key derived from the MD5 hash of the hardcoded mutex name, so they can be decrypted offline. Kroll and ANY.RUN describe the same scheme in 2025 and 2026 samples.",
+          "sources": ["kroll-2025", "anyrun-2026"]
+        },
+        {
+          "text": "Default traffic keys are <123456789> in V5.6 and <666666> in V6. The field separator <Xwormmm> is reported in V5.6, V7.2 and V7.4 samples; ANY.RUN calls it a fingerprint for the family.",
+          "sources": ["trellix-2025", "anyrun-2026", "fortinet-2026", "jfrog-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 protocol",
+      "claims": [
+        {
+          "text": "Messages are raw TCP with a decimal length, a null byte and AES-ECB data; the key is the MD5 hash of the KEY setting. Ports seen include 4411, 7000, 7003 and 7004.",
+          "sources": ["jfrog-2026", "trellix-2025", "anyrun-2026", "trellix-2026"]
+        },
+        {
+          "text": "The first packet starts with INFO and lists client ID, user, operating system, version, creation time, flags for USB spreading, administrator rights and camera, then processor, graphics card, memory and antivirus.",
+          "sources": ["fortinet-2026"]
+        },
+        {
+          "text": "Commands include DW, FM and LN (run files from disk, memory or a link), RunShell, $Cap, StartDDos, Shosts (rewrite the hosts file), OfflineGet (fetch the keylog in %temp%\\Log.tmp) and Xchat.",
+          "sources": ["fortinet-2026", "jfrog-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Plugins",
+      "claims": [
+        {
+          "text": "Plugins are requested by SHA-256 hash, loaded in memory and stored as GZip data in registry values under HKCU\\SOFTWARE\\<client ID>. The RemovePlugins command deletes that key.",
+          "sources": ["trellix-2025"]
+        },
+        {
+          "text": "The ransomware plugin uses AES-CBC with key and IV cut from the SHA-512 hash of the client ID, which is itself an MD5 hash of host properties such as user and machine name. It adds .ENC and drops How To Decrypt My Files.html.",
+          "sources": ["trellix-2025"]
+        },
+        {
+          "text": "merged.dll injects a helper into Chrome, Brave and Edge to get around Chrome's v20 app-bound encryption. The leaked V6.4 adds a modified r77 rootkit and ResetSurvival.dll, which abuses ResetConfig.xml in C:\\Recovery\\OEM.",
+          "sources": ["trellix-2025"]
+        },
+        {
+          "text": "HBrowser streams a live browser and relays the operator's mouse and keyboard. The Maps plugin suppresses the location consent prompt, tries GPS for 15 seconds and then falls back to the IP address.",
+          "sources": ["netskope-2026", "securityaffairs-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Loaders seen in 2025 and 2026",
+      "claims": [
+        {
+          "text": "Fortinet: an .XLAM file exploits CVE-2018-0802, then an HTA and PowerShell stage pulls a .NET module from a JPEG between the markers BaseStart- and -BaseEnd and hollows Msbuild.exe.",
+          "sources": ["fortinet-2026"]
+        },
+        {
+          "text": "Other hosts for the payload: CasPol.exe (ANY.RUN), Aspnet_compiler.exe (Trellix), RegSvcs.exe (Proofpoint, TA584's P0WER configuration) and csc.exe through the Ghost Crypt service (Kroll).",
+          "sources": ["anyrun-2026", "trellix-2026", "proofpoint-2026", "kroll-2025"]
+        },
+        {
+          "text": "JFrog tied the fake game to the npm package @kindo/selfbot, versions 1.0.0 to 1.0.4. The package downloads a batch file and the game carries one inside; both chains end in V7.4, injected mainly into explorer.exe. The scheduled task name starts with applicationbackup_.",
+          "sources": ["jfrog-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence and detection notes",
+      "claims": [
+        {
+          "text": "Common persistence is a Run value, a .lnk file in the Startup folder or a scheduled task. Proofpoint saw a SharpHide module that hides the Run entry behind null bytes in the registry name.",
+          "sources": ["splunk-2025", "proofpoint-2026"]
+        },
+        {
+          "text": "Splunk describes new Defender exclusions, patched AmsiScanBuffer and EtwEventWrite functions, and scripts started from the user's AppData folder. ANY.RUN advises alerts on outbound connections from CasPol.exe.",
+          "sources": ["splunk-2025", "anyrun-2026"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "Emails about payments and orders carry Excel, archive or script attachments that load XWorm.",
+      "sources": ["fortinet-2026", "trellix-2026"]
+    },
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "A fake CAPTCHA on an imitation Booking.com page tells the visitor to run a prepared command.",
+      "sources": ["microsoft-2025"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "Loaders replace the memory of a new Msbuild.exe, RegSvcs.exe or CasPol.exe process with XWorm.",
+      "sources": ["fortinet-2026", "proofpoint-2026", "anyrun-2026"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "It writes a Run value or places a shortcut in the Startup folder.",
+      "sources": ["splunk-2025"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "It creates a scheduled task that points to its own program file.",
+      "sources": ["splunk-2025", "jfrog-2026"]
+    },
+    {
+      "id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "use": "C2 traffic is encrypted with AES and a key derived from the settings.",
+      "sources": ["jfrog-2026", "fortinet-2026"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "Plugins read passwords, cookies and cards from Chrome, Brave, Edge and many other browsers.",
+      "sources": ["trellix-2025"]
+    },
+    {
+      "id": "T1185",
+      "name": "Browser Session Hijacking",
+      "use": "The HBrowser plugin lets the operator work inside the victim's signed-in browser.",
+      "sources": ["netskope-2026", "securityweek-2026"]
+    },
+    {
+      "id": "T1123",
+      "name": "Audio Capture",
+      "use": "The Microphone plugin streams live sound from the victim's computer.",
+      "sources": ["netskope-2026", "securityweek-2026"]
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "use": "The ransomware plugin encrypts files in the user profile and leaves a payment note.",
+      "sources": ["trellix-2025"]
+    },
+    {
+      "id": "T1091",
+      "name": "Replication Through Removable Media",
+      "use": "It drops a copy of itself and a misleading shortcut on removable drives.",
+      "sources": ["splunk-2025"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "It adds its folder and process to the exclusion list of Microsoft Defender, and stagers patch AMSI.",
+      "sources": ["splunk-2025"]
+    }
+  ],
+  "papers": ["xworm-v6-plugins", "xworm-trojanized-builder"],
+  "sources": [
+    {
+      "id": "netskope-2026",
+      "title": "XWorm Reborn: From infostealer to surveillance platform",
+      "publisher": "Netskope Threat Labs",
+      "url": "https://threatlabs.netskope.com/blog/2026/09/xworm-reborn",
+      "published": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "securityweek-2026",
+      "title": "XWorm RAT Evolves Into Surveillance Platform",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/xworm-rat-evolves-into-surveillance-platform/",
+      "published": "2026-10-13",
+      "kind": "press"
+    },
+    {
+      "id": "securityaffairs-2026",
+      "title": "How a leaked builder of XWorm turned a remote access trojan into a surveillance kit",
+      "publisher": "Security Affairs",
+      "url": "https://securityaffairs.com/200910/malware/how-a-leaked-builder-of-xworm-turned-a-remote-access-trojan-into-a-surveillance-kit.html",
+      "published": "2026-10-14",
+      "kind": "press"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://www.spamhaus.org/resource-hub/botnet-c-c/botnet-threat-update-january-to-june-2026/",
+      "published": "2026-07-10",
+      "kind": "research"
+    },
+    {
+      "id": "jfrog-2026",
+      "title": "Astral Injection: From Fake VideoGame to XWorm RAT via npm and Discord",
+      "publisher": "JFrog Security Research",
+      "url": "https://web.archive.org/web/20260811052218/https://research.jfrog.com/post/astral-injection/",
+      "published": "2026-04-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "trellix-2026",
+      "title": "Malware-As-A-Service Redefined: Why XWorm is outpacing every other RAT in the underground malware market",
+      "publisher": "Trellix",
+      "url": "https://web.archive.org/web/20261201012600/https://www.trellix.com/blogs/research/malware-as-a-service-redefined-xworm-rat/",
+      "published": "2026-03-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "anyrun-2026",
+      "title": "LATAM Businesses Hit by XWorm via Fake Financial Receipts: Full Campaign Analysis",
+      "publisher": "ANY.RUN",
+      "url": "https://web.archive.org/web/20261208030506/https://any.run/cybersecurity-blog/xworm-latam-campaign/",
+      "published": "2026-02-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "fortinet-2026",
+      "title": "Deep Dive into New XWorm Campaign Utilizing Multiple-Themed Phishing Emails",
+      "publisher": "Fortinet FortiGuard Labs",
+      "url": "https://www.fortinet.com/blog/threat-research/deep-dive-into-new-xworm-campaign-utilizing-multiple-themed-phishing-emails",
+      "published": "2026-02-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint-2026",
+      "title": "Can't stop, won't stop: TA584 innovates initial access",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/cant-stop-wont-stop-ta584-innovates-initial-access",
+      "published": "2026-01-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "trellix-2025",
+      "title": "XWorm V6: Exploring Pivotal Plugins",
+      "publisher": "Trellix",
+      "url": "https://web.archive.org/web/20251005103337/https://www.trellix.com/blogs/research/xworm-v6-exploring-pivotal-plugins/",
+      "published": "2025-10-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "kroll-2025",
+      "title": "XWORM Returns to Haunt Systems with Ghost Crypt",
+      "publisher": "Kroll",
+      "url": "https://www.kroll.com/en/publications/cyber/xworm-returns-haunt-systems-ghost-crypt",
+      "published": "2025-08-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "splunk-2025",
+      "title": "XWorm's Shape-Shifting Arsenal: Loader and Stager Variants in the Wild",
+      "publisher": "Splunk Threat Research Team",
+      "url": "https://www.splunk.com/en_us/blog/security/xworm-shape-shifting-arsenal-detection-evasion.html",
+      "published": "2025-07-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-2025",
+      "title": "Phishing campaign impersonates Booking.com, delivers a suite of credential-stealing malware",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/",
+      "published": "2025-03-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "cloudsek-2025",
+      "title": "No Honour Among Thieves: Uncovering a Trojanized XWorm RAT Builder Propagated by Threat Actors and Disrupting Its Operations",
+      "publisher": "CloudSEK",
+      "url": "https://www.cloudsek.com/blog/no-honour-among-thieves-uncovering-a-trojanized-xworm-rat-builder-propagated-by-threat-actors-and-disrupting-its-operations",
+      "published": "2025-01-24",
+      "kind": "vendor"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

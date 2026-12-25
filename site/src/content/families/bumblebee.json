@@ -1,0 +1,411 @@
+{
+  "slug": "bumblebee",
+  "aliases": [],
+  "oneLine": "Bumblebee opens a Windows computer to criminals and brings in their tools. Today it mostly hides in fake download pages for software that IT staff use.",
+  "firstSeen": {
+    "year": 2021,
+    "sources": ["fox-it", "intel471"]
+  },
+  "status": {
+    "short": "Active at a low level",
+    "text": "Active, but at a low level. Police took down servers in May 2024 and targeted it again in May 2025. The researchers of The DFIR Report tied it to a July 2025 attack with Akira, ransomware that locks files and demands money. The security company WithSecure found new fake download sites that spread Bumblebee as late as August 2026.",
+    "sources": ["withsecure", "dfir-2026", "eurojust", "endgame-2024"]
+  },
+  "whatItIs": [
+    {
+      "text": "Bumblebee is a loader, the first step of a larger attack. It gets onto a computer, checks what kind of computer it is, and fetches the next program.",
+      "sources": ["proofpoint-2022", "checkpoint"]
+    },
+    {
+      "text": "Several criminal groups have used it, and some of them are believed to sell the access to others. Ransomware attacks have followed, so a company that finds it should treat it as an emergency.",
+      "sources": ["proofpoint-2022", "dfir-2026", "symantec"]
+    },
+    {
+      "text": "Home users were not left out. In 2022 the security company Check Point saw that single computers tended to receive programs that steal bank logins or passwords, while company networks received tools for a larger attack.",
+      "sources": ["checkpoint"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Copies of real download pages are the main route now. In 2025 people who searched Bing for network tools such as WinMTR, Zenmap or ManageEngine OpManager were led to look-alike sites. The web address was almost right, with only the ending changed, such as .org in place of .net.",
+      "sources": ["cyjax", "bleepingcomputer", "dfir-2026"]
+    },
+    {
+      "text": "The installer from such a page really does install the program you wanted. The harmful part is added next to it, so nothing looks wrong.",
+      "sources": ["dfir-2026", "bleepingcomputer"]
+    },
+    {
+      "text": "In 2026 the same trick was used with more software names, and other pages from that campaign stole passwords for VPNs, the private connections staff use to reach a company network. Some of the fake sites showed the harmful version only to visitors who arrived from a search engine, or from the AI assistants ChatGPT or Copilot.",
+      "sources": ["withsecure"]
+    },
+    {
+      "text": "Earlier it came mostly by email: fake replies in real conversations, voicemail notices, and links to files on OneDrive, Microsoft's online storage. The security company Proofpoint counted nearly 230 Bumblebee campaigns between March 2022 and February 2024.",
+      "sources": ["proofpoint-2022", "proofpoint-2024"]
+    },
+    {
+      "text": "To avoid it, type the maker's address yourself or follow a link from the maker's own documentation. Do not trust the first search result for an installer.",
+      "sources": ["withsecure", "arctic-wolf", "cyjax"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "First it checks whether it is being watched. On a researcher's test computer, or on one set to the language of Russia and several nearby countries, it stops.",
+      "sources": ["proofpoint-2022", "dfir-2026"]
+    },
+    {
+      "text": "It then reports the Windows version, the user name and the computer or company name, and waits for orders. In 2022 people seemed to hand out the orders one by one, sometimes hours later.",
+      "sources": ["proofpoint-2022"]
+    },
+    {
+      "text": "Next come the attackers' tools, which give them direct control of the computer.",
+      "sources": ["proofpoint-2022", "dfir-2026"]
+    },
+    {
+      "text": "In the documented case of July 2025 the attackers copied more than 75 GB of files and started ransomware about 44 hours after the fake installer was opened.",
+      "sources": ["dfir-2026"]
+    },
+    {
+      "text": "If you installed software from a look-alike page, disconnect the computer from the network and tell your IT team now. Hours count in these cases.",
+      "sources": ["dfir-2026"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and origin",
+      "claims": [
+        {
+          "text": "The name comes from the user agent string bumblebee in early samples. Google described it in March 2022 as the tool of EXOTIC LILY, an access broker tied to Conti and Diavol ransomware.",
+          "sources": ["proofpoint-2022", "google-tag"]
+        },
+        {
+          "text": "NCC Group's researchers date the first iterations to September 2021, and Intel 471 names the same month. ATT&CK records use since at least March 2022, when campaigns grew.",
+          "sources": ["fox-it", "intel471", "attack"]
+        },
+        {
+          "text": "Proofpoint saw at least three clusters, including TA578 and TA579, switch from BazaLoader in early 2022 and concluded that all of them received Bumblebee from one supplier.",
+          "sources": ["proofpoint-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "The 2022 standard was an ISO file with a shortcut that starts a hidden DLL through rundll32.exe. OneDrive links, hijacked threads and website contact forms carried it.",
+          "sources": ["proofpoint-2022"]
+        },
+        {
+          "text": "September 2023 brought shortcuts that mounted a 4shared WebDAV folder. In February 2024 Proofpoint saw macro documents behind OneDrive links, and in October 2024 Netskope saw ZIP, LNK and PowerShell leading to an MSI file.",
+          "sources": ["intel471", "proofpoint-2024", "netskope"]
+        },
+        {
+          "text": "The search poisoning campaign reported from May 2025 used a front page per product and a shared delivery server with the path /Get?q= and the tool name. Direct visitors saw a harmless template page.",
+          "sources": ["dfir-2026", "cyjax"]
+        },
+        {
+          "text": "RVTools was part of that wave. Early reports said that the official site had been compromised. Dell denied that its sites served the malware, and Arctic Wolf documented a look-alike domain with a .org ending.",
+          "sources": ["bleepingcomputer", "arctic-wolf"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader, side-loading and packing",
+      "claims": [
+        {
+          "text": "In the 2025 MSI files, the Windows program consent.exe was dropped into AppData beside a malicious msimg32.dll and loaded it by search order. Another wave paired icardagt.exe with version.dll.",
+          "sources": ["dfir-2026"]
+        },
+        {
+          "text": "The 2024 MSI variant avoided new processes. An entry in the SelfReg table made msiexec.exe call DllRegisterServer in the bundled DLL, and the payload was unpacked in the memory of msiexec.exe.",
+          "sources": ["netskope"]
+        },
+        {
+          "text": "The August 2026 sample was an altered Veeam ISO image. Its Setup.exe imported veeamstat.dll, which ran the VMProtect-packed loader x64.dll through rundll32.exe.",
+          "sources": ["withsecure"]
+        },
+        {
+          "text": "Certificates issued to Russian companies, such as LLC Vector and LLC Resource+, signed files of the 2025 waves. Version metadata made of random dictionary words is another recurring trait.",
+          "sources": ["dfir-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Configuration sits in the .data section and is decrypted with an ASCII RC4 key. It holds a group name and a list of servers, most of which Check Point considered decoys.",
+          "sources": ["checkpoint"]
+        },
+        {
+          "text": "Check Point found the RC4 key a better way to group related samples than the group name. Netskope recovered the key NEW_BLACK with the campaign IDs msi and lnk001 in 2024, and WithSecure saw the ID 1000 in 2026.",
+          "sources": ["checkpoint", "netskope", "withsecure"]
+        },
+        {
+          "text": "The bot ID is an MD5 hash of host name and UUID. Check-ins are JSON encrypted with RC4 since April 19, 2022, sent at random intervals after a fixed 25 seconds in the first versions.",
+          "sources": ["proofpoint-2022", "checkpoint"]
+        },
+        {
+          "text": "The version of September 1, 2023 replaced WebSocket with a custom TCP protocol and added a domain generation algorithm that derives 100 .life domains from a 64-bit seed. The DFIR Report lists 13-character .life names for the wave of May 2025 and 14-character .org names for July.",
+          "sources": ["intel471", "dfir-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Commands",
+      "claims": [
+        {
+          "text": "Shi injects shellcode and Dij a DLL, started through an asynchronous procedure call. For Dij, Proofpoint lists ImagingDevices.exe, wab.exe and wabmig.exe as targets. Dex writes and runs an executable, Sdl removes the loader, and Ins sets up persistence.",
+          "sources": ["proofpoint-2022", "attack"]
+        },
+        {
+          "text": "Ins copies the DLL below %APPDATA% and creates a script that a scheduled task starts through wscript.exe. Symantec saw an interval of 15 minutes.",
+          "sources": ["proofpoint-2022", "symantec"]
+        }
+      ]
+    },
+    {
+      "heading": "Follow-on activity and ransomware",
+      "claims": [
+        {
+          "text": "In the July 2025 case the loader dropped a renamed wab.exe after about five hours and injected AdaptixC2 into it. The attackers then took NTDS.dit with wbadmin.exe, installed RustDesk and used a reverse SSH tunnel.",
+          "sources": ["dfir-2026"]
+        },
+        {
+          "text": "Older follow-on tools were Cobalt Strike, Sliver and Meterpreter. Symantec linked 2022 cases to Quantum ransomware and saw tool overlaps with Conti and Mountlocker activity.",
+          "sources": ["proofpoint-2022", "symantec"]
+        },
+        {
+          "text": "On December 14, 2026 the US Justice Department announced an operation against Akira, the ransomware in the July 2025 case. It counted over 300 servers and domains seized or disrupted and one arrest in Romania. The release does not mention Bumblebee.",
+          "sources": ["doj-akira-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Watch for consent.exe, icardagt.exe or wab.exe running from a user-writable folder, and for bursts of failed lookups of random names followed by a connection on port 443.",
+          "sources": ["dfir-2026"]
+        },
+        {
+          "text": "For the MSI variant of 2024, inspect the SelfReg table of installers and look for unbacked executable memory in msiexec.exe, since no child process appears.",
+          "sources": ["netskope"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1608.006",
+      "name": "SEO Poisoning",
+      "use": "Look-alike download pages are pushed to the top of Bing results for administration tools.",
+      "sources": ["cyjax", "dfir-2026", "withsecure"]
+    },
+    {
+      "id": "T1566.002",
+      "name": "Spearphishing Link",
+      "use": "Email campaigns linked to archives and documents on services such as OneDrive.",
+      "sources": ["attack", "proofpoint-2024"]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "The victim opens a trojanized installer or, in older campaigns, a shortcut inside an ISO file.",
+      "sources": ["attack", "dfir-2026"]
+    },
+    {
+      "id": "T1574.001",
+      "name": "DLL",
+      "use": "A legitimate Windows program is placed beside a malicious msimg32.dll or version.dll and loads it.",
+      "sources": ["dfir-2026"]
+    },
+    {
+      "id": "T1218.011",
+      "name": "Rundll32",
+      "use": "The loader DLL is started through rundll32.exe with a named export.",
+      "sources": ["attack", "withsecure"]
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "use": "It searches for traces of virtual machines with code taken from the Al-Khaser project.",
+      "sources": ["attack", "checkpoint", "proofpoint-2022"]
+    },
+    {
+      "id": "T1055.004",
+      "name": "Asynchronous Procedure Call",
+      "use": "Payloads are started in a suspended legitimate process by queuing an APC.",
+      "sources": ["attack", "proofpoint-2022"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "The Ins command creates a task that runs a script to load the DLL again.",
+      "sources": ["attack", "symantec"]
+    },
+    {
+      "id": "T1568.002",
+      "name": "Domain Generation Algorithms",
+      "use": "Since September 2023 the loader tries generated domains until one resolves and answers.",
+      "sources": ["intel471", "dfir-2026"]
+    },
+    {
+      "id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "use": "Requests and responses are encrypted with an RC4 key that is stored in the sample.",
+      "sources": ["attack", "proofpoint-2022"]
+    },
+    {
+      "id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "use": "WMI provides system details for the bot ID and was used to start the injected process in 2025.",
+      "sources": ["attack", "dfir-2026"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "It fetches tools such as Cobalt Strike, Sliver or AdaptixC2 for the operators.",
+      "sources": ["attack", "dfir-2026"]
+    }
+  ],
+  "papers": ["bumblebee-transforming", "operation-endgame-2024", "bumblebee-adaptixc2-akira"],
+  "sources": [
+    {
+      "id": "withsecure",
+      "title": "Stolen creds and stinging loaders: An initial access campaign via SEO poisoning",
+      "publisher": "WithSecure",
+      "url": "https://www.withsecure.com/fi/resurssit/w-labs/initial-access-via-seo-poisoning/",
+      "published": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "doj-akira-2026",
+      "title": "U.S. and Foreign Partners Disrupt One of the World's Largest Ransomware Networks",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks",
+      "published": "2026-12-14",
+      "kind": "government"
+    },
+    {
+      "id": "dfir-2026",
+      "title": "From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira",
+      "publisher": "The DFIR Report",
+      "url": "https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/",
+      "published": "2026-06-29",
+      "kind": "research"
+    },
+    {
+      "id": "bleepingcomputer",
+      "title": "Fake Zenmap. WinMRT sites target IT staff with Bumblebee malware",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/bumblebee-malware-distributed-via-zenmap-winmrt-seo-poisoning/",
+      "published": "2025-05-24",
+      "kind": "press"
+    },
+    {
+      "id": "eurojust",
+      "title": "Coordinated action to take down the most dangerous malware variants",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/coordinated-action-take-down-most-dangerous-malware-variants",
+      "published": "2025-05-23",
+      "kind": "government"
+    },
+    {
+      "id": "cyjax",
+      "title": "A Sting on Bing: Bumblebee delivered through Bing SEO poisoning campaign",
+      "publisher": "Cyjax",
+      "url": "https://www.cyjax.com/resources/blog/a-sting-on-bing-bumblebee-delivered-through-bing-seo-poisoning-campaign",
+      "published": "2025-05-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "arctic-wolf",
+      "title": "RVTools Supply Chain Attack Delivers Bumblebee Malware",
+      "publisher": "Arctic Wolf",
+      "url": "https://arcticwolf.com/resources/blog/rvtools-supply-chain-attack-delivers-bumblebee-malware/",
+      "published": "2025-05-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "netskope",
+      "title": "New Bumblebee Loader Infection Chain Signals Possible Resurgence",
+      "publisher": "Netskope Threat Labs",
+      "url": "https://threatlabs.netskope.com/blog/2024/10/new-bumblebee-loader-infection-chain-signals-possible-resurgence",
+      "published": "2024-10-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "endgame-2024",
+      "title": "Largest ever operation against botnets hits dropper malware ecosystem",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/largest-ever-operation-against-botnets-hits-dropper-malware-ecosystem",
+      "published": "2024-05-30",
+      "kind": "government"
+    },
+    {
+      "id": "proofpoint-2024",
+      "title": "Security Brief: Bumblebee Buzzes Back in Black",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/bumblebee-buzzes-back-black",
+      "published": "2024-02-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "intel471",
+      "title": "Bumblebee Loader Resurfaces in New Campaign",
+      "publisher": "Intel 471",
+      "url": "https://www.intel471.com/blog/bumblebee-loader-resurfaces-in-new-campaign",
+      "published": "2023-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint",
+      "title": "Bumblebee: increasing its capacity and evolving its TTPs",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2022/bumblebee-increasing-its-capacity-and-evolving-its-ttps/",
+      "published": "2022-10-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "symantec",
+      "title": "Bumblebee: New Loader Rapidly Assuming Central Position in Cyber-crime Ecosystem",
+      "publisher": "Symantec",
+      "url": "https://www.security.com/threat-intelligence/bumblebee-loader-cybercrime",
+      "published": "2022-06-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "fox-it",
+      "title": "Adventures in the land of BumbleBee - a new malicious loader",
+      "publisher": "NCC Group and Fox-IT",
+      "url": "https://www.fox-it.com/nl/research/adventures-in-the-land-of-bumblebee-a-new-malicious-loader/",
+      "published": "2022-04-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint-2022",
+      "title": "This isn't Optimus Prime's Bumblebee but it's Still Transforming",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/bumblebee-is-still-transforming",
+      "published": "2022-04-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-tag",
+      "title": "Exposing initial access broker with ties to Conti",
+      "publisher": "Google Threat Analysis Group",
+      "url": "https://blog.google/threat-analysis-group/exposing-initial-access-broker-ties-conti/",
+      "published": "2022-03-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Bumblebee, Software S1039",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1039/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

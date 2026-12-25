@@ -1,0 +1,11 @@
+{
+  "id": "xloader-find-me",
+  "title": "XLoader Botnet: Find Me If You Can",
+  "authors": ["Alexey Bukhteyev", "Raman Ladutska"],
+  "publisher": "Check Point Research",
+  "year": 2022,
+  "url": "https://research.checkpoint.com/2022/xloader-botnet-find-me-if-you-can/",
+  "topics": ["stealer", "evasion", "reverse engineering"],
+  "families": ["formbook"],
+  "summary": "XLoader hides its real servers in a list of decoy domains and keeps reshuffling which ones it contacts. The article takes the scheme apart and shows how the real servers were identified."
+}

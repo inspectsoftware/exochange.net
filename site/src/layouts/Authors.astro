@@ -1,0 +1,9 @@
+---
+import { namedAuthors } from "../knowledge/paper-index.ts";
+
+type Props = { authors: string[] };
+const { names, others } = namedAuthors(Astro.props.authors);
+const listed = names.map((name, index) => (index < names.length - 1 ? `${name},` : name));
+---
+
+<p>{listed.map((name) => <><span class="name">{name}</span>{" "}</>)}{others > 0 && `and ${others} others`}</p>

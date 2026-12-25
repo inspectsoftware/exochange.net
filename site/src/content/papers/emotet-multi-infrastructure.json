@@ -1,0 +1,11 @@
+{
+  "id": "emotet-multi-infrastructure",
+  "title": "Keeping Up with the Emotets: Tracking a Multi-infrastructure Botnet",
+  "authors": ["Oleg Boyarchuk", "Sebastiano Mariani", "Stefano Ortolani", "Giovanni Vigna"],
+  "publisher": "ACM Digital Threats: Research and Practice",
+  "year": 2023,
+  "url": "https://sites.cs.ucsb.edu/~vigna/publications/2023_DigitalThreats_Emotet.pdf",
+  "topics": ["loader", "documents", "reverse engineering"],
+  "families": ["emotet"],
+  "summary": "Long-term academic study of Emotet's 2022 waves. Groups its infection chains, extracts server settings from 24,276 payloads and compares the separate server networks behind the botnet."
+}

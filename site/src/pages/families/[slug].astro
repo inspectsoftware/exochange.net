@@ -1,0 +1,156 @@
+---
+import { guideFor } from "../../../../shared/families.ts";
+import { shortAddress } from "../../knowledge/addresses.ts";
+import { techniqueUrl } from "../../knowledge/attack.ts";
+import { citeFrom } from "../../knowledge/citations.ts";
+import { detectionOf } from "../../knowledge/detection.ts";
+import { kindLabels } from "../../knowledge/labels.ts";
+import { type Family, families, guides, papers } from "../../knowledge/library.ts";
+import Claims from "../../layouts/Claims.astro";
+import JumpLinks from "../../layouts/JumpLinks.astro";
+import Page from "../../layouts/Page.astro";
+import PaperRows from "../../layouts/PaperRows.astro";
+import Proof from "../../layouts/Proof.astro";
+import ReviewState from "../../layouts/ReviewState.astro";
+import SourceList from "../../layouts/SourceList.astro";
+
+export const getStaticPaths = () =>
+  families.map((family) => ({ params: { slug: family.slug }, props: { family } }));
+
+type Props = { family: Family };
+const { family } = Astro.props;
+const { name, kind, aliases } = family;
+
+const FIRST_STEPS = 3;
+const guide = guides.find(({ slug }) => slug === guideFor(kind));
+const cite = citeFrom(family.sources);
+const { rules, missingBecause } = detectionOf(family.slug);
+const related = papers.filter(({ id }) => family.papers.includes(id));
+const sections = [
+  { id: "what-it-is", heading: "What it is", claims: family.whatItIs },
+  { id: "how-it-gets-in", heading: "How it gets in", claims: family.howItGetsIn },
+  { id: "what-it-does", heading: "What it does", claims: family.whatItDoes },
+];
+const places = [
+  { id: "researchers", name: "For researchers" },
+  { id: "detection", name: "How we detect it" },
+  ...(family.techniques.length > 0 ? [{ id: "techniques", name: "Techniques" }] : []),
+  ...(related.length > 0 ? [{ id: "papers", name: "Papers" }] : []),
+  { id: "sources", name: "Sources" },
+];
+---
+
+<Page title={`${name}: what it does and what to do now`} description={family.oneLine}>
+  <div class="head">
+    <h1>{name}</h1>
+    <div class="halves">
+      <div class="stack">
+        <p class="lead">{family.oneLine}</p>
+        <p><a class="button" href="#what-to-do">What to do now</a></p>
+        <ReviewState drafted={family.drafted} reviewed={family.reviewed} />
+      </div>
+      <dl class="facts">
+        <dt>Kind</dt>
+        <dd>{kindLabels[kind].term}</dd>
+        {aliases.length > 0 && <><dt>Also called</dt><dd>{aliases.join(", ")}</dd></>}
+        <dt>First seen</dt>
+        <dd>{family.firstSeen.year} <Proof citations={cite(family.firstSeen.sources)} /></dd>
+        <dt>Status</dt>
+        <dd>{family.status.text} <Proof citations={cite(family.status.sources)} /></dd>
+      </dl>
+    </div>
+    <JumpLinks places={places} />
+  </div>
+  <div class="ledger">
+    {sections.map(({ id, heading, claims }) => (
+      <section>
+        <h2 id={id}>{heading}</h2>
+        <Claims claims={claims} cite={cite} />
+      </section>
+    ))}
+  </div>
+  <section class="band raised halves">
+    <div class="stack">
+      <h2 class="big" id="what-to-do">What to do now</h2>
+      {guide && <p class="lead">These are the first steps for anyone who has run a file like this. The guide has the rest, in order.</p>}
+      {guide && <p class="for-computers">To open the guide on your phone, go to <b class="address">{shortAddress(Astro.site, `/guides/${guide.slug}/`)}</b> there.</p>}
+    </div>
+    {
+      guide ? (
+        <div class="stack">
+          <ol class="steps">
+            {guide.now.slice(0, FIRST_STEPS).map(({ text }) => <li>{text}</li>)}
+          </ol>
+          <p><a class="button" href={`/guides/${guide.slug}/`}>Open the full guide</a></p>
+        </div>
+      ) : (
+        <p>The guide for this kind of malware is still being written. Until then: disconnect the computer from the internet, and change your passwords from another device.</p>
+      )
+    }
+  </section>
+  <div class="ledger researcher">
+    <h2 class="big" id="researchers">For researchers</h2>
+    {family.researcher.map(({ heading, claims }) => (
+      <section>
+        <h3>{heading}</h3>
+        <Claims claims={claims} cite={cite} />
+      </section>
+    ))}
+    <section>
+      <h3 id="detection">How we detect it</h3>
+      {rules.length === 0 && (
+        <div class="ledger-row">
+          <p>No rule yet. The scanner can't recognize this family by itself, so it depends on the lists of known malware.{missingBecause && ` ${missingBecause}`}</p>
+        </div>
+      )}
+      {rules.length > 0 && (
+        <div class="ledger-row">
+          <p>We count a match with a rule graded malicious as malware, and one with a rule graded suspicious as a warning sign.</p>
+        </div>
+      )}
+      {rules.map(({ name: rule, grade, source, url }) => (
+        <div class="ledger-row">
+          <p>{url ? <a href={url} rel="noreferrer"><code>{rule}</code></a> : <code>{rule}</code>}</p>
+          <p>{source}, graded {grade}</p>
+        </div>
+      ))}
+    </section>
+  </div>
+  {
+    family.techniques.length > 0 && (
+      <section class="band surface">
+        <h2 id="techniques">Techniques</h2>
+        <p class="measure">
+          Numbers from <a href="https://attack.mitre.org/" rel="noreferrer">MITRE ATT&CK</a>, a public catalog of what attackers do{family.software.length > 0 && <>, where this family is {family.software.map((id, index) => <>{index > 0 && " and "}<a href={`https://attack.mitre.org/software/${id}/`} rel="noreferrer">{id}</a></>)}</>}.
+        </p>
+        <table class="technique-table">
+          <thead>
+            <tr>
+              <th scope="col">Technique</th>
+              <th scope="col">How {name} uses it</th>
+              <th scope="col">Sources</th>
+            </tr>
+          </thead>
+          <tbody>
+            {family.techniques.map(({ id, name: technique, use, sources }) => (
+              <tr>
+                <th scope="row"><a href={techniqueUrl(id)} rel="noreferrer">{id}</a> {technique}</th>
+                <td>{use}</td>
+                <td><Proof citations={cite(sources)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )
+  }
+  {
+    related.length > 0 && (
+      <section class="band quarters">
+        <h2 id="papers">Papers</h2>
+        <div class="paper-rows"><PaperRows papers={related} dated /></div>
+      </section>
+    )
+  }
+  <SourceList sources={family.sources} />
+</Page>

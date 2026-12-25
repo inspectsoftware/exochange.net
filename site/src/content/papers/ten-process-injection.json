@@ -1,0 +1,11 @@
+{
+  "id": "ten-process-injection",
+  "title": "Ten process injection techniques: A technical survey of common and trending process injection techniques",
+  "authors": ["Ashkan Hosseini"],
+  "publisher": "Elastic",
+  "year": 2017,
+  "url": "https://www.elastic.co/blog/ten-process-injection-techniques-technical-survey-common-and-trending-process",
+  "topics": ["injection", "evasion"],
+  "families": [],
+  "summary": "A clear starting point on how malware runs its code inside other programs. Covers ten methods seen in real malware with the Windows functions they call and screenshots for many of them."
+}

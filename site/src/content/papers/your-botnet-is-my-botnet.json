@@ -1,0 +1,20 @@
+{
+  "id": "your-botnet-is-my-botnet",
+  "title": "Your Botnet is My Botnet: Analysis of a Botnet Takeover",
+  "authors": [
+    "Brett Stone-Gross",
+    "Marco Cova",
+    "Lorenzo Cavallaro",
+    "Bob Gilbert",
+    "Martin Szydlowski",
+    "Richard Kemmerer",
+    "Christopher Kruegel",
+    "Giovanni Vigna"
+  ],
+  "publisher": "ACM Conference on Computer and Communications Security",
+  "year": 2009,
+  "url": "https://sites.cs.ucsb.edu/~chris/research/doc/ccs09_botnet.pdf",
+  "topics": ["stealer", "economics"],
+  "families": [],
+  "summary": "University researchers controlled the Torpig botnet for ten days and recorded what it stole: almost 70 GB of data from more than 180 thousand infected machines. Also shows why counting internet addresses is a poor way to measure a botnet."
+}

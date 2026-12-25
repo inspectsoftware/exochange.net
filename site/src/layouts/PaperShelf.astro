@@ -1,0 +1,19 @@
+---
+import type { PaperShelf } from "../knowledge/paper-index.ts";
+import Page from "./Page.astro";
+import PaperIndex from "./PaperIndex.astro";
+
+type Props = { shelf: PaperShelf; title: string };
+const { shelf, title } = Astro.props;
+const count =
+  shelf.papers.length === 1 ? "1 paper or report" : `${shelf.papers.length} papers and reports`;
+---
+
+<Page title={title} description={`${title}: ${count}, sorted by year, each linked to its publisher.`}>
+  <div class="head">
+    <h1>{title}</h1>
+    <p class="lead">{count}. <a href="/papers/">Show all topics and families</a>.</p>
+    <slot />
+  </div>
+  <PaperIndex papers={shelf.papers} />
+</Page>

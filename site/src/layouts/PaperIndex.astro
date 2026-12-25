@@ -1,0 +1,19 @@
+---
+import { byYear } from "../knowledge/paper-index.ts";
+import type { Paper } from "../knowledge/schema.ts";
+import PaperRows from "./PaperRows.astro";
+
+type Props = { papers: Paper[] };
+const { papers } = Astro.props;
+---
+
+<div class="band">
+  {
+    byYear(papers).map(({ year, papers: ofYear }) => (
+      <section class="year quarters">
+        <h2 id={`year-${year}`}>{year}</h2>
+        <div class="paper-rows"><PaperRows papers={ofYear} /></div>
+      </section>
+    ))
+  }
+</div>

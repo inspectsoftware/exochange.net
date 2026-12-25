@@ -1,0 +1,3 @@
+* text=auto eol=lf
+master-plans export-ignore
+docs/owner-review.md export-ignore

@@ -1,0 +1,17 @@
+{
+  "id": "symbexcel",
+  "title": "SYMBEXCEL: Automated Analysis and Understanding of Malicious Excel 4.0 Macros",
+  "authors": [
+    "Nicola Ruaro",
+    "Fabio Pagani",
+    "Stefano Ortolani",
+    "Christopher Kruegel",
+    "Giovanni Vigna"
+  ],
+  "publisher": "IEEE Symposium on Security and Privacy",
+  "year": 2022,
+  "url": "https://sites.cs.ucsb.edu/~vigna/publications/2022_SP_Symbexcel.pdf",
+  "topics": ["documents", "scripts", "reverse engineering"],
+  "families": [],
+  "summary": "Old Excel 4.0 macros often run only on the right computer, which defeats normal sandboxes. The authors use symbolic execution to uncover the hidden code anyway, and describe the tricks they met in real samples."
+}

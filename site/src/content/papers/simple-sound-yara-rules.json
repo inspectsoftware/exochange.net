@@ -1,0 +1,11 @@
+{
+  "id": "simple-sound-yara-rules",
+  "title": "How to Write Simple but Sound Yara Rules",
+  "authors": ["Florian Roth"],
+  "publisher": "Nextron Systems",
+  "year": 2015,
+  "url": "https://www.nextron-systems.com/2015/02/16/write-simple-sound-yara-rules/",
+  "topics": ["detection", "reverse engineering"],
+  "families": [],
+  "summary": "Practical guide to detection rules that are neither too broad nor tied to a single file. Shows how to sort strings by value and combine them with file type and size to avoid false alarms."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "smokeloader-2025",
+  "title": "SmokeLoader Rises From the Ashes",
+  "authors": ["Zscaler ThreatLabz"],
+  "publisher": "Zscaler ThreatLabz",
+  "year": 2025,
+  "url": "https://www.zscaler.com/blogs/security-research/smokeloader-rises-ashes",
+  "topics": ["loader", "evasion", "reverse engineering"],
+  "families": ["smoke-loader"],
+  "summary": "Analyzes two versions of Smoke Loader that appeared after the 2024 takedown. Covers the new mutex check that fixes an old performance bug and other changed traces that defenders relied on."
+}

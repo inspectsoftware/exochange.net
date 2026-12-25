@@ -1,0 +1,11 @@
+{
+  "id": "lockbit-cronos-fallout",
+  "title": "Unveiling the Fallout: Operation Cronos' Impact on LockBit Following Landmark Disruption",
+  "authors": ["Christopher Boyton"],
+  "publisher": "Trend Micro",
+  "year": 2024,
+  "url": "https://www.trendmicro.com/en_us/research/24/d/operation-cronos-aftermath.html",
+  "topics": ["ransomware", "takedown", "economics"],
+  "families": ["lockbit"],
+  "summary": "Examines what the February 2024 police action did to LockBit's name and business. Checks the group's leak site afterward and finds signs that it padded its list of victims."
+}

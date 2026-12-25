@@ -1,0 +1,11 @@
+{
+  "id": "stealc-part-1",
+  "title": "Stealc: a copycat of Vidar and Raccoon infostealers gaining in popularity - Part 1",
+  "authors": ["Quentin Bourgue", "Pierre Le Bourhis", "Sekoia TDR"],
+  "publisher": "Sekoia",
+  "year": 2023,
+  "url": "https://www.sekoia.com/blog/stealc-a-copycat-of-vidar-and-raccoon-infostealers-gaining-in-popularity-part-1",
+  "topics": ["stealer", "reverse engineering"],
+  "families": ["stealc"],
+  "summary": "Connects unknown samples seen in early 2023 to a stealer advertised by a seller called Plymouth. Documents the first version's server protocol, what it steals and how to track its servers."
+}

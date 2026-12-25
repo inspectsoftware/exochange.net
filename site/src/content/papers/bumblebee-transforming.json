@@ -1,0 +1,11 @@
+{
+  "id": "bumblebee-transforming",
+  "title": "This isn't Optimus Prime's Bumblebee but it's Still Transforming",
+  "authors": ["Kelsey Merriman", "Pim Trouerbach"],
+  "publisher": "Proofpoint",
+  "year": 2022,
+  "url": "https://www.proofpoint.com/us/blog/threat-insight/bumblebee-is-still-transforming",
+  "topics": ["loader", "injection", "evasion"],
+  "families": ["bumblebee"],
+  "summary": "Introduces Bumblebee weeks after its first campaigns, when several criminal groups replaced BazaLoader with it. Details its commands, its injection through queued procedure calls and its checks for virtual machines."
+}

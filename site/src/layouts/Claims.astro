@@ -1,0 +1,18 @@
+---
+import type { Cite } from "../knowledge/citations.ts";
+import { partsOf } from "../knowledge/marked-code.ts";
+import type { FamilyPage } from "../knowledge/schema.ts";
+import Proof from "./Proof.astro";
+
+type Props = { claims: FamilyPage["whatItIs"]; cite: Cite };
+const { claims, cite } = Astro.props;
+---
+
+{
+  claims.map(({ text, sources }) => (
+    <div class="ledger-row">
+      <p>{partsOf(text).map((part) => (part.isCode ? <code>{part.text}</code> : part.text))}</p>
+      <Proof citations={cite(sources)} />
+    </div>
+  ))
+}

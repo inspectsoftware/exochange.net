@@ -1,0 +1,22 @@
+---
+import { kindLabels } from "../knowledge/labels.ts";
+import { familiesByKind } from "../knowledge/library.ts";
+---
+
+<div class="columns">
+  {
+    familiesByKind.map(({ kind, families }) => (
+      <section>
+        <h3>{kindLabels[kind].effect}</h3>
+        <ul class="plain">
+          {families.map(({ slug, name, oneLine }) => (
+            <li>
+              <a class="entry-name" href={`/families/${slug}/`}>{name}</a>
+              <p>{oneLine}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

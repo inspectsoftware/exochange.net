@@ -1,0 +1,11 @@
+{
+  "id": "self-reproducing-automata",
+  "title": "Theory of Self-Reproducing Automata",
+  "authors": ["John von Neumann", "Arthur W. Burks"],
+  "publisher": "University of Illinois Press",
+  "year": 1966,
+  "url": "https://archive.org/details/theoryofselfrepr00vonn_0",
+  "topics": ["theory", "history"],
+  "families": [],
+  "summary": "Works out in mathematics how a machine could build a copy of itself. Burks completed the book from von Neumann's 1949 lectures and an unfinished manuscript. The scan is online with permission of the University of Illinois."
+}

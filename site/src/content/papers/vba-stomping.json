@@ -1,0 +1,11 @@
+{
+  "id": "vba-stomping",
+  "title": "VBA Stomping — Advanced Maldoc Techniques",
+  "authors": ["Kirk Sayre", "Harold Ogden", "Carrie Roberts"],
+  "publisher": "Walmart Global Tech",
+  "year": 2018,
+  "url": "https://medium.com/walmartglobaltech/vba-stomping-advanced-maldoc-techniques-612c484ab278",
+  "topics": ["documents", "evasion", "detection"],
+  "families": [],
+  "summary": "An Office file stores its macro twice, as source text and in compiled form. Shows how a document can display harmless source while the compiled part does something else, and presents a tool that spots the mismatch."
+}

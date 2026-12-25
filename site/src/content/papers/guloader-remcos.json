@@ -1,0 +1,11 @@
+{
+  "id": "guloader-remcos",
+  "title": "Unveiling the Shadows: The Dark Alliance between GuLoader and Remcos",
+  "authors": ["Alexey Bukhteyev", "Arie Olshtein"],
+  "publisher": "Check Point Research",
+  "year": 2023,
+  "url": "https://research.checkpoint.com/2023/unveiling-the-shadows-the-dark-alliance-between-guloader-and-remcos/",
+  "topics": ["remote access", "loader", "economics"],
+  "families": ["remcos"],
+  "summary": "Investigates two products sold as legitimate tools. Check Point reports that the administrator of a shop selling GuLoader under a new name, as protection against antivirus programs, also runs the official Remcos website."
+}

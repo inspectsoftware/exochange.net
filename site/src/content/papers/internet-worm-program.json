@@ -1,0 +1,11 @@
+{
+  "id": "internet-worm-program",
+  "title": "The Internet Worm Program: An Analysis",
+  "authors": ["Eugene H. Spafford"],
+  "publisher": "Purdue University",
+  "year": 1988,
+  "url": "https://docs.lib.purdue.edu/cstech/702/",
+  "topics": ["history", "reverse engineering"],
+  "families": [],
+  "summary": "Report on the worm that disrupted the early internet in November 1988, written within weeks. Explains from decompiled copies how it worked and which flaws it used, and leaves out nearly all of the code on purpose."
+}

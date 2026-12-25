@@ -1,0 +1,11 @@
+{
+  "id": "stuxnet-dossier",
+  "title": "W32.Stuxnet Dossier",
+  "authors": ["Nicolas Falliere", "Liam O Murchu", "Eric Chien"],
+  "publisher": "Symantec Security Response",
+  "year": 2011,
+  "url": "https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en",
+  "topics": ["history", "reverse engineering"],
+  "families": [],
+  "summary": "Reference analysis of the worm that reprogrammed industrial controllers. Covers its zero-day exploits, its spread, its Windows rootkit and the way it hid changed controller code from engineers. Version 1.4."
+}

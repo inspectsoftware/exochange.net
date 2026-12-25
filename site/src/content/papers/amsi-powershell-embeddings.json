@@ -1,0 +1,11 @@
+{
+  "id": "amsi-powershell-embeddings",
+  "title": "AMSI-Based Detection of Malicious PowerShell Code Using Contextual Embeddings",
+  "authors": ["Danny Hendler", "Shay Kels", "Amir Rubin"],
+  "publisher": "ACM Asia Conference on Computer and Communications Security",
+  "year": 2020,
+  "url": "https://arxiv.org/abs/1905.09538",
+  "topics": ["scripts", "detection"],
+  "families": [],
+  "summary": "Tests how well harmful PowerShell can be recognized from what the Windows script scanning interface sees, which the authors call the first study of its kind. Training on unlabeled scripts first makes up for the shortage of labeled examples."
+}

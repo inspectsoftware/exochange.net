@@ -1,0 +1,11 @@
+{
+  "id": "raccoon-v2-in-depth",
+  "title": "Raccoon Stealer v2 - Part 2: In-depth analysis",
+  "authors": ["Pierre Le Bourhis", "Quentin Bourgue", "Sekoia TDR"],
+  "publisher": "Sekoia",
+  "year": 2022,
+  "url": "https://www.sekoia.com/blog/raccoon-stealer-v2-part-2-in-depth-analysis",
+  "topics": ["stealer", "reverse engineering"],
+  "families": ["raccoon"],
+  "summary": "Step by step through the 56 KB second version: string decryption, the plain-text settings sent by the server, the libraries it downloads to read browser data and how each item is sent out. Includes a YARA rule."
+}

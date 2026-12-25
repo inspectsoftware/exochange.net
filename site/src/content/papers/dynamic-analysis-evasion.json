@@ -1,0 +1,11 @@
+{
+  "id": "dynamic-analysis-evasion",
+  "title": "Malware Dynamic Analysis Evasion Techniques: A Survey",
+  "authors": ["Amir Afianian", "Salman Niksefat", "Babak Sadeghiyan", "David Baptiste"],
+  "publisher": "ACM Computing Surveys",
+  "year": 2019,
+  "url": "https://arxiv.org/abs/1811.01190",
+  "topics": ["evasion", "reverse engineering"],
+  "families": [],
+  "summary": "Orders the ways malware detects debuggers, virtual machines and sandboxes, from fingerprinting to stalling and tests for a human user. Judges how well each group works against current analysis systems and recommends more work on tools that explore many paths through a program."
+}

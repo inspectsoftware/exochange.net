@@ -1,0 +1,11 @@
+{
+  "id": "xloader-protocol-2026",
+  "title": "Latest Xloader Obfuscation Methods and Network Protocol",
+  "authors": ["Zscaler ThreatLabz"],
+  "publisher": "Zscaler ThreatLabz",
+  "year": 2026,
+  "url": "https://www.zscaler.com/blogs/security-research/latest-xloader-obfuscation-methods-and-network-protocol",
+  "topics": ["stealer", "evasion", "reverse engineering"],
+  "families": ["formbook"],
+  "summary": "Covers XLoader 8.1 to 8.7: how functions are decrypted only while they run, the layered encryption of its traffic, and why a sandbox struggles to pick the real servers out of a list of 65 addresses."
+}

@@ -1,0 +1,368 @@
+{
+  "slug": "vidar",
+  "aliases": ["Vidar Stealer", "Vidar 2.0"],
+  "oneLine": "Vidar copies passwords, login cookies and crypto wallets from a Windows computer. It has been sold since 2018 and is still being updated.",
+  "firstSeen": {
+    "year": 2018,
+    "sources": ["fumik0", "attack"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active, and among the most common password stealers of 2026. A rewritten version 2.0 was announced on October 6, 2025, as its rival Lumma declined. The security company Intrinsec ranked it first by stolen data sold on a major criminal market from November 2025, and researchers at Zscaler were still seeing new versions in early September 2026.",
+    "sources": ["trend", "intrinsec", "flashpoint-h1", "zscaler"]
+  },
+  "whatItIs": [
+    {
+      "text": "Vidar is a password stealer for Windows. It copies saved passwords, cookies (small files that keep you signed in to websites), autofill details (what your browser fills in for you) and crypto wallets, then sends them to criminals.",
+      "sources": ["acronis", "trend"]
+    },
+    {
+      "text": "It is sold to other criminals, so the person who spreads it is usually not the person who wrote it. Security companies report different prices: Trend Micro gives $300, while Acronis gives $130 to $750, the same range that Team Cymru published in January 2023.",
+      "sources": ["trend", "acronis", "team-cymru"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake game cheats. In March 2026 Acronis reported hundreds of pages on GitHub, a site where programmers share code, that offered malware as free cheats. Several of them, and Reddit posts about Counter-Strike 2, led to Vidar. Acronis warned that children and young adults are likely targets.",
+      "sources": ["acronis"]
+    },
+    {
+      "text": "Downloads posing as cracked software (paid programs offered for free). In April 2026 the security researchers of Unit 42 saw ads lead people to them. They came as password-protected compressed files, which are packages that hold other files, and installed Vidar and a program that mines cryptocurrency.",
+      "sources": ["unit42"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages on hacked websites. They tell you to press a few keys and paste something. What you paste is a hidden command that downloads the malware. By March 2026 the security company Rapid7 had found more than 250 such sites in at least 12 countries, and Australia's cyber agency has warned about them too.",
+      "sources": ["rapid7", "acsc-2026", "attack"]
+    },
+    {
+      "text": "Email attachments. In South Korea in the first half of 2026, the security company AhnLab saw Vidar sent as a fake resume or a copyright complaint, with an icon that made the program look like a Word document.",
+      "sources": ["asec"]
+    },
+    {
+      "text": "Tools that unlock paid software without a license. One case began when someone ran a program called MicrosoftToolkit.exe.",
+      "sources": ["levelblue"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It collects passwords, cookies and autofill details from Chrome, Edge, Firefox and other browsers. Trend Micro found that the new version can get around the extra lock Chrome puts on this data.",
+      "sources": ["trend", "acronis"]
+    },
+    {
+      "text": "Crypto wallets are a target too, both as programs and as browser add-ons.",
+      "sources": ["acronis"]
+    },
+    {
+      "text": "It takes login data for the chat apps Discord and Telegram and the game store Steam, which can let someone use those accounts as if they were you.",
+      "sources": ["acronis", "asec"]
+    },
+    {
+      "text": "The criminals get a picture of your screen and files from chosen folders, including folders on plugged-in USB drives.",
+      "sources": ["acronis", "trend"]
+    },
+    {
+      "text": "More malware can follow. In the April 2026 campaign, victims also got a program that used their computer to mine cryptocurrency for the criminals.",
+      "sources": ["asec", "unit42"]
+    },
+    {
+      "text": "The stolen data is sold on criminal markets, where others buy it to get into accounts and companies.",
+      "sources": ["unit42", "intrinsec"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Origin and versions",
+      "claims": [
+        {
+          "text": "Fumik0 described Vidar in December 2018 as a fork or copycat of the Arkei stealer, almost identical in code, with activity since early October 2018 and a price of $250 to $700.",
+          "sources": ["fumik0"]
+        },
+        {
+          "text": "The seller uses the name Loadbaks and has advertised on the Exploit forum since November 2018. The 2.0 release was announced as a rewrite from C++ to C, though AhnLab still describes the samples it saw in 2026 as C++.",
+          "sources": ["intrinsec", "trend", "asec"]
+        },
+        {
+          "text": "Version numbers need care. Team Cymru reported a 2.0 in January 2023, and the rewrite was announced as 2.0 in October 2025. The internal version string is separate: AhnLab saw 1.9 in a 2026 sample. Zscaler dates the virtual machine that marks internal 2.0 to June 2026 and called 3.3 the latest in September.",
+          "sources": ["team-cymru", "trend", "asec", "zscaler"]
+        },
+        {
+          "text": "Acronis writes that Lumma was derived from Vidar and links to a Team Cymru post from 2023. That post lists Lumma, Mars and Oski as forks in a single sentence and shows no code comparison, so treat the link as unproven.",
+          "sources": ["acronis", "team-cymru"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 discovery and configuration",
+      "claims": [
+        {
+          "text": "Vidar reads its C2 address from Telegram channels and Steam profile names (dead drops). In AhnLab's June 2026 sample it tried Telegram first, then Steam, and used a hardcoded marker string to find the address in the page.",
+          "sources": ["asec", "acronis"]
+        },
+        {
+          "text": "Intrinsec found the same dead drops contacted by many samples and changed regularly. ATT&CK maps this behavior to T1102.001.",
+          "sources": ["intrinsec", "attack"]
+        },
+        {
+          "text": "Rapid7 describes an encrypted table of up to seven records, each with a C2 URL, an anchor string and an optional User-Agent. It is decrypted with a custom routine similar to a Vigenere cipher, and a pipe character ends the address.",
+          "sources": ["rapid7"]
+        },
+        {
+          "text": "The first request carries hwid, format and build_id, and the reply is a JSON configuration. Later requests use a mode number: 1, 2, 3, 4 and 21 fetch target lists, and 5 can fetch a further payload or command.",
+          "sources": ["asec"]
+        }
+      ]
+    },
+    {
+      "heading": "String obfuscation",
+      "claims": [
+        {
+          "text": "Zscaler charts the change by internal version: single-byte XOR at first, ChaCha20 from 1.5, a modified ChaCha20 from 1.8, and from 2.0 a small virtual machine combined with a custom stream cipher.",
+          "sources": ["zscaler"]
+        },
+        {
+          "text": "The interpreter indexes a sparse 256-entry dispatch table with 14 handlers that change a one-byte accumulator. Versions 2.0 and 2.1 use a ChaCha-like cipher, and 2.2 and later use add-rotate-XOR rounds that differ in every build.",
+          "sources": ["zscaler"]
+        },
+        {
+          "text": "The author advertises an automatic morpher that makes each build unique. Trend Micro also found heavy control flow flattening. Both make static detection harder.",
+          "sources": ["trend"]
+        }
+      ]
+    },
+    {
+      "heading": "Browser key theft",
+      "claims": [
+        {
+          "text": "Vidar first tries the usual route, taking the key from the Local State file with DPAPI. It then starts the browser with debugging enabled and injects shellcode or a reflective DLL to read the keys from memory.",
+          "sources": ["trend"]
+        },
+        {
+          "text": "The stolen keys return to the main process over a named pipe, which avoids files on disk. In Acronis's sample the pipe was named test, and the browser ran on a separate hidden desktop.",
+          "sources": ["trend", "acronis"]
+        }
+      ]
+    },
+    {
+      "heading": "Loaders and packing",
+      "claims": [
+        {
+          "text": "Unit 42 tied the April 2026 campaign to the Go builder Factory-v3: 43 loaders at first and 56 more on April 24. The same builder and certificate setup served a parallel Lumma campaign.",
+          "sources": ["unit42"]
+        },
+        {
+          "text": "Those loaders carried fabricated certificates imitating JustWatch and later Bleacher Report, and null bytes that inflated a 2.3 MB program to 491 MB, above the size many sandboxes accept.",
+          "sources": ["unit42"]
+        },
+        {
+          "text": "Intrinsec dissected a Mediafire archive with a program named NeoHub.exe that loads a malicious msedge_elf.dll written in Go, which unpacks Vidar.",
+          "sources": ["intrinsec"]
+        },
+        {
+          "text": "In the GitHub cheat chain, a loader adds a Defender exclusion, reads a Pastebin page for the next address and fetches background.exe, a Themida-packed Vidar 2.0. A scheduled task named SystemBackgroundUpdate keeps it running.",
+          "sources": ["acronis"]
+        },
+        {
+          "text": "On compromised WordPress sites, Rapid7 traced a ClickFix command to PowerShell stagers and two layers of Donut shellcode, which delivered Vidar in late January 2026 and other stealers at other times.",
+          "sources": ["rapid7"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "A useful network signal is a process that is not a browser requesting a Telegram channel or a Steam community profile, then contacting an unfamiliar domain. LevelBlue saw this traffic come from an AutoIt file named Replies.scr.",
+          "sources": ["levelblue", "acronis"]
+        },
+        {
+          "text": "On disk, Acronis saw a folder with a random five-character name under C:\\ProgramData, with the screenshot saved as screenshot.jpg. AhnLab lists information.txt, passwords.txt and screenshot.jpg as names inside the uploaded data.",
+          "sources": ["acronis", "asec"]
+        },
+        {
+          "text": "Strip trailing null bytes before applying a size limit. Unit 42 notes that automated sandboxes often skip files over 50 to 100 MB without warning.",
+          "sources": ["unit42"]
+        },
+        {
+          "text": "The Unit 42 loader stores its copy as NisSrv.exe, the name of a real Defender component, and starts it from a Run value and scheduled task called SystemAgentService.",
+          "sources": ["unit42"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Fake human checks on compromised websites have visitors run a command that starts the infection.",
+      "sources": ["attack", "rapid7", "acsc-2026"]
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "Emails carry the program as a fake resume or copyright notice with a Word icon.",
+      "sources": ["attack", "asec"]
+    },
+    {
+      "id": "T1102.001",
+      "name": "Dead Drop Resolver",
+      "use": "It reads the current C2 address from Telegram channels and Steam profile names.",
+      "sources": ["attack", "asec", "intrinsec"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "It extracts saved logins from Chromium-based and Firefox-based browsers, including keys read from browser memory.",
+      "sources": ["attack", "trend"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "It extracts session cookies, which can be replayed or sold.",
+      "sources": ["attack", "unit42"]
+    },
+    {
+      "id": "T1055",
+      "name": "Process Injection",
+      "use": "It injects shellcode or a reflective DLL into a running browser to read its encryption keys.",
+      "sources": ["attack", "trend"]
+    },
+    {
+      "id": "T1622",
+      "name": "Debugger Evasion",
+      "use": "It checks for a debugger with Windows API calls and by timing how long a one-second sleep takes.",
+      "sources": ["attack", "acronis"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "Before stealing data, it overwrites the start of AmsiScanBuffer in memory so that Windows script scanning fails.",
+      "sources": ["attack", "unit42"]
+    },
+    {
+      "id": "T1027.001",
+      "name": "Binary Padding",
+      "use": "Loaders are padded with null bytes to as much as 491 MB to exceed sandbox limits.",
+      "sources": ["attack", "unit42"]
+    },
+    {
+      "id": "T1074.001",
+      "name": "Local Data Staging",
+      "use": "It collects data in a randomly named folder under ProgramData before sending it.",
+      "sources": ["attack", "acronis"]
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "use": "It uploads the collected data to its C2 server, packed as a ZIP file in the campaign Unit 42 studied.",
+      "sources": ["attack", "unit42"]
+    }
+  ],
+  "papers": ["vidar-vm-string-obfuscation", "vidar-arkei-fork", "russian-market-botnets"],
+  "sources": [
+    {
+      "id": "fumik0",
+      "title": "Let's dig into Vidar - An Arkei Copycat/Forked Stealer (In-depth analysis)",
+      "publisher": "Fumik0",
+      "url": "https://fumik0.com/2018/12/24/lets-dig-into-vidar-an-arkei-copycat-forked-stealer-in-depth-analysis/",
+      "published": "2018-12-24",
+      "kind": "research"
+    },
+    {
+      "id": "team-cymru",
+      "title": "Darth Vidar: The Dark Side of Evolving Threat Infrastructure",
+      "publisher": "Team Cymru",
+      "url": "https://www.team-cymru.com/post/darth-vidar-the-dark-side-of-evolving-threat-infrastructure",
+      "published": "2023-01-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend",
+      "title": "Fast, Broad, and Elusive: How Vidar Stealer 2.0 Upgrades Infostealer Capabilities",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/how-vidar-stealer-2-upgrades-infostealer-capabilities",
+      "published": "2025-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "rapid7",
+      "title": "When Trusted Websites Turn Malicious: WordPress Compromises Advance Global Stealer Operation",
+      "publisher": "Rapid7",
+      "url": "https://www.rapid7.com/blog/post/tr-malicious-websites-wordpress-compromise-advances-global-stealer-operation/",
+      "published": "2026-03-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "acronis",
+      "title": "Vidar Stealer 2.0 distributed via fake game cheats on GitHub and Reddit",
+      "publisher": "Acronis Threat Research Unit",
+      "url": "https://www.acronis.com/en/tru/posts/vidar-stealer-20-distributed-via-fake-game-cheats-on-github-and-reddit/",
+      "published": "2026-03-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "intrinsec",
+      "title": "\"Chaos is a ladder\": Vidar's recent rise to the top",
+      "publisher": "Intrinsec",
+      "url": "https://www.intrinsec.com/wp-content/uploads/2026/04/TLP_CLEAR-20260424-New_Vidar.pdf",
+      "published": "2026-04-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "levelblue",
+      "title": "Unmasking a Multi-Stage Loader: AutoIt Abuse Leading to Vidar Stealer Command-and-Control Communication",
+      "publisher": "LevelBlue SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/unmasking-a-multi-stage-loader-autoit-abuse-leading-to-vidar-stealer-command-and-control-communication",
+      "published": "2026-05-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "acsc-2026",
+      "title": "ClickFix distributing Vidar Stealer via WordPress targeting Australian infrastructure",
+      "publisher": "Australian Cyber Security Centre",
+      "url": "https://web.archive.org/web/20261219205145/https://www.cyber.gov.au/advisory/clickfix-distributing-vidar-stealer-via-wordpress-targeting-australian-infrastructure",
+      "published": "2026-06-17",
+      "kind": "government"
+    },
+    {
+      "id": "asec",
+      "title": "Vidar Infostealer Being Spread through Phishing Emails",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/94363/",
+      "published": "2026-07-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "unit42",
+      "title": "Vidar Stealer Unmasked: Code Signing Abuse, Go Loaders and File Inflation",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/vidar-stealer-xmrig-miner-campaign-analysis/",
+      "published": "2026-07-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "flashpoint-h1",
+      "title": "Global Threat Intelligence Report: Information-Stealing Malware Threats",
+      "publisher": "Flashpoint",
+      "url": "https://flashpoint.io/resources/report/flashpoint-global-threat-intelligence-report-midyear-2026/information-stealing-malware-threats/",
+      "published": "2026-08-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "zscaler",
+      "title": "Vidar Adds Virtual Machine and Custom Stream Ciphers for String Obfuscation",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/vidar-adds-virtual-machine-and-custom-stream-ciphers-string-obfuscation",
+      "published": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "attack",
+      "title": "Vidar (S9050)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S9050/",
+      "kind": "attack"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

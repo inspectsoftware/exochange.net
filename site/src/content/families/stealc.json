@@ -1,0 +1,421 @@
+{
+  "slug": "stealc",
+  "aliases": ["Stealc", "StealC V2"],
+  "oneLine": "StealC copies passwords, login cookies and crypto wallets from a Windows computer. Police took down servers behind it in June 2026 and again in November 2026.",
+  "firstSeen": {
+    "year": 2023,
+    "sources": ["sekoia", "spycloud"]
+  },
+  "status": {
+    "short": "Disrupted, November 2026",
+    "text": "Disrupted twice in 2026. In June, police and companies took down its servers, and the security company SpyCloud saw new infections fall to a trickle by July. In October the seller returned with Stadia, a remote control tool in which the security company Varonis found StealC's own code. StealC itself also came back online, so in November police took down 102 more of its servers.",
+    "sources": [
+      "eurojust",
+      "proofpoint",
+      "spycloud",
+      "varonis",
+      "endgame",
+      "cyberscoop",
+      "hacker-news-november"
+    ]
+  },
+  "whatItIs": [
+    {
+      "text": "StealC is a password stealer for Windows. It copies saved passwords, card numbers, cookies (small files that keep you signed in to websites) and crypto wallets.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Other criminals bought it as a subscription and each chose how to spread it. That is why it turned up in so many different traps.",
+      "sources": ["eset", "microsoft"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Cracked software, meaning paid programs offered for free. The security company Sekoia described YouTube videos, posted from stolen accounts, that sent people to a site full of them. In 2026 researchers at ESET still listed cracked installers as a common route.",
+      "sources": ["sekoia", "eset"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages. They tell you to press the Windows key and R, then paste and run a command. The security company Malwarebytes notes that Google and Cloudflare never ask for this.",
+      "sources": ["levelblue", "malwarebytes"]
+    },
+    {
+      "text": "Fake updates and changed copies of real programs. In one 2026 case an altered version of the messaging app Franz was used to install it.",
+      "sources": ["eset", "malwarebytes"]
+    },
+    {
+      "text": "Other malware. Many computers got StealC because they already had Amadey, a program whose job is to bring in more malware.",
+      "sources": ["microsoft", "spycloud"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies passwords, cookies, card details and browsing history from Chrome, Edge, Firefox and many other browsers. Stolen cookies can let someone into an account even if you use two-step login, the extra code or tap when you sign in.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Crypto wallets are a target too, both as programs and as browser add-ons. It can take the keys and recovery phrases that control the money.",
+      "sources": ["levelblue"]
+    },
+    {
+      "text": "From the game store Steam it can take the files that keep you signed in. It also takes email passwords saved in Outlook and Foxmail, and data from the chat apps Telegram and Discord.",
+      "sources": ["microsoft", "proofpoint"]
+    },
+    {
+      "text": "The criminals can get a picture of your screen and copies of files that match a list they wrote.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Other malware can follow, including tools that control your computer. In one rare case it led to ransomware, which locks files and demands money.",
+      "sources": ["proofpoint"]
+    },
+    {
+      "text": "It may delete itself when it is done, so finding nothing later does not prove that nothing was taken.",
+      "sources": ["microsoft"]
+    },
+    {
+      "text": "Spain's national cyber response team warned victims after the June 2026 operation. It tells them to clear the malware from their devices and change all their passwords.",
+      "sources": ["incibe"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Origin and business model",
+      "claims": [
+        {
+          "text": "The handle Plymouth first advertised StealC on the XSS and BHF forums on January 9, 2023 and said it drew on Vidar, Raccoon, Mars and RedLine. Sekoia tied samples in the wild to the advertised product in February 2023.",
+          "sources": ["sekoia"]
+        },
+        {
+          "text": "Affiliates host the panel on their own servers. In V2 they generate builds themselves, but Zscaler found that the seller controls the RC4 key, C2 address and URL path inside each customer's build template.",
+          "sources": ["eset", "zscaler"]
+        },
+        {
+          "text": "Price reports differ: SpyCloud gives roughly $300 a month, and ESET gives $1,000 for six months as the cheapest plan.",
+          "sources": ["spycloud", "eset"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 protocol, V1 and V2",
+      "claims": [
+        {
+          "text": "V1 used multipart form POST requests with fields such as hwid, build and token, and fetched Base64 lists of targets with the commands browsers, plugins, wallets and files. It also downloaded seven legitimate DLLs from the C2.",
+          "sources": ["sekoia"]
+        },
+        {
+          "text": "V2, released in March 2025, moved to JSON messages with four request types: create, upload_file, loader and done. RC4 encryption of the traffic was switched on soon after; Zscaler's report names 2.1.1 in one place and 2.2.0 in another as the version that did it.",
+          "sources": ["zscaler", "proofpoint"]
+        },
+        {
+          "text": "The server's first reply holds an access_token for later requests, the browser and file rules, and flags such as take_screenshot, loader, steal_steam, steal_outlook and self_delete.",
+          "sources": ["microsoft", "zscaler"]
+        },
+        {
+          "text": "V2 replies also carry a random parameter of 10 to 15 hexadecimal characters, so that messages encrypted with the same RC4 key never look alike.",
+          "sources": ["zscaler"]
+        }
+      ]
+    },
+    {
+      "heading": "Execution checks",
+      "claims": [
+        {
+          "text": "Strings are stored as Base64 over RC4 and API addresses are resolved at run time. Many samples are also packed with Themida.",
+          "sources": ["sekoia-2", "zscaler"]
+        },
+        {
+          "text": "Each build has a hardcoded expiry date after which it does nothing. Sekoia read this as a way to enforce the customer's license period.",
+          "sources": ["sekoia", "microsoft"]
+        },
+        {
+          "text": "Microsoft reports that it exits when the system language is Russian, Ukrainian, Belarusian, Kazakh or Uzbek, and uses a Windows event named after the computer and user to stop two copies running at once.",
+          "sources": ["microsoft"]
+        },
+        {
+          "text": "V1 looked for the computer name HAL9TH and the user name JohnDoe, which belong to the Microsoft Defender emulator. Zscaler notes that V2 dropped its virtual machine strings.",
+          "sources": ["sekoia", "zscaler"]
+        }
+      ]
+    },
+    {
+      "heading": "Browser and application theft",
+      "claims": [
+        {
+          "text": "To beat App-Bound Encryption, the builds Microsoft analyzed inject an embedded payload of about 165 KB into a suspended process with QueueUserAPC. It writes the result to C:\\ProgramData\\<HWID>.txt, which StealC reads and deletes.",
+          "sources": ["microsoft"]
+        },
+        {
+          "text": "For Outlook it reads mail profiles from the registry, and for WinSCP it reads saved sessions from the registry or WinSCP.ini and reverses the program's own password obfuscation.",
+          "sources": ["microsoft"]
+        },
+        {
+          "text": "V2 panels support markers: when stolen passwords or cookies match a pattern such as coinbase.com, a loader rule can send that victim an extra payload.",
+          "sources": ["zscaler"]
+        }
+      ]
+    },
+    {
+      "heading": "The police operations of 2026",
+      "claims": [
+        {
+          "text": "Counts differ by scope. Eurojust gives 326 servers and 142 domains for StealC, Amadey and SocGholish together. Proofpoint gives 296 servers and 66 domains for StealC and Amadey.",
+          "sources": ["eurojust", "proofpoint"]
+        },
+        {
+          "text": "Proofpoint and IBM X-Force found a directory traversal bug in the panel: a filename from an infected machine could place a web shell on the C2. An exploit for it supported the June operation, and the developers patched the bug in February 2026.",
+          "sources": ["proofpoint"]
+        },
+        {
+          "text": "SpyCloud's data shows StealC was fading already, more than 90% below its January 2026 peak by late June. After June 24 it fell further while Lumma, Vidar and RedLine held steady.",
+          "sources": ["spycloud"]
+        },
+        {
+          "text": "The last build seen before the June operation was version 2.22.0, dated May 26, 2026.",
+          "sources": ["proofpoint", "spycloud"]
+        },
+        {
+          "text": "A second round was announced on November 12, 2026 against Gootloader, CastleRAT and StealC. It took down 235 servers and 257 domains in total, 102 of the servers for StealC, and secured about 6.4 million sets of stolen credentials. The announcement does not mention Stadia.",
+          "sources": ["endgame", "cyberscoop"]
+        }
+      ]
+    },
+    {
+      "heading": "Stadia, the successor",
+      "claims": [
+        {
+          "text": "The seller lists Stadia as a remote access trojan with hidden remote desktop, command shell, file explorer, process manager and loader, plus a stealer module that it says is based on StealC 3.5.",
+          "sources": ["varonis"]
+        },
+        {
+          "text": "Varonis found the same 26,112-byte App-Bound Encryption helper, byte for byte, in Stadia and in StealC 3.5 builds. Former StealC customers were offered a free month.",
+          "sources": ["varonis"]
+        },
+        {
+          "text": "Unlike StealC, Stadia stays on the computer. It installs in a random 12-character folder under C:\\ProgramData and runs from a hidden scheduled task at logon and every 15 minutes.",
+          "sources": ["varonis", "levelblue"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "Look for HTTP POST requests with a Base64 body to a PHP path with a random name. In 2025 Zscaler found that V2 only supported plain HTTP on port 80, but the addresses Microsoft listed in June 2026 include some that use https.",
+          "sources": ["proofpoint", "zscaler", "microsoft"]
+        },
+        {
+          "text": "For Stadia, Varonis points to POST requests to a bare IP address that declare JSON but carry Base64 text, and to short-lived .txt files with GUID-like names in C:\\ProgramData.",
+          "sources": ["varonis"]
+        },
+        {
+          "text": "LevelBlue's ClickFix chain downloaded StealC with the User-Agent string Loader and injected it into svchost.exe. It set up no persistence, which leaves less evidence on the disk.",
+          "sources": ["levelblue"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "A fake Cloudflare check on a compromised website has the visitor paste and run a PowerShell command.",
+      "sources": ["levelblue"]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "use": "Victims open a password-protected archive that claims to hold cracked software and run setup.exe.",
+      "sources": ["sekoia"]
+    },
+    {
+      "id": "T1614.001",
+      "name": "System Language Discovery",
+      "use": "It reads the default system language and exits for Russian, Ukrainian, Belarusian, Kazakh or Uzbek.",
+      "sources": ["microsoft"]
+    },
+    {
+      "id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "use": "Its strings, including the C2 address, are RC4-encrypted and Base64-encoded inside the program.",
+      "sources": ["sekoia-2", "zscaler"]
+    },
+    {
+      "id": "T1055.004",
+      "name": "Asynchronous Procedure Call",
+      "use": "It queues its browser key helper to the thread of a suspended process with QueueUserAPC, then resumes the thread.",
+      "sources": ["microsoft"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "It reads saved logins from Chromium-based and Firefox-based browsers according to a list sent by the C2.",
+      "sources": ["microsoft", "sekoia"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "It takes session cookies from the browser cookie databases.",
+      "sources": ["microsoft", "levelblue"]
+    },
+    {
+      "id": "T1552.002",
+      "name": "Credentials in Registry",
+      "use": "It recovers Outlook account passwords and WinSCP sessions from the Windows registry.",
+      "sources": ["microsoft"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "It captures the desktop when the C2 sets the take_screenshot flag. V2 covers several monitors.",
+      "sources": ["microsoft", "zscaler"]
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "use": "It sends stolen files one at a time to the same C2 server that supplies its configuration.",
+      "sources": ["microsoft", "sekoia"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "Its loader function downloads and runs EXE files, MSI packages and PowerShell scripts.",
+      "sources": ["zscaler", "microsoft"]
+    },
+    {
+      "id": "T1070.004",
+      "name": "File Deletion",
+      "use": "When the self_delete flag is set, it removes its own file as the last step.",
+      "sources": ["microsoft", "zscaler"]
+    }
+  ],
+  "papers": [
+    "stealc-part-1",
+    "stealc-amadey-microsoft",
+    "amadey-stealc-eset",
+    "russian-market-botnets"
+  ],
+  "sources": [
+    {
+      "id": "sekoia",
+      "title": "Stealc: a copycat of Vidar and Raccoon infostealers gaining in popularity - Part 1",
+      "publisher": "Sekoia",
+      "url": "https://blog.sekoia.io/stealc-a-copycat-of-vidar-and-raccoon-infostealers-gaining-in-popularity-part-1/",
+      "published": "2023-02-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "sekoia-2",
+      "title": "Stealc: a copycat of Vidar and Raccoon infostealers gaining in popularity - Part 2",
+      "publisher": "Sekoia",
+      "url": "https://blog.sekoia.io/stealc-a-copycat-of-vidar-and-raccoon-infostealers-gaining-in-popularity-part-2/",
+      "published": "2023-02-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "zscaler",
+      "title": "I StealC You: Tracking the Rapid Changes To StealC",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/i-stealc-you-tracking-rapid-changes-stealc",
+      "published": "2025-05-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "levelblue",
+      "title": "How ClickFix Opens the Door to Stealthy StealC Information Stealer",
+      "publisher": "LevelBlue SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/how-clickfix-opens-the-door-to-stealthy-stealc-information-stealer",
+      "published": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft",
+      "title": "StealC and Amadey: Breaking down infostealers and the cybercrime services that deliver them",
+      "publisher": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/24/stealc-and-amadey-breaking-down-infostealers-and-the-cybercrime-services-that-deliver-them",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint",
+      "title": "StealC You Later: Proofpoint and IBM X-Force Support Operation Endgame Disruptions",
+      "publisher": "Proofpoint and IBM X-Force",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/stealc-you-later-proofpoint-and-ibm-x-force-support-operation-endgame",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "eset",
+      "title": "ESET takes part in global Operation Endgame to disrupt Amadey botnet and Stealc infostealer",
+      "publisher": "ESET",
+      "url": "https://www.eset.com/us/about/newsroom/research/eset-takes-part-in-operation-endgame-disrupt-amadey-botnet-and-stealc-infostealer/",
+      "published": "2026-06-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "eurojust",
+      "title": "Operation Endgame continues: international coalition takes malware offline",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/operation-endgame-continues-international-coalition-takes-malware-offline",
+      "published": "2026-06-24",
+      "kind": "government"
+    },
+    {
+      "id": "incibe",
+      "title": "Operation Endgame disrupts the Amadey, StealC and SocGholish malware networks",
+      "publisher": "INCIBE-CERT",
+      "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/operation-endgame-disrupts-amadey-stealc-and-socgholish-malware-networks",
+      "published": "2026-07-02",
+      "kind": "government"
+    },
+    {
+      "id": "malwarebytes",
+      "title": "Fake Google and Cloudflare verification pages spread multiple malware families",
+      "publisher": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/threat-intel/2026/07/fake-google-and-cloudflare-verification-pages-spread-multiple-malware-families",
+      "published": "2026-07-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "spycloud",
+      "title": "Peers Held, StealC Didn't: Analyzing the June 24 Takedown in SpyCloud's Data",
+      "publisher": "SpyCloud",
+      "url": "https://spycloud.com/blog/stealc-malware-takedown-spycloud-data/",
+      "published": "2026-07-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "varonis",
+      "title": "StealC Is Back, and This Time It's a RAT",
+      "publisher": "Varonis Threat Labs",
+      "url": "https://www.varonis.com/blog/stealc-returns",
+      "published": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "endgame",
+      "title": "6.4 million victim datasets secured in international operation against malware networks",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/64-million-victim-datasets-secured-in-international-operation-against-malware-networks",
+      "published": "2026-11-12",
+      "kind": "government"
+    },
+    {
+      "id": "cyberscoop",
+      "title": "International operation dismantles malware networks, exposes 6.4 million stolen credentials",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/operation-endgame-malware-takedown-gootloader-stealc-europol/",
+      "published": "2026-11-12",
+      "kind": "press"
+    },
+    {
+      "id": "hacker-news-november",
+      "title": "Operation Endgame Takes Down Gootloader, CastleRAT and StealC Servers, Seizes 6.4M Stolen Logins",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/operation-endgame-takes-down-gootloader.html",
+      "published": "2026-11-13",
+      "kind": "press"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

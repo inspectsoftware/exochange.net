@@ -1,0 +1,583 @@
+{
+  "slug": "something-installed",
+  "title": "I opened something bad and don't know what it did",
+  "summary": "Some malware is only a delivery service. It brings in password stealers, spyware or ransomware, which locks files for money, and may then delete itself. You cannot see from the outside what arrived, so assume your passwords are stolen and plan to erase the computer. If money is already missing, call your bank first. Follow these steps if the file was opened.",
+  "now": [
+    {
+      "text": "Is this a work or school computer, or did you use a work account on it? Call the IT team first and do what they say. Do not erase a work computer yourself. If you cannot reach them, go to the next step and keep trying.",
+      "why": "Malware that brings in more malware can open the door to ransomware. IT can check the other computers and may want to examine this one first.",
+      "sources": ["europol-endgame", "cisa-ransomware", "cccs-malware"]
+    },
+    {
+      "text": "Reading this on that computer? Open the guide on your phone first. Then take the computer offline: pull out the network cable, or select the network icon on the taskbar (the bar with the Start button) and turn on Airplane mode. Check that Wi-Fi is really off. If you cannot get it offline, turn the computer off. Unplug USB and backup drives too.",
+      "why": "Without a connection it cannot fetch the next piece of malware. Ransomware can follow, and it can lock drives that are plugged in. Windows can leave Wi-Fi on in Airplane mode if it was on the last time.",
+      "sources": [
+        "cccs-malware",
+        "europol-endgame",
+        "ic3-ransomware",
+        "cisa-ransomware",
+        "ms-network"
+      ]
+    },
+    {
+      "text": "Get a clean device: one that never ran the file, such as your phone or a relative's computer. From now on, do everything that involves an account there.",
+      "why": "As long as malware is on a computer, criminals may also get the new password you type on it.",
+      "sources": ["politie-faq", "cccs-malware"]
+    },
+    {
+      "text": "Do you keep crypto in a wallet on this computer? On the clean device, make a new wallet with a new recovery phrase, and move what is left into it now. If you open your wallet with an email, Google or Apple login, secure that login first.",
+      "why": "The recovery phrase is the list of words that opens a wallet. Treat the old one as known to criminals. A crypto payment cannot be reversed.",
+      "sources": ["kraken-wallet", "trust-wallet"]
+    },
+    {
+      "text": "On the clean device, open the settings of your email account. Delete every forwarding rule or filter you did not make, and check that the recovery phone number and address are yours. On a phone, open the email website in your browser (the app you read websites with) and choose the desktop version in its menu.",
+      "why": "A forwarding rule quietly sends your mail to someone else, including the messages used to reset your other passwords. Google's help pages describe these Gmail settings only for a computer. If you cannot find them, go on and come back to this later.",
+      "sources": ["ncsc-account", "google-hacked", "gmail-forward"]
+    },
+    {
+      "text": "Change your email password to a long new one that you use nowhere else. If you can no longer get in, use the account recovery page on your email provider's own website.",
+      "why": "Start here because whoever can read your email can reset the passwords of most of your other accounts.",
+      "sources": ["ncsc-accounts-tips", "ncsc-account", "google-hacked"]
+    },
+    {
+      "text": "Now sign out the other devices from that account. Google: open Security & sign-in, select Manage all devices, and sign out each one. Microsoft: use Sign out everywhere in the security options. Apple: go to account.apple.com, open Devices, and remove this computer and anything you do not recognize. Elsewhere, look in the security settings.",
+      "why": "Malware can copy what keeps you signed in, and that copy can keep working after you change the password. Signing out ends it. Microsoft says this can take up to 24 hours.",
+      "sources": [
+        "google-devices",
+        "ms-signout",
+        "apple-devices",
+        "spycloud-stealers",
+        "cccs-malware"
+      ]
+    },
+    {
+      "text": "If you used online banking or saved a card on this computer, call your bank on the number on the back of your card. Say that malware may have copied your details.",
+      "why": "The bank can block cards and look for payments you did not make.",
+      "sources": ["ncsc-phishing", "ic3-takeover"]
+    }
+  ],
+  "today": [
+    {
+      "text": "From the clean device, change your other passwords in this order: password manager, main account with Apple, Google or Microsoft, phone company, bank and payments, crypto exchange, social media, shopping, games. In each one, also sign out all devices and remove devices or connected apps you do not recognize.",
+      "why": "In June 2026, police reported more than 24 million logins on seized servers of Amadey and StealC, which steal passwords and can bring in more malware. The Dutch police advise changing every account used on an infected computer.",
+      "sources": ["politie-endgame", "ncsc-account", "spycloud-stealers"]
+    },
+    {
+      "text": "Renew two-step login, the extra code or tap when you sign in. First call your phone company: ask if your number is still yours and if you can set a PIN on your phone account. Then add an authenticator app on your phone as the new method, test it, and only then remove the old one. Make new backup codes.",
+      "why": "Some password stealers take two-step login details too. This order helps to keep you from locking yourself out. At Microsoft, a method you remove still works for 30 days. Print the backup codes or write them down, and keep them with your important papers.",
+      "sources": [
+        "cisa-lumma",
+        "cccs-malware",
+        "ftc-simswap",
+        "ic3-simswap",
+        "ms-pending",
+        "google-backup"
+      ]
+    },
+    {
+      "text": "Are coins already gone? Write down the wallet addresses, the amounts, the dates and times, and the transaction IDs, which are the codes that identify each payment. If the coins went to a crypto exchange, send it the transaction IDs right away. Put everything in your police report.",
+      "why": "The FBI calls these details some of the most important ones you can give. Nobody can reverse the payment, so be wary of anyone who offers to get the coins back, above all for a fee up front.",
+      "sources": ["ic3-crypto", "trust-wallet", "ic3-recovery"]
+    },
+    {
+      "text": "Write down the name of the file, where you got it, when you opened it, and anything odd you saw. Keep messages and receipts. Then report it to the police in your country, even if you lost no money. The end of this page has links for the EU, the UK and the US. Elsewhere, look on the website of your own police.",
+      "why": "Reports help the police find the people behind it. In some European countries you do this at a local police station. Keep your evidence after you report, because an investigator may ask for it.",
+      "sources": ["ic3-faq", "europol-report", "ncsc-account"]
+    },
+    {
+      "text": "Tell friends and contacts that messages from your accounts may not have come from you.",
+      "why": "Criminals can use stolen accounts to pose as you and trick the next person.",
+      "sources": ["ncsc-account", "politie-endgame"]
+    },
+    {
+      "text": "Check the other computers in your home with a full scan: Windows Security, Virus & threat protection, Scan options, Full scan, Scan now.",
+      "why": "Some malware spreads to other devices on the same network.",
+      "sources": ["ms-security", "cccs-malware"]
+    },
+    {
+      "text": "Plan to erase this computer and reinstall Windows, even if a scan finds nothing. This can wait as long as the computer stays off. If money or coins are missing, ask the police first if they need the computer as evidence.",
+      "why": "Microsoft and the UK's cyber agency, the NCSC, suggest a scan first. We suggest erasing in any case, because the EU police agency Europol says these programs are made to avoid security software and may remove themselves once other malware is in place.",
+      "sources": ["ncsc-device", "ms-recovery", "europol-endgame", "ic3-faq"]
+    },
+    {
+      "text": "Before you scan or erase this PC, look up its BitLocker recovery key, a 48-digit number. On your phone, go to aka.ms/myrecoverykey, sign in with the Microsoft account you use on this PC, and write the number down.",
+      "why": "Some PCs have a locked drive and can ask for this number when they restart. No key listed? The drive may not be locked, or the key may be on a printout or in the account of whoever set up the PC. Microsoft cannot look it up for you.",
+      "sources": ["ms-bitlocker", "ms-offline", "ms-reset"]
+    },
+    {
+      "text": "If you cannot erase it today but need the PC, keep it offline and scan it. Open Windows Security, select Virus & threat protection, then Scan options, then Microsoft Defender Antivirus (offline scan), then Scan now.",
+      "why": "The PC restarts and is checked before Windows loads, which makes it harder for malware to hide. It takes about 15 minutes. Finding nothing does not prove that nothing is there.",
+      "sources": ["ms-security", "ms-offline"]
+    },
+    {
+      "text": "Copy only documents and photos you cannot replace to an empty USB drive or external drive. Leave programs, installers and downloads behind.",
+      "why": "The NCSC warns that files saved from an infected device can bring the infection back. Before you open them, scan that drive on a clean computer, or on this PC after the reinstall.",
+      "sources": ["ncsc-device", "cccs-malware"]
+    },
+    {
+      "text": "Can you borrow a clean PC? On it, go to Microsoft's Download Windows 11 page. Under Create Windows 11 Installation Media, select Download Now, and run the tool with a blank USB drive of 8 GB or more, not the one with your files. If you cannot borrow one, skip this step and the next.",
+      "why": "This puts a fresh Windows on the drive and erases what was on it, so the infected Windows never has to go online again. It does not work for PCs with an Arm processor. For a PC that has to stay on Windows 10, use Microsoft's Download Windows 10 page.",
+      "sources": ["ms-media", "ms-download"]
+    },
+    {
+      "text": "Start the infected PC from that USB drive. Choose Install Windows 11 and agree that everything will be deleted. When setup asks where to install, delete every partition (a section of the disk) on Disk 0, select the unallocated space that is left, and continue. Do not touch other disks.",
+      "why": "Not sure about this? Ask a repair shop you trust. The PC maker's website shows how to start from USB. If setup asks for a product key you do not have, go on only if your Windows license is linked to your Microsoft account, and pick the edition you had, such as Home.",
+      "sources": ["ms-install"]
+    },
+    {
+      "text": "No second PC or USB drive? On the infected PC, open Settings > System > Recovery. Select Rebuild PC, or select Reset PC and then Remove everything and Cloud download. On Windows 10, open Settings > Update & Security > Recovery, select Get started, and make the same two choices.",
+      "why": "Both erase everything and download Windows again, so plug in the power and let the PC go online for this. Rebuild PC needs Windows 11 with the October 2026 update or later. Microsoft points to the USB way when you suspect malware, so use that one if you can.",
+      "sources": ["ms-rebuild", "ms-reset", "ms-recovery"]
+    },
+    {
+      "text": "After the reinstall, sign in with the Microsoft account you used on this PC before, with its new password. Open Settings and then Windows Update (on Windows 10 it is under Update & Security), and install everything it offers. Only then sign in to your other accounts and add your programs again.",
+      "why": "Updates close known security flaws. Signing in with the same Microsoft account also helps Windows to find your license again.",
+      "sources": ["ms-install", "ms-rebuild", "ncsc-devices-tips"]
+    }
+  ],
+  "later": [
+    {
+      "text": "Put files back only from a backup made before you opened the file, and scan it first.",
+      "why": "A later backup may contain the malware. The US cyber agency CISA warns organizations to look for this kind of hidden first step before they restore backups.",
+      "sources": ["cccs-malware", "cisa-ransomware"]
+    },
+    {
+      "text": "Go through your bank and card statements every week for the next few months, and call your bank about any payment you do not recognize.",
+      "why": "Stolen details are sold on and can be used long after the infection.",
+      "sources": ["ncsc-account", "ic3-takeover", "bitwarden-stealers"]
+    },
+    {
+      "text": "Turn on passkeys wherever an account offers them, starting with your email. A passkey lets you sign in with your phone or computer, for example with your fingerprint, instead of a password.",
+      "why": "The NCSC now recommends passkeys over passwords. There is no password left to guess, reuse or type into a fake website.",
+      "sources": ["ncsc-accounts-tips"]
+    },
+    {
+      "text": "Where there is no passkey, use a password manager to give every account its own password, and turn on two-step login with an app on your phone.",
+      "why": "Two-step login asks for a code or a tap as well as your password, so a stolen password alone is not enough.",
+      "sources": ["ncsc-accounts-tips"]
+    },
+    {
+      "text": "Enter your email address at the Dutch police's Check your hack page. If your address is in the data they seized from criminals, you get an email within a few minutes. Look in your spam folder too.",
+      "why": "No email means that your address is not in that data. It can still have been stolen in another way. Real emails from the Dutch police never contain links, so delete any that do.",
+      "sources": ["politie-check", "politie-faq"]
+    },
+    {
+      "text": "Sign in to the dashboard of Have I Been Pwned with your email address and open Stealer Logs. It is free for your own address.",
+      "why": "It shows which websites your address was listed with in collections of stolen data. An empty result does not prove that nothing was taken.",
+      "sources": ["hibp-stealer-logs"]
+    },
+    {
+      "text": "Set up a backup of what you cannot replace: one copy in the cloud and one on a drive that you unplug when it is done.",
+      "why": "With a backup, erasing a computer does not cost you your photos and documents. A drive that stays plugged in can be hit together with the computer.",
+      "sources": ["ncsc-data-tips", "nmr-users", "ic3-ransomware"]
+    },
+    {
+      "text": "Get programs only from the maker's own website or an official app store, and remove programs and browser extensions you do not need.",
+      "why": "Police name downloads from untrustworthy sources as one way this kind of malware reaches people.",
+      "sources": ["ncsc-devices-tips", "politie-endgame"]
+    },
+    {
+      "text": "If the PC still runs Windows 10, plan the move to Windows 11 or a newer PC. Until then, open Settings > Update & Security > Windows Update and enroll in Extended Security Updates.",
+      "why": "Microsoft ended the normal free security fixes for Windows 10 on October 14, 2025. The extra updates for home users run until October 12, 2027, and cost nothing if you sync your PC settings. The options can differ by region.",
+      "sources": ["ms-esu", "ms-reset"]
+    }
+  ],
+  "mistakes": [
+    "Don't decide that nothing happened because nothing showed. This malware is made to work without you noticing.",
+    "Don't stop after deleting the file you opened. It may already have brought in something else.",
+    "Don't go back online with this computer because one scan came up empty.",
+    "Don't choose Keep my files when you reset this PC. It leaves your old files in place, including any harmful one among them.",
+    "Don't rely on a restore point. Microsoft points to a full reinstall from installation media when you suspect malware.",
+    "Don't change passwords on this computer. Malware that is still there can read the new ones too.",
+    "Don't assume a new password ends every login. Sign out all devices in each account as well.",
+    "Don't pay anyone who promises to get lost money back for a fee up front. The FBI and the FTC, the US consumer protection agency, both warn about such offers."
+  ],
+  "help": [
+    {
+      "name": "Microsoft Defender Offline",
+      "what": "Microsoft's instructions for the scan that runs before Windows starts. It is built in to Windows 10 and Windows 11.",
+      "url": "https://support.microsoft.com/en-us/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app"
+    },
+    {
+      "name": "Microsoft: Recovery options in Windows",
+      "what": "Microsoft's overview of every way to reset or reinstall Windows, with the current button names.",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows"
+    },
+    {
+      "name": "Your bank's fraud line",
+      "what": "Call the number on the back of your card, never a number from a message. In the UK you can dial 159, which connects you to most banks.",
+      "url": "https://stopscamsuk.org.uk/our-programmes/159-phone-number/"
+    },
+    {
+      "name": "Report Fraud (England, Wales, Northern Ireland)",
+      "what": "The national service for reporting cyber crime and fraud, online or by phone on 0300 123 2040. It replaced Action Fraud in December 2025. In Scotland, call the police on 101.",
+      "url": "https://www.reportfraud.police.uk/"
+    },
+    {
+      "name": "IC3 (United States)",
+      "what": "The FBI's website for reporting online crime. People in other countries can use it too. If you are 60 or older, the US National Elder Fraud Hotline, 833-372-8311, helps with the form. IC3 will never contact you directly to ask for information or money.",
+      "url": "https://www.ic3.gov/"
+    },
+    {
+      "name": "Europol's list of national reporting sites",
+      "what": "Links to the police reporting page of each EU country. If yours has no online form, go to your local police station.",
+      "url": "https://www.europol.europa.eu/report-a-crime/report-cybercrime-online"
+    },
+    {
+      "name": "Check your hack (Netherlands Police)",
+      "what": "Checks an email address against data the police seized from criminals. It covers only that data, not every leak.",
+      "url": "https://www.politie.nl/en/information/checkyourhack.html"
+    },
+    {
+      "name": "Have I Been Pwned",
+      "what": "Free check of whether your email address turned up in known data leaks and in data collected by password stealers.",
+      "url": "https://haveibeenpwned.com/"
+    },
+    {
+      "name": "No More Ransom",
+      "what": "Free tools that unlock files for some kinds of ransomware, and help to find out which kind you have. Backed by Europol and the Dutch police.",
+      "url": "https://www.nomoreransom.org/en/index.html"
+    }
+  ],
+  "sources": [
+    {
+      "id": "europol-endgame",
+      "title": "Largest ever operation against botnets hits dropper malware ecosystem",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/largest-ever-operation-against-botnets-hits-dropper-malware-ecosystem",
+      "published": "2024-05-30",
+      "kind": "government"
+    },
+    {
+      "id": "cisa-ransomware",
+      "title": "I've Been Hit By Ransomware!",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware",
+      "kind": "government"
+    },
+    {
+      "id": "cccs-malware",
+      "title": "Protect your organization from malware (ITSAP.00.057)",
+      "publisher": "Canadian Centre for Cyber Security",
+      "url": "https://www.cyber.gc.ca/en/guidance/protect-your-organization-malware-itsap00057",
+      "published": "2026-08",
+      "kind": "government"
+    },
+    {
+      "id": "ic3-ransomware",
+      "title": "Ransomware",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/CrimeInfo/Ransomware",
+      "kind": "government"
+    },
+    {
+      "id": "ms-network",
+      "title": "Essential Network Settings and Tasks in Windows",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/essential-network-settings-and-tasks-in-windows",
+      "kind": "vendor"
+    },
+    {
+      "id": "politie-faq",
+      "title": "Frequently asked questions about Check your Hack",
+      "publisher": "Netherlands Police",
+      "url": "https://www.politie.nl/en/information/frequently-asked-questions-about-check-your-hack.html",
+      "kind": "government"
+    },
+    {
+      "id": "kraken-wallet",
+      "title": "My Kraken Wallet has been compromised",
+      "publisher": "Kraken",
+      "url": "https://support.kraken.com/articles/my-kraken-wallet-has-been-compromised",
+      "kind": "vendor"
+    },
+    {
+      "id": "trust-wallet",
+      "title": "What to Do If Your Wallet Is Compromised",
+      "publisher": "Trust Wallet",
+      "url": "https://support.trustwallet.com/en/articles/717191-what-to-do-if-your-wallet-is-compromised",
+      "published": "2026-07-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncsc-account",
+      "title": "Recovering a hacked account",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+      "published": "2018-12-17",
+      "kind": "government"
+    },
+    {
+      "id": "google-hacked",
+      "title": "Secure a hacked or compromised Google Account",
+      "publisher": "Google Account Help",
+      "url": "https://support.google.com/accounts/answer/6294825?hl=en",
+      "kind": "vendor"
+    },
+    {
+      "id": "gmail-forward",
+      "title": "Automatically forward Gmail messages to another account",
+      "publisher": "Gmail Help",
+      "url": "https://support.google.com/mail/answer/10957?hl=en",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncsc-accounts-tips",
+      "title": "Top tips for staying secure online: Protect your accounts",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts",
+      "published": "2026-12-01",
+      "kind": "government"
+    },
+    {
+      "id": "google-devices",
+      "title": "See devices with account access",
+      "publisher": "Google Account Help",
+      "url": "https://support.google.com/accounts/answer/3067630?hl=en",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-signout",
+      "title": "How to sign out of your Microsoft account everywhere",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-sign-out-of-your-microsoft-account-everywhere",
+      "kind": "vendor"
+    },
+    {
+      "id": "apple-devices",
+      "title": "Review devices signed in to your Apple Account",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102649",
+      "kind": "vendor"
+    },
+    {
+      "id": "spycloud-stealers",
+      "title": "Infostealer Malware",
+      "publisher": "SpyCloud",
+      "url": "https://spycloud.com/glossary/infostealer-malware/",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncsc-phishing",
+      "title": "Phishing: respond and recover",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+      "kind": "government"
+    },
+    {
+      "id": "ic3-takeover",
+      "title": "Account Takeover (ATO)",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/CrimeInfo/AccountTakeover",
+      "kind": "government"
+    },
+    {
+      "id": "politie-endgame",
+      "title": "Operation Endgame: two infostealers taken down again",
+      "publisher": "Netherlands Police",
+      "url": "https://www.politie.nl/en/news/2026/june/24/11-operation-endgame-two-infostealers-taken-down-again.html",
+      "published": "2026-06-24",
+      "kind": "government"
+    },
+    {
+      "id": "cisa-lumma",
+      "title": "Threat Actors Deploy LummaC2 Malware to Exfiltrate Sensitive Data from Organizations (AA25-141B)",
+      "publisher": "CISA and FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b",
+      "published": "2025-05-21",
+      "kind": "government"
+    },
+    {
+      "id": "ftc-simswap",
+      "title": "SIM Swap Scams: How to Protect Yourself",
+      "publisher": "Federal Trade Commission (US)",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself",
+      "published": "2019-10-23",
+      "kind": "government"
+    },
+    {
+      "id": "ic3-simswap",
+      "title": "Criminals Increasing SIM Swap Schemes to Steal Millions of Dollars from US Public",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/PSA/2022/PSA220208",
+      "published": "2022-02-08",
+      "kind": "government"
+    },
+    {
+      "id": "ms-pending",
+      "title": "What does \"Scheduled for removal\" mean?",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/manage/security-info-scheduled-for-removal",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-backup",
+      "title": "Sign in with backup codes",
+      "publisher": "Google Account Help",
+      "url": "https://support.google.com/accounts/answer/1187538?hl=en",
+      "kind": "vendor"
+    },
+    {
+      "id": "ic3-crypto",
+      "title": "Cryptocurrency",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/CrimeInfo/Cryptocurrency",
+      "kind": "government"
+    },
+    {
+      "id": "ic3-recovery",
+      "title": "Increase in Companies Falsely Claiming an Ability to Recover Funds Lost in Cryptocurrency Investment Scams",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/PSA/2023/PSA230811",
+      "published": "2023-08-11",
+      "kind": "government"
+    },
+    {
+      "id": "ic3-faq",
+      "title": "Frequently Asked Questions",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/Home/FAQ",
+      "kind": "government"
+    },
+    {
+      "id": "europol-report",
+      "title": "Report Cybercrime online",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/report-a-crime/report-cybercrime-online",
+      "kind": "government"
+    },
+    {
+      "id": "ms-security",
+      "title": "Virus and Threat Protection in the Windows Security App",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncsc-device",
+      "title": "How to recover an infected device",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take",
+      "published": "2018-12-17",
+      "kind": "government"
+    },
+    {
+      "id": "ms-recovery",
+      "title": "Recovery options in Windows",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-bitlocker",
+      "title": "Find your BitLocker recovery key",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-offline",
+      "title": "Microsoft Defender Offline scan in Windows",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-reset",
+      "title": "Reset your PC",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/reset-your-pc",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-media",
+      "title": "Create installation media for Windows",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/deployment/install-upgrade/create-installation-media-for-windows",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-download",
+      "title": "Download Windows 11",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/software-download/windows11",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-install",
+      "title": "Reinstall Windows with the installation media",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media",
+      "kind": "vendor"
+    },
+    {
+      "id": "ms-rebuild",
+      "title": "Cloud rebuild in Windows",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/cloud-rebuild",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncsc-devices-tips",
+      "title": "Top tips for staying secure online: Protect your devices",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices",
+      "published": "2026-12-01",
+      "kind": "government"
+    },
+    {
+      "id": "bitwarden-stealers",
+      "title": "Infostealer malware response: a step-by-step checklist for enterprise security teams",
+      "publisher": "Bitwarden",
+      "url": "https://bitwarden.com/en-gb/resources/infostealer-malware-response/",
+      "kind": "vendor"
+    },
+    {
+      "id": "politie-check",
+      "title": "Check your hack",
+      "publisher": "Netherlands Police",
+      "url": "https://www.politie.nl/en/information/checkyourhack.html",
+      "kind": "government"
+    },
+    {
+      "id": "hibp-stealer-logs",
+      "title": "Do I need a paid subscription to search stealer logs for my personal email address?",
+      "publisher": "Have I Been Pwned",
+      "url": "https://support.haveibeenpwned.com/hc/en-au/articles/12032440597391-Do-I-need-a-paid-subscription-to-search-stealer-logs-for-my-personal-email-address",
+      "published": "2026-03-29",
+      "kind": "research"
+    },
+    {
+      "id": "ncsc-data-tips",
+      "title": "Top tips for staying secure online: Protect your data",
+      "publisher": "National Cyber Security Centre (UK)",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data",
+      "published": "2026-12-01",
+      "kind": "government"
+    },
+    {
+      "id": "nmr-users",
+      "title": "Advice for regular users",
+      "publisher": "No More Ransom",
+      "url": "https://www.nomoreransom.org/en/prevention-advice-for-users.html",
+      "kind": "government"
+    },
+    {
+      "id": "ms-esu",
+      "title": "Windows 10 Extended Security Updates",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates",
+      "kind": "vendor"
+    },
+    {
+      "id": "ftc-recovery",
+      "title": "Refund and Recovery Scams",
+      "publisher": "Federal Trade Commission (US)",
+      "url": "https://consumer.ftc.gov/articles/refund-and-recovery-scams",
+      "published": "2023-12",
+      "kind": "government"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

@@ -1,0 +1,11 @@
+{
+  "id": "xworm-trojanized-builder",
+  "title": "No Honour Among Thieves: Uncovering a Trojanized XWorm RAT Builder Propagated by Threat Actors and Disrupting Its Operations",
+  "authors": ["Vikas Kundu"],
+  "publisher": "CloudSEK",
+  "year": 2025,
+  "url": "https://www.cloudsek.com/blog/no-honour-among-thieves-uncovering-a-trojanized-xworm-rat-builder-propagated-by-threat-actors-and-disrupting-its-operations",
+  "topics": ["remote access", "takedown"],
+  "families": ["xworm"],
+  "summary": "An infected copy of the XWorm builder, aimed at beginners in hacking, took over more than 18,000 devices. The researchers used the malware's own uninstall command to remove it from part of them."
+}

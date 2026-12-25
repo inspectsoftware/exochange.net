@@ -1,0 +1,11 @@
+{
+  "id": "anti-unpacker-tricks",
+  "title": "Anti-unpacker tricks - part one",
+  "authors": ["Peter Ferrie"],
+  "publisher": "Virus Bulletin",
+  "year": 2008,
+  "url": "https://virusbulletin.com/virusbulletin/2008/12/anti-unpacker-tricks-part-one",
+  "topics": ["packing", "evasion", "reverse engineering"],
+  "families": [],
+  "summary": "First part of a series on how packers fight the three usual ways to unpack them: memory dumpers, debuggers and emulators. Describes tricks such as self-unmapping, page redirection and checks for specific debuggers."
+}

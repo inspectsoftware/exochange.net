@@ -1,0 +1,17 @@
+{
+  "id": "low-entropy-packing",
+  "title": "Prevalence and Impact of Low-Entropy Packing Schemes in the Malware Ecosystem",
+  "authors": [
+    "Alessandro Mantovani",
+    "Simone Aonzo",
+    "Xabier Ugarte-Pedrero",
+    "Alessio Merlo",
+    "Davide Balzarotti"
+  ],
+  "publisher": "NDSS Symposium",
+  "year": 2020,
+  "url": "https://www.ndss-symposium.org/ndss-paper/prevalence-and-impact-of-low-entropy-packing-schemes-in-the-malware-ecosystem/",
+  "topics": ["packing", "detection", "evasion"],
+  "families": [],
+  "summary": "Tests the common belief that packed programs always look random. Of 50,000 Windows malware samples with low entropy, over 30 percent were packed anyway, so entropy alone is a weak signal."
+}

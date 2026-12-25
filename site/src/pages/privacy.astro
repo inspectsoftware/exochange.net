@@ -1,0 +1,80 @@
+---
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="What leaves your device"
+  description="Your file stays on your device. Exactly what exochange sends when you check a file, where it goes and what is kept."
+>
+  <div class="head">
+    <h1>What leaves your device</h1>
+    <div class="halves">
+      <p class="lead">Not your file. When you check one, two small messages are sent. With Offline check on, nothing about your file is sent.</p>
+      <p>The file, its name and what we find in it are never sent. The page is built so that it can only talk to our own server, and that server refuses anything but a fingerprint or the two words, in the message as well as in the address.</p>
+    </div>
+  </div>
+  <section class="band raised">
+    <h2>The two messages</h2>
+    <table class="sent-table">
+      <thead>
+        <tr>
+          <th scope="col">What</th>
+          <th scope="col">When</th>
+          <th scope="col">Where it goes</th>
+          <th scope="col">What is kept</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">The file's fingerprint</th>
+          <td data-label="When">When you check a file or look up a fingerprint.</td>
+          <td data-label="Where it goes">To our server, which asks two public lists: YARAify by abuse.ch, and CIRCL hashlookup.</td>
+          <td data-label="What is kept">Nothing by us. The lists see the fingerprint and our server's address, not yours. What they keep is up to them.</td>
+        </tr>
+        <tr>
+          <th scope="row">Two words</th>
+          <td data-label="When">After a file was checked.</td>
+          <td data-label="Where it goes">To our server.</td>
+          <td data-label="What is kept">The answer and the kind of file, such as "suspicious" and "pdf", are added to a total for the day. Nothing links them to you or to the file.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="band entries">
+    <h2 class="big">The details</h2>
+    <div class="quarters">
+      <h3>The fingerprint</h3>
+      <div class="body stack">
+        <p>It is a code of 64 characters worked out from the file's contents, called SHA-256. Nobody can turn it back into the file. Someone who already has the same file could tell which file it belongs to.</p>
+        <p>If you paste a fingerprint yourself, we send the one you pasted.</p>
+      </div>
+    </div>
+    <div class="quarters">
+      <h3>Offline check</h3>
+      <p class="body">Turn it on before you choose a file. The check then sends neither of the two messages. The page may still download the scanner itself, if it hasn't loaded yet. The price: we can't ask the lists of known malware, so we may miss something they know.</p>
+    </div>
+    <div class="quarters">
+      <h3>Cookies and tracking</h3>
+      <p class="body">There are none. No cookies, no accounts, no ads, no visitor statistics, and nothing on these pages is loaded from another site.</p>
+    </div>
+    <div class="quarters">
+      <h3>Your internet address</h3>
+      <div class="body stack">
+        <p>This site runs on Cloudflare. Like any web host, Cloudflare sees the connection: your IP address, which page you asked for, and when. We have switched off the request logs of our server.</p>
+        <p>To keep lookups working for everyone, Cloudflare counts for us how many of each message come from one IP address in a minute. We don't write the address down.</p>
+      </div>
+    </div>
+    <div class="quarters">
+      <h3>Reports about failed connections</h3>
+      <p class="body">Cloudflare can ask browsers such as Chrome and Edge to tell it about failed connections to a site, including the address of the page. This is called Network Error Logging. We have turned it off for exochange.net.</p>
+    </div>
+    <div class="quarters">
+      <h3>Links to other sites</h3>
+      <p class="body">When you follow a link, the other site sees your visit, but your browser doesn't say which page you came from. A result can link to pages about your file at VirusTotal, YARAify and CIRCL. Those links hold the file's fingerprint, so a site gets it, together with your address, when you follow its link and not before.</p>
+    </div>
+    <div class="quarters">
+      <h3>See for yourself</h3>
+      <p class="body">Open your browser's developer tools, choose the Network tab, and check a file. You will see every message this page sends.</p>
+    </div>
+  </section>
+</Page>

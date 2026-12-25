@@ -1,0 +1,402 @@
+{
+  "slug": "asyncrat",
+  "aliases": ["AsyncRAT-C-Sharp"],
+  "oneLine": "AsyncRAT lets criminals watch the screen of a Windows computer, record typing and copy passwords. Its code is public, so anyone can use it.",
+  "firstSeen": {
+    "year": 2019,
+    "sources": ["eset-2025", "censys-2026-06"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active. Spamhaus, which tracks harmful servers, counted 1,951 AsyncRAT control servers (computers that send it orders) in the first half of 2026, down 21% but still second on its list. A large campaign with fake software websites paused in late March 2026, but the security company Kaspersky said on July 1 that many of the pages could still be found. We found no report of an arrest or takedown aimed at AsyncRAT.",
+    "sources": ["spamhaus-2026", "securelist-2026"]
+  },
+  "whatItIs": [
+    {
+      "text": "AsyncRAT is a remote access trojan: a hidden program that lets a stranger operate your computer over the internet. It runs on Windows.",
+      "sources": ["censys-2026-06", "ncc-2026"]
+    },
+    {
+      "text": "Its code has been public since 2019 on GitHub, a site where programmers share code. Anyone can take it, change it and use it, so many unrelated criminals do, and dozens of modified versions exist.",
+      "sources": ["eset-2025", "censys-2026-06"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Fake download sites. In a campaign that began in October 2025, criminals pushed copies of the websites of popular free programs, such as VLC and OBS Studio, to the top of search results. The real program may open, while hidden software installs next to it.",
+      "sources": ["ncc-2026", "kaspersky-2026"]
+    },
+    {
+      "text": "Fake \"prove you are human\" pages. They tell you to press the Windows key and R, paste something and press Enter. What you paste is a hidden command that starts the infection.",
+      "sources": ["checkpoint-2025", "cloudsek-2025", "microsoft-2025"]
+    },
+    {
+      "text": "Old invitations to Discord, a chat app. Criminals took over expired invite links, so a link once shared by a real community led to a fake one with a \"verify\" step.",
+      "sources": ["checkpoint-2025"]
+    },
+    {
+      "text": "Fake projects on GitHub. Kaspersky found made-up tools there, including a hack for the game Valorant and a bot for Bitcoin wallets, that installed AsyncRAT and other malware.",
+      "sources": ["gitvenom-2025"]
+    },
+    {
+      "text": "Email attachments. In June 2026 a large wave used Excel files that looked like business documents and brought in AsyncRAT or a similar tool, Remcos. The trap works only if you turn on macros, which are small programs inside the file.",
+      "sources": ["levelblue-2026"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It records what you type, including passwords and private messages, and sends it to the person in control.",
+      "sources": ["attack", "ncc-2026"]
+    },
+    {
+      "text": "The attacker can see and record your screen while you use the computer. The security company Check Point also lists access to the camera.",
+      "sources": ["attack", "github-readme", "checkpoint-2025"]
+    },
+    {
+      "text": "It can recover passwords stored on the computer, and it can upload, download and delete files.",
+      "sources": ["github-readme", "checkpoint-2025"]
+    },
+    {
+      "text": "Some versions wait until you copy a cryptocurrency address and swap it for the criminal's own address, so your payment goes to them.",
+      "sources": ["ncc-2026"]
+    },
+    {
+      "text": "After a restart it can start again, and it can be set up so that Windows crashes with a blue screen if you force it to close.",
+      "sources": ["telefonica-2021", "ncc-2026"]
+    },
+    {
+      "text": "More malware can follow. In reported cases AsyncRAT arrived together with programs that steal passwords or crypto wallets.",
+      "sources": ["attack", "checkpoint-2025", "gitvenom-2025"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Origin and relationship to other families",
+      "claims": [
+        {
+          "text": "The C# project was published on GitHub in January 2019 by the handle NYAN-x-CAT. ESET considers it a rewrite and not a fork of Quasar, but its Aes256 and Sha256 classes are mostly copied from Quasar, including the salt value.",
+          "sources": ["censys-2026-06", "eset-2025"]
+        },
+        {
+          "text": "ESET names DcRat and VenomRAT as the most widely deployed forks. Censys mapped about 40 named variants in June 2026 and found live infrastructure for 13 of them.",
+          "sources": ["eset-2025", "censys-2026-06"]
+        },
+        {
+          "text": "VenomRAT, which ESET groups under AsyncRAT, was hit by Operation Endgame in November 2025 and its main suspect was arrested in Greece. Spamhaus still counted 113 VenomRAT C2 servers in the first half of 2026.",
+          "sources": ["eset-2025", "eurojust-2025", "spamhaus-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration",
+      "claims": [
+        {
+          "text": "Settings are Base64 strings in the Settings class, encrypted with AES-256 and decrypted by InitializeSettings. In about 90% of ESET's samples the Version field names the fork or its author; the salt and the embedded certificate's common name help when it is blank.",
+          "sources": ["eset-2025"]
+        },
+        {
+          "text": "NCC Group's sample derives a 32-byte AES key and a 64-byte HMAC key with PBKDF2-SHA1, 50,000 iterations and a hardcoded salt. Values are AES-256-CBC with an HMAC-SHA256 check, and the whole set is verified with RSA-SHA256 against the embedded X.509 certificate.",
+          "sources": ["ncc-2026"]
+        },
+        {
+          "text": "A build seen in the Discord invite campaign (version 0.5.8, AClient.exe) held no server address. It read host and port from a Pastebin document, used as a dead drop resolver.",
+          "sources": ["checkpoint-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 protocol and infrastructure",
+      "claims": [
+        {
+          "text": "It uses a custom TCP protocol, usually wrapped in TLS with a self-signed certificate and often on ports 6606, 7707 or 8808. Messages are MessagePack objects routed by a top-level Packet field.",
+          "sources": ["censys-2026-01"]
+        },
+        {
+          "text": "The first message in NCC Group's sample is a ClientInfo packet with hardware ID, system details, antivirus and an inventory of wallet programs and browser extensions. It is sent again on every reconnect.",
+          "sources": ["ncc-2026"]
+        },
+        {
+          "text": "Plugins are compressed assemblies loaded in memory through a standard Plugin.Plugin.Run() entry point, so capabilities seen on one host may be missing from the stub on disk.",
+          "sources": ["censys-2026-01", "ncc-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "ScreenConnect campaign, 2025 to 2026",
+      "claims": [
+        {
+          "text": "NCC Group dates the start to October 2025 and lists more than 25 impersonated programs. Kaspersky counts over 90 domains in 10 languages, with registrations peaking in February 2026.",
+          "sources": ["ncc-2026", "kaspersky-2026"]
+        },
+        {
+          "text": "Judging by when the C2 domains were registered, Kaspersky says the campaign paused at the end of March 2026. At publication on July 1, many landing pages were still reachable through search engines.",
+          "sources": ["securelist-2026"]
+        },
+        {
+          "text": "The archive side-loads a DLL (libvlc.dll in the VLC case, install.res.1033.dll next to a signed Microsoft install.exe in Kaspersky's) that silently installs ScreenConnect. The operator then uses it to drop script files into C:\\Users\\Public.",
+          "sources": ["ncc-2026", "securelist-2026"]
+        },
+        {
+          "text": "A VBScript and PowerShell chain compiles a VB.NET loader in memory and hollows RegAsm.exe. The task MasterPackager.Updater runs wscript.exe on C:\\Users\\Public\\script.vbs every two minutes.",
+          "sources": ["ncc-2026", "securelist-2026"]
+        },
+        {
+          "text": "The build calls itself FlowProxy Monitor V3, uses mutex confing_me_s and ports 1800 to 1803, and adds a clipper for 16 currencies that skips systems with certain Middle Eastern, North African and Asian locales.",
+          "sources": ["ncc-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Use in targeted attacks",
+      "claims": [
+        {
+          "text": "Symantec reported AsyncRAT on the networks of an oil refinery, a telecoms organization and a state institution in Libya between November 2025 and February 2026. It calls this likely espionage and possibly state sponsored, but ties it to no named actor.",
+          "sources": ["symantec-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence and anti-analysis",
+      "claims": [
+        {
+          "text": "The stock install routine depends on rights. As administrator it runs schtasks /create /f /sc onlogon /rl highest; otherwise it writes a Run value whose registry path is stored as a reversed string.",
+          "sources": ["telefonica-2021", "ncc-2026"]
+        },
+        {
+          "text": "Checks cover the hardware manufacturer, a small system disk, Windows XP, the Sandboxie module SbieDll.dll and CheckRemoteDebuggerPresent. The optional BDOS setting marks the process as critical with RtlSetProcessIsCritical.",
+          "sources": ["telefonica-2021", "ncc-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "In January 2026, 98% of the 57 AsyncRAT hosts Censys tracked still presented the default certificate name AsyncRAT Server. AsyncClient.exe is the builder's default file name.",
+          "sources": ["censys-2026-01"]
+        },
+        {
+          "text": "For forks, Censys rates the certificate pattern O=<Name> By <author>, L=SH, C=CN, inherited from DcRat, as the strongest single signal, above all on non-standard ports.",
+          "sources": ["censys-2026-06"]
+        },
+        {
+          "text": "Telefonica Tech saw the mutex AsyncMutex_6SI8OkPnk in a sample injected into RegAsm.exe by the Snip3 crypter. NCC Group's sample hides its logs in %AppData%\\Keyboard, for example Log.tmp.",
+          "sources": ["telefonica-2021", "ncc-2026"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1608.006",
+      "name": "SEO Poisoning",
+      "use": "Imitation download sites for VLC, OBS Studio and other free programs are pushed to the top of search results.",
+      "sources": ["ncc-2026", "kaspersky-2026"]
+    },
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Fake verification pages place a PowerShell command in the clipboard and tell the visitor to run it.",
+      "sources": ["checkpoint-2025", "cloudsek-2025"]
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "Macro-enabled Excel attachments fetch an HTA stage that leads to AsyncRAT or Remcos.",
+      "sources": ["levelblue-2026", "attack"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "A loader starts RegAsm.exe suspended and replaces its memory with the AsyncRAT program.",
+      "sources": ["ncc-2026"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "With administrator rights it creates a logon task with the highest run level.",
+      "sources": ["attack", "telefonica-2021"]
+    },
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "A low-level keyboard hook records keystrokes with the title of the active window.",
+      "sources": ["attack", "ncc-2026"]
+    },
+    {
+      "id": "T1113",
+      "name": "Screen Capture",
+      "use": "The operator can view and record the victim's screen.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "id": "T1115",
+      "name": "Clipboard Data",
+      "use": "A clipboard listener logs copied text and swaps cryptocurrency addresses in the 2026 build.",
+      "sources": ["ncc-2026"]
+    },
+    {
+      "id": "T1102.001",
+      "name": "Dead Drop Resolver",
+      "use": "Some builds read the C2 address from a Pastebin document.",
+      "sources": ["checkpoint-2025"]
+    },
+    {
+      "id": "T1622",
+      "name": "Debugger Evasion",
+      "use": "It calls CheckRemoteDebuggerPresent to notice an attached debugger.",
+      "sources": ["attack", "telefonica-2021"]
+    },
+    {
+      "id": "T1497.001",
+      "name": "System Checks",
+      "use": "It looks for virtual machine names in the hardware details before it continues.",
+      "sources": ["attack", "telefonica-2021"]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "use": "It can download further files, including over SFTP.",
+      "sources": ["attack", "github-readme"]
+    }
+  ],
+  "papers": ["asyncrat-family-overview", "asyncrat-forks"],
+  "sources": [
+    {
+      "id": "attack",
+      "title": "AsyncRAT, Software S1087",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1087/",
+      "kind": "attack"
+    },
+    {
+      "id": "eset-2025",
+      "title": "Unmasking AsyncRAT: Navigating the labyrinth of forks",
+      "publisher": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/unmasking-asyncrat-navigating-labyrinth-forks/",
+      "published": "2025-07-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "censys-2026-06",
+      "title": "AsyncRAT Family Threat Overview",
+      "publisher": "Censys",
+      "url": "https://censys.com/blog/asyncrat-family-threat-overview/",
+      "published": "2026-06-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "censys-2026-01",
+      "title": "AsyncRAT C2 Activity at Internet Scale",
+      "publisher": "Censys",
+      "url": "https://censys.com/blog/asyncrat-c2-activity-at-internet-scale",
+      "published": "2026-01-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncc-2026",
+      "title": "ASYNCing Feeling: When Your Download Comes with Something Extra",
+      "publisher": "NCC Group",
+      "url": "https://www.nccgroup.com/research/asyncing-feeling-when-your-download-comes-with-something-extra/",
+      "published": "2026-03-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "kaspersky-2026",
+      "title": "Kaspersky warns of a large-scale campaign using fake free software to deploy a RAT via ScreenConnect",
+      "publisher": "Kaspersky",
+      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-large-scale-sampaign-using-fake-free-software-to-deploy-a-rat-via-screenconnect",
+      "published": "2026-07-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "securelist-2026",
+      "title": "How a single ScreenConnect incident exposed a massive campaign",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/tr/the-soc-files-screenconnect-campaign-with-asyncrat/120472/",
+      "published": "2026-07-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "symantec-2026",
+      "title": "Libyan Oil Refinery Among Targets in Long-running Likely Espionage Campaign",
+      "publisher": "Symantec",
+      "url": "https://www.security.com/blog-post/asyncrat-libya-oil-cyberattack",
+      "published": "2026-03-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "levelblue-2026",
+      "title": "AsyncRAT and Remcos Delivered in Multi-Stage Phishing Campaign",
+      "publisher": "LevelBlue SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/asyncrat-and-remcos-delivered-in-multi-stage-phishing-campaign",
+      "published": "2026-07-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "checkpoint-2025",
+      "title": "From Trust to Threat: Hijacked Discord Invites Used for Multi-Stage Malware Delivery",
+      "publisher": "Check Point Research",
+      "url": "https://web.archive.org/web/20250615081335/https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/",
+      "published": "2025-06-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "cloudsek-2025",
+      "title": "Fileless AsyncRAT Distributed Via Clickfix Technique Targeting German Speaking Users",
+      "publisher": "CloudSEK",
+      "url": "https://www.cloudsek.com/blog/fileless-asyncrat-distributed-via-clickfix-technique-targeting-german-speaking-users",
+      "published": "2025-06-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "microsoft-2025",
+      "title": "Phishing campaign impersonates Booking.com, delivers a suite of credential-stealing malware",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/",
+      "published": "2025-03-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "gitvenom-2025",
+      "title": "The GitVenom campaign: cryptocurrency theft using GitHub",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/gitvenom-campaign/115694/",
+      "published": "2025-02-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "telefonica-2021",
+      "title": "Snip3, una investigación sobre malware",
+      "publisher": "Telefónica Tech",
+      "url": "https://telefonicatech.com/blog/snip3-investigacion-malware",
+      "published": "2021-12-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "github-readme",
+      "title": "AsyncRAT-C-Sharp project page",
+      "publisher": "NYAN-x-CAT on GitHub",
+      "url": "https://github.com/NYAN-x-CAT/AsyncRAT-C-Sharp",
+      "kind": "research"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://content.spamhaus.org/d32359a1-1665-4dd8-8cf4-a75d2f66fc1d.pdf",
+      "published": "2026-07-10",
+      "kind": "research"
+    },
+    {
+      "id": "eurojust-2025",
+      "title": "Authorities continue to protect citizens from cybercriminals during major malware operation",
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/authorities-continue-protect-citizens-cybercriminals-during-major-malware-operation",
+      "published": "2025-11-13",
+      "kind": "government"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

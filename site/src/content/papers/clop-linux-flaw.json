@@ -1,0 +1,11 @@
+{
+  "id": "clop-linux-flaw",
+  "title": "Cl0p Ransomware Targets Linux Systems with Flawed Encryption | Decryptor Available",
+  "authors": ["Antonis Terefos"],
+  "publisher": "SentinelLABS",
+  "year": 2023,
+  "url": "https://www.sentinelone.com/labs/cl0p-ransomware-targets-linux-systems-with-flawed-encryption-decryptor-available/",
+  "topics": ["ransomware", "reverse engineering"],
+  "families": ["clop"],
+  "summary": "Finds that the first Linux version of Clop protected its file keys with a fixed key stored in the program, so files could be recovered without paying. Compares it with the Windows version."
+}

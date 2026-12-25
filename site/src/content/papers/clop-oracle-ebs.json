@@ -1,0 +1,18 @@
+{
+  "id": "clop-oracle-ebs",
+  "title": "Oracle E-Business Suite Zero-Day Exploited in Widespread Extortion Campaign",
+  "authors": [
+    "Peter Ukhanov",
+    "Genevieve Stark",
+    "Zander Work",
+    "Ashley Pearson",
+    "Josh Murchie",
+    "Austin Larsen"
+  ],
+  "publisher": "Google Threat Intelligence Group and Mandiant",
+  "year": 2025,
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation",
+  "topics": ["ransomware", "detection"],
+  "families": ["clop"],
+  "summary": "Reconstructs the 2025 mass theft from Oracle E-Business Suite servers claimed under the Clop name. Describes the exploit chains, the Java implants that stay in memory and where defenders can find traces."
+}

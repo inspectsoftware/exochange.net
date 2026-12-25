@@ -1,0 +1,11 @@
+{
+  "id": "smoke-loader-propagate",
+  "title": "Smoking Guns - Smoke Loader learned new tricks",
+  "authors": ["Holger Unterbrink"],
+  "publisher": "Cisco Talos",
+  "year": 2018,
+  "url": "https://blog.talosintelligence.com/smoking-guns-smoke-loader-learned-new/",
+  "topics": ["loader", "injection", "reverse engineering"],
+  "families": ["smoke-loader"],
+  "summary": "Documents one of the first uses of PROPagate injection in real malware, which hides code behind the properties of a window. Follows the chain from a Word macro to Smoke Loader and its plugins."
+}

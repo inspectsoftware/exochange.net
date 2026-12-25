@@ -1,0 +1,399 @@
+{
+  "slug": "quasar",
+  "aliases": ["QuasarRAT", "xRAT"],
+  "oneLine": "Quasar lets criminals control a Windows computer, spy on it and take passwords. It is a free tool with honest uses that they hide on people's computers.",
+  "firstSeen": {
+    "year": 2014,
+    "sources": ["cisa-2018"]
+  },
+  "status": {
+    "short": "Active",
+    "text": "Active. In August 2026 the security company AhnLab described new attacks, and researchers at Cisco Talos reported on a group that installs it on hacked web servers. Spamhaus, which tracks harmful servers, counted 378 Quasar control servers (computers that send it orders) in the first half of 2026, down 51% from the half year before. A newer offshoot, Pulsar, was used in attacks reported in January and February 2026.",
+    "sources": [
+      "asec-2026-08",
+      "talos-2026",
+      "spamhaus-2026",
+      "malpedia-pulsar",
+      "pointwild-2026",
+      "veracode-2026"
+    ]
+  },
+  "whatItIs": [
+    {
+      "text": "Quasar is a program for managing Windows computers remotely, and it also has honest uses, such as a help desk fixing an employee's laptop. It is open source: the code is free on GitHub, a site where programmers share code, so attackers use it too.",
+      "sources": ["cisa-2018", "github-readme"]
+    },
+    {
+      "text": "If you or your workplace did not install it on purpose, its presence means that somebody else may be controlling the computer.",
+      "sources": ["cisa-2018", "darktrace-2024"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Quasar cannot break into a computer by itself. Attackers need something else first: a trick that makes you open it, a break-in, or another harmful program that brings it along.",
+      "sources": ["cisa-2018", "asec-2026-08", "talos-2026"]
+    },
+    {
+      "text": "Fake games. AhnLab reported in January 2026 that it was hidden in adult games on South Korean file-sharing sites. The real game opened too, so the trick was easy to miss.",
+      "sources": ["asec-2026-01"]
+    },
+    {
+      "text": "Harmful compressed files, which are packages that hold other files. In an attack reported in January 2026, a fake collection of research tools used a flaw in WinRAR, a program that unpacks such files. Unpacking it was enough to plant a file that runs the next time you sign in.",
+      "sources": ["cyfirma-2026"]
+    },
+    {
+      "text": "Fake projects on GitHub, such as a game hack or a bot for the chat app Telegram. The security company Kaspersky found Quasar among the malware they installed.",
+      "sources": ["gitvenom-2025"]
+    },
+    {
+      "text": "Emails with fake documents, for example about jobs in online advertising. What looks like a document is really a shortcut that starts hidden commands.",
+      "sources": ["cyble-2024", "asec-2026-08"]
+    },
+    {
+      "text": "Pages that ask you to copy a command and run it. The security company Proofpoint saw this in early 2025 against people who work on North Korean affairs, and in one case it ended with Quasar on the computer. Do not run commands that a web page or a stranger gives you.",
+      "sources": ["proofpoint-2025"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It records what you type and can show the attacker your screen.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "text": "Passwords saved in common web browsers and file transfer programs can be taken.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "text": "The attacker can open, copy and add files, run commands and restart or shut down the computer.",
+      "sources": ["github-readme", "attack"]
+    },
+    {
+      "text": "It can send the attacker's internet traffic through your computer, so that their activity seems to come from you.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "text": "Each time you sign in it can start again, and no window appears.",
+      "sources": ["cisa-2018"]
+    },
+    {
+      "text": "A changed version watched for the websites of ten Colombian financial companies and then recorded what the person typed there.",
+      "sources": ["kaspersky-2024"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Origin and relationship to other families",
+      "claims": [
+        {
+          "text": "Released in July 2014 as xRAT 2.0 and renamed Quasar with v1.0.0.0 in August 2015. CISA analyzed v1.3.0.0 of September 28, 2016 and noted reports that some APT groups run modified 1.3.4.0 and 2.0.0.x builds.",
+          "sources": ["cisa-2018"]
+        },
+        {
+          "text": "ESET sees Quasar as the groundwork for AsyncRAT: the code bases differ, but the Aes256 and Sha256 classes, including the salt, were mostly copied.",
+          "sources": ["eset-2025"]
+        },
+        {
+          "text": "Malpedia, citing Broadcom, describes Pulsar RAT as derived from Quasar. Point Wild documented a Pulsar case with live chat to the victim, webcam capture and theft through Discord webhooks and Telegram; Veracode found it hidden in PNG images behind the npm package buildrunner-dev.",
+          "sources": ["malpedia-pulsar", "pointwild-2026", "veracode-2026"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration defaults",
+      "claims": [
+        {
+          "text": "Builder defaults in v1.3.0.0: port 4782, password 1234, mutex QSR_MUTEX_ plus 18 alphanumeric characters, install folder SubDir, file name Client and startup name Quasar Client Startup. Client builds measured a constant 349 KB.",
+          "sources": ["cisa-2018"]
+        },
+        {
+          "text": "Install locations offered by the builder are the user's AppData, Program Files and Windows\\SysWOW64; the last two need administrator rights. The folder and the file can be given the hidden attribute.",
+          "sources": ["cisa-2018"]
+        }
+      ]
+    },
+    {
+      "heading": "C2 protocol",
+      "claims": [
+        {
+          "text": "In v1.3.0.0 the payload is AES-encrypted with a pre-shared key, and the first four bytes give the size in little-endian order. The server's first packet after the handshake has a 68-byte payload that starts with 40 00 00 00.",
+          "sources": ["cisa-2018"]
+        },
+        {
+          "text": "The project page lists TLS encryption and Protocol Buffers; the repository has been archived and read-only since March 17, 2024. Darktrace saw the default certificate subject and issuer CN=Quasar Server CA in cases from September and October 2023.",
+          "sources": ["github-readme", "darktrace-2024"]
+        },
+        {
+          "text": "The older client looks up its address at ip-api[.]com/json/ with a Firefox 48 user agent and falls back to freegeoip[.]net and api[.]ipify[.]org. Hidden web requests pose as Safari 7.0.3 on OS X 10.9.3.",
+          "sources": ["cisa-2018"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence and privileges",
+      "claims": [
+        {
+          "text": "With administrator rights it calls schtasks /create with /sc ONLOGON and /rl HIGHEST. Without them it writes a value to HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run.",
+          "sources": ["cisa-2018"]
+        },
+        {
+          "text": "To gain higher rights, v1.3.0.0 starts cmd.exe with the runas verb, and that prompt relaunches the client. Where User Account Control is configured, the user sees a request to approve it.",
+          "sources": ["cisa-2018"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and packing",
+      "claims": [
+        {
+          "text": "AhnLab's webhard case: Game.exe starts the real game and copies an injector as GoogleUpdate.exe, which AES-decrypts WinUpdate.db, injects into explorer.exe and patches EtwEventWrite with a RET instruction.",
+          "sources": ["asec-2026-01"]
+        },
+        {
+          "text": "CYFIRMA's case abuses CVE-2025-8088 to write a batch file to the Startup folder. PowerShell then injects Donut shellcode into explorer.exe, with svchost.exe as fallback, and a watchdog injects again if the process ends.",
+          "sources": ["cyfirma-2026"]
+        },
+        {
+          "text": "Securonix's OBSCURE#BAT chain used fake CAPTCHA pages and fake installers, kept payloads in the registry and hid them with a modified r77 user-mode rootkit. The link to Quasar rests on port 4782 and C# code, so treat it as likely, not proven.",
+          "sources": ["securonix-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Who uses it",
+      "claims": [
+        {
+          "text": "AhnLab's Larva-24009, active since at least 2023, sends LNK files that install a PowerShell backdoor and then Quasar and UltraVNC. Cyble attributes a 2024 campaign against job seekers and digital marketers to a Vietnamese actor.",
+          "sources": ["asec-2026-08", "cyble-2024"]
+        },
+        {
+          "text": "Talos saw UAT-10147 download Quasar as svchosts.exe with certutil after compromising web servers. Kaspersky saw BlindEagle turn Quasar into a banking trojan that starts keylogging when a browser window title matches a target.",
+          "sources": ["talos-2026", "kaspersky-2024"]
+        },
+        {
+          "text": "Proofpoint saw TA427, which it links to North Korea and which overlaps with Kimsuky, use the ClickFix trick in January and February 2025. One chain of PowerShell, VBS and batch scripts ended in Quasar, a tool the group had used for at least four years.",
+          "sources": ["proofpoint-2025"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1056.001",
+      "name": "Keylogging",
+      "use": "It has a built-in keylogger with Unicode support.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "use": "Its password recovery function reads logins stored by common browsers.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "use": "Version 1.3.0.0 encrypts C2 traffic with AES and a pre-shared key built into the client.",
+      "sources": ["attack", "cisa-2018"]
+    },
+    {
+      "id": "T1571",
+      "name": "Non-Standard Port",
+      "use": "The default callback port is TCP 4782.",
+      "sources": ["attack", "cisa-2018"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "With administrator rights it creates a logon task that runs with the highest privileges.",
+      "sources": ["attack", "cisa-2018"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "Without administrator rights it adds itself to the current user's Run key.",
+      "sources": ["attack", "cisa-2018"]
+    },
+    {
+      "id": "T1090",
+      "name": "Proxy",
+      "use": "It can turn the victim's computer into a SOCKS5 reverse proxy.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "use": "It asks public lookup services for the computer's internet address.",
+      "sources": ["attack", "cisa-2018"]
+    },
+    {
+      "id": "T1564.001",
+      "name": "Hidden Files and Directories",
+      "use": "The client can set the hidden attribute on its own file and folder.",
+      "sources": ["attack", "cisa-2018"]
+    },
+    {
+      "id": "T1059.003",
+      "name": "Windows Command Shell",
+      "use": "The remote shell runs commands on the victim's computer.",
+      "sources": ["attack", "github-readme"]
+    },
+    {
+      "id": "T1055",
+      "name": "Process Injection",
+      "use": "Loaders from 2026 inject Quasar into explorer.exe so that it runs inside a trusted process.",
+      "sources": ["asec-2026-01", "cyfirma-2026"]
+    },
+    {
+      "id": "T1204.004",
+      "name": "Malicious Copy and Paste",
+      "use": "Targets were led to a web page and persuaded to run a PowerShell command, which in one chain ended in Quasar.",
+      "sources": ["proofpoint-2025"]
+    }
+  ],
+  "papers": ["quasar-cisa", "blindeagle-latin-america", "asyncrat-forks"],
+  "sources": [
+    {
+      "id": "attack",
+      "title": "QuasarRAT, Software S0262",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0262/",
+      "kind": "attack"
+    },
+    {
+      "id": "cisa-2018",
+      "title": "Quasar Open-Source Remote Administration Tool (AR18-352A)",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/analysis-reports/ar18-352a",
+      "published": "2018-12-18",
+      "kind": "government"
+    },
+    {
+      "id": "github-readme",
+      "title": "Quasar project page",
+      "publisher": "Quasar project on GitHub",
+      "url": "https://github.com/quasar/Quasar",
+      "kind": "research"
+    },
+    {
+      "id": "talos-2026",
+      "title": "UAT-10147: Chinese-speaking adversary integrates agentic AI into post-compromise operations",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations/",
+      "published": "2026-08-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "asec-2026-08",
+      "title": "Analysis of a Phishing Email Attack Case by the Larva-24009 Threat Actor",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/94786/",
+      "published": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "spamhaus-2026",
+      "title": "Botnet Threat Update January to June 2026",
+      "publisher": "Spamhaus",
+      "url": "https://www.spamhaus.org/resource-hub/botnet-c-c/botnet-threat-update-january-to-june-2026/",
+      "published": "2026-07-10",
+      "kind": "research"
+    },
+    {
+      "id": "veracode-2026",
+      "title": "Hiding in Plain Pixels: Malicious NPM Package Found",
+      "publisher": "Veracode Threat Research",
+      "url": "https://www.veracode.com/blog/malicious-npm-package-hiding-in-plain-pixels",
+      "published": "2026-02-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "pointwild-2026",
+      "title": "When Malware Talks Back",
+      "publisher": "Point Wild Lat61",
+      "url": "https://www.pointwild.com/threat-intelligence/when-malware-talks-back/",
+      "published": "2026-01-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "malpedia-pulsar",
+      "title": "Pulsar RAT (Malware Family)",
+      "publisher": "Malpedia, Fraunhofer FKIE",
+      "url": "https://malpedia.caad.fkie.fraunhofer.de/details/win.pulsar_rat",
+      "kind": "research"
+    },
+    {
+      "id": "cyfirma-2026",
+      "title": "Weaponized WinRAR Exploitation and Stealth Deployment of Fileless .NET RAT",
+      "publisher": "CYFIRMA",
+      "url": "https://www.cyfirma.com/research/weaponized-winrar-exploitation-and-stealth-deployment-of-fileless-net-rat/",
+      "published": "2026-01-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "asec-2026-01",
+      "title": "xRAT (QuasarRAT) Malware Being Distributed Through Webhard (Adult Games)",
+      "publisher": "AhnLab ASEC",
+      "url": "https://asec.ahnlab.com/en/91930/",
+      "published": "2026-01-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "proofpoint-2025",
+      "title": "Around the World in 90 Days: State-Sponsored Actors Try ClickFix",
+      "publisher": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix",
+      "published": "2025-04-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "eset-2025",
+      "title": "Unmasking AsyncRAT: Navigating the labyrinth of forks",
+      "publisher": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/unmasking-asyncrat-navigating-labyrinth-forks/",
+      "published": "2025-07-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "securonix-2025",
+      "title": "Analyzing OBSCURE#BAT: Threat Actors Lure Victims into Executing Malicious Batch Scripts to Deploy Stealthy Rootkits",
+      "publisher": "Securonix",
+      "url": "https://www.securonix.com/blog/analyzing-obscurebat-threat-actors-lure-victims-into-executing-malicious-batch-scripts-to-deploy-stealthy-rootkits",
+      "published": "2025-03-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "gitvenom-2025",
+      "title": "The GitVenom campaign: cryptocurrency theft using GitHub",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/gitvenom-campaign/115694/",
+      "published": "2025-02-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "cyble-2024",
+      "title": "Vietnamese Threat Actor's Multi-Layered Strategy on Digital Marketing Professionals",
+      "publisher": "Cyble",
+      "url": "https://web.archive.org/web/20260114072439/https://cyble.com/blog/vietnamese-threat-actors-multi-layered-strategy-on-digital-marketing-professionals/",
+      "published": "2024-10-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "kaspersky-2024",
+      "title": "BlindEagle flying high in Latin America",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/blindeagle-apt/113414/",
+      "published": "2024-08-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "darktrace-2024",
+      "title": "Quasar Remote Access Tool: When a Legitimate Admin Tool Falls into the Wrong Hands",
+      "publisher": "Darktrace",
+      "url": "https://www.darktrace.com/blog/quasar-remote-access-tool-when-a-legitimate-admin-tool-falls-into-the-wrong-hands",
+      "published": "2024-02-23",
+      "kind": "vendor"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

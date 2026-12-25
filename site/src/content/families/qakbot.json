@@ -1,0 +1,417 @@
+{
+  "slug": "qakbot",
+  "aliases": ["Qbot", "Quackbot", "Quakbot", "Pinkslipbot", "Oakbot"],
+  "oneLine": "QakBot steals passwords, login cookies and emails, and opens the way for gangs that lock files for money. It usually arrives in an email that looks like a reply.",
+  "firstSeen": {
+    "year": 2008,
+    "sources": ["cisa-2023", "zscaler-2024"]
+  },
+  "status": {
+    "short": "Disrupted, August 2023",
+    "text": "Disrupted. Its main network was taken down in August 2023. A small new wave followed in December, and the security company Kaspersky saw it in attacks in April 2024. In May 2025 the US charged Rustam Gallyamov of Moscow as its alleged leader, saying his group had moved on to tricking employees directly as recently as January 2025. These are allegations, not a verdict. We found no report of a new wave in 2026.",
+    "sources": ["fbi-2023", "bleeping-2023", "kaspersky-2024", "doj-2025"]
+  },
+  "whatItIs": [
+    {
+      "text": "QakBot is a harmful program that began in 2008 as a tool for stealing money from bank accounts. Infected computers were joined into a network that its operators controlled.",
+      "sources": ["zscaler-2024", "doj-2025"]
+    },
+    {
+      "text": "It later served as a loader, a way in for other malware. US prosecutors say that from 2019 onward access to these computers was passed to partners who installed ransomware, which locks files and demands money.",
+      "sources": ["doj-2025", "cisa-2023"]
+    }
+  ],
+  "howItGetsIn": [
+    {
+      "text": "Email is the usual way in. QakBot was sent inside replies to older conversations, so the message could look like part of a chat you already had.",
+      "sources": ["bleeping-2023"]
+    },
+    {
+      "text": "The attachments changed over time: Word and Excel files with macros (small programs inside the file), files for the note program OneNote, and ISO files, which open like a disc and held a harmful shortcut.",
+      "sources": ["bleeping-2023"]
+    },
+    {
+      "text": "In December 2023, emails posing as the US tax office carried a PDF that claimed its preview was not available. The button in it downloaded an installer for QakBot.",
+      "sources": ["bleeping-2023"]
+    },
+    {
+      "text": "After the takedown, prosecutors say, the group changed its method. It flooded a worker's inbox with junk mail, then posed as IT support and offered to fix the problem.",
+      "sources": ["doj-2025", "indictment-2025"]
+    },
+    {
+      "text": "The security company Trend Micro described such attacks in 2025. The caller used Microsoft Teams, a program for calls and chats at work, and talked the worker into giving remote access through Quick Assist, a help tool in Windows. Then came a remote control program that has links to QakBot.",
+      "sources": ["trend-2025"]
+    }
+  ],
+  "whatItDoes": [
+    {
+      "text": "It copies passwords and cookies, the small files that keep you signed in to websites, from web browsers. A stolen cookie can let someone use an account that is already signed in, without the password.",
+      "sources": ["kaspersky-2021", "attack-t1539"]
+    },
+    {
+      "text": "From the email program Outlook it can take messages. Stolen conversations help the next fake reply look real.",
+      "sources": ["dfir-2022", "bleeping-2023"]
+    },
+    {
+      "text": "During online banking it can watch or change what you see in the browser, to steal your login.",
+      "sources": ["kaspersky-2021", "attack"]
+    },
+    {
+      "text": "Criminals can pass their traffic through the infected computer, which hides where their own servers are.",
+      "sources": ["kaspersky-2021", "cisa-2023"]
+    },
+    {
+      "text": "Inside a company it can spread quickly. In one case studied by the researchers of The DFIR Report, the first jump to another computer came about 50 minutes after the infection.",
+      "sources": ["dfir-2022"]
+    },
+    {
+      "text": "It opened the door to ransomware groups. Conti, REvil, Egregor and Black Basta are among the names in the US indictment.",
+      "sources": ["doj-2025", "indictment-2025"]
+    }
+  ],
+  "researcher": [
+    {
+      "heading": "Naming and first seen",
+      "claims": [
+        {
+          "text": "CISA and the FBI list Qbot, Quackbot, Pinkslipbot and TA570 as names and date the malware to at least 2008. Shadowserver, which adds Quakbot and Oakbot, and Walmart's researchers both say it has been active since around 2007.",
+          "sources": ["cisa-2023", "shadowserver-2023", "walmart-2025"]
+        }
+      ]
+    },
+    {
+      "heading": "Timeline",
+      "claims": [
+        {
+          "text": "The FBI and partners counted over 700,000 infected computers, more than 200,000 of them in the United States. In August 2023 they redirected bot traffic to their own servers and pushed an uninstaller with SHA-256 7cdee5a583eacf24b1f142413aabb4e556ccf4ef3a4764ad084c1526cc90e117.",
+          "sources": ["fbi-2023", "shadowserver-2023"]
+        },
+        {
+          "text": "The takedown led to no arrests. Microsoft saw a new small campaign from December 11, 2023 aimed at the hospitality industry, and other researchers traced the activity back to November 28.",
+          "sources": ["register-2023", "bleeping-2023"]
+        },
+        {
+          "text": "In mid-April 2024 Kaspersky found an exploit for CVE-2024-30051, a Windows privilege escalation flaw that had no patch yet. It was used together with QakBot and other malware, and Kaspersky believes several threat actors had access to it.",
+          "sources": ["kaspersky-2024"]
+        },
+        {
+          "text": "The indictment unsealed on May 22, 2025 came with a forfeiture complaint for more than $24 million in cryptocurrency, including over 170 bitcoin seized in 2023 and over 30 bitcoin seized on April 25, 2025.",
+          "sources": ["doj-2025"]
+        },
+        {
+          "text": "On April 3, 2026 the court ended any claim by Gallyamov to that cryptocurrency, in a default judgment. That is a civil ruling, not a verdict on the charges. It left claims by four companies open.",
+          "sources": ["docket-currency"]
+        }
+      ]
+    },
+    {
+      "heading": "Distribution chain",
+      "claims": [
+        {
+          "text": "In the December 2023 wave a PDF linked to a digitally signed MSI, which started QakBot through the DLL export hvsi. The configuration carried the unseen version number 0x500 and the campaign code tchk06.",
+          "sources": ["thn-2023", "bleeping-2023"]
+        },
+        {
+          "text": "K7 Labs found the payload in a patched Internet Download Manager DLL. It copied itself as AcrobatAC.dll, ran through the export EditOwnerInfo, showed a fake Acrobat window and hollowed a suspended wermgr.exe.",
+          "sources": ["k7-2024"]
+        },
+        {
+          "text": "In a report from October 2022, Trend Micro followed one chain from a spam link to a password-protected ZIP, an ISO file and an LNK shortcut. It ended with Brute Ratel and Cobalt Strike, activity the company attributes to the Black Basta operators.",
+          "sources": ["trend-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Loader and packing",
+      "claims": [
+        {
+          "text": "Imports are resolved by CRC32 hash, in later builds after an XOR with a hardcoded value. Junk code blocks were added over time to break static signatures.",
+          "sources": ["zscaler-2024"]
+        },
+        {
+          "text": "Version 5.0 changed string protection. The XOR key is no longer stored in the clear but encrypted with AES, using a key derived from the SHA-256 hash of a buffer in the sample.",
+          "sources": ["zscaler-2024"]
+        }
+      ]
+    },
+    {
+      "heading": "Configuration and C2",
+      "claims": [
+        {
+          "text": "Version 2.0.1 added a time-based domain generator with up to 5,000 domains per date interval. After version 3.2.4.8 it was dropped in favor of a configured list of IP addresses, with compromised systems acting as C2 servers.",
+          "sources": ["zscaler-2024"]
+        },
+        {
+          "text": "CISA describes three server tiers. Selected bots become Tier 1 supernodes that relay traffic to Tier 2, and a Tier 3 server controls all bots. In mid-June 2023, 853 supernodes were active in 63 countries.",
+          "sources": ["cisa-2023"]
+        },
+        {
+          "text": "Messages are JSON over HTTP POST, encrypted and Base64 encoded. Older versions used RC4 with a key from SHA-1 over 16 random bytes and a hardcoded salt. Zscaler reports AES with SHA-256 in version 5.0, while K7 Labs still found RC4 in the payload it unpacked.",
+          "sources": ["zscaler-2024", "k7-2024"]
+        },
+        {
+          "text": "RSA signatures protect commands since version 3.0.0.443. Kaspersky saw servers answer new bots with empty commands for about an hour, which slows analysis in an isolated lab.",
+          "sources": ["zscaler-2024", "kaspersky-2021"]
+        }
+      ]
+    },
+    {
+      "heading": "Persistence",
+      "claims": [
+        {
+          "text": "The Run key value is deleted while QakBot is active and written back before the computer restarts, so a scan of a running system can miss it. The file is restored to a random folder under AppData\\Roaming\\Microsoft.",
+          "sources": ["cisa-2023"]
+        },
+        {
+          "text": "An encrypted copy of the bot configuration is kept under HKCU\\Software\\Microsoft\\<random_string>.",
+          "sources": ["cisa-2023"]
+        }
+      ]
+    },
+    {
+      "heading": "Detection notes",
+      "claims": [
+        {
+          "text": "In the DFIR Report case a DLL with an .html extension was injected into msra.exe. A one-time scheduled task ran it through regsvr32.exe as SYSTEM, and folders were added to the Windows Defender exclusion list.",
+          "sources": ["dfir-2022"]
+        },
+        {
+          "text": "Browser data and Outlook emails were collected 30 minutes after initial access. The DLL was then copied to nearby workstations and started by creating a remote service.",
+          "sources": ["dfir-2022"]
+        }
+      ]
+    },
+    {
+      "heading": "Relationship to other families",
+      "claims": [
+        {
+          "text": "Trend Micro tracks a newer BackConnect tool as QBACKCONNECT and says artifacts suggest links to QakBot. OneDriveStandaloneUpdater.exe side-loads a malicious winhttp.dll to start it, in cases tied to Black Basta and Cactus.",
+          "sources": ["trend-2025"]
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "use": "QakBot emails carried Office documents, OneNote files, disk images or PDFs, often inside a stolen reply chain.",
+      "sources": ["attack", "bleeping-2023"]
+    },
+    {
+      "id": "T1218.007",
+      "name": "Msiexec",
+      "use": "The December 2023 wave used a signed MSI installer to start the QakBot DLL.",
+      "sources": ["attack", "thn-2023"]
+    },
+    {
+      "id": "T1055.012",
+      "name": "Process Hollowing",
+      "use": "QakBot starts a Windows program such as wermgr.exe in a suspended state and replaces its code in memory.",
+      "sources": ["attack", "k7-2024"]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "use": "It writes a Run key with a random name shortly before the computer restarts and deletes it again while running.",
+      "sources": ["attack", "cisa-2023"]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "use": "A task that runs once starts the DLL through regsvr32.exe with SYSTEM rights.",
+      "sources": ["attack", "dfir-2022"]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "use": "QakBot adds its own folders to the Windows Defender exclusion list so the files in them are not scanned.",
+      "sources": ["attack", "dfir-2022"]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "use": "A cookie module collects session cookies from Edge, Firefox, Chrome and Internet Explorer.",
+      "sources": ["attack", "kaspersky-2021"]
+    },
+    {
+      "id": "T1114.001",
+      "name": "Local Email Collection",
+      "use": "It copies emails from Outlook on the infected computer, which can later be used for fake replies.",
+      "sources": ["attack", "dfir-2022"]
+    },
+    {
+      "id": "T1185",
+      "name": "Browser Session Hijacking",
+      "use": "Web inject and hooking modules read and change banking pages inside the victim's browser.",
+      "sources": ["attack", "kaspersky-2021"]
+    },
+    {
+      "id": "T1568.002",
+      "name": "Domain Generation Algorithms",
+      "use": "Older versions generated up to 5,000 domains per date interval as a fallback for reaching their servers.",
+      "sources": ["attack", "zscaler-2024"]
+    },
+    {
+      "id": "T1090.002",
+      "name": "External Proxy",
+      "use": "Infected computers with a proxy module relay traffic between other victims and the servers behind them.",
+      "sources": ["attack", "cisa-2023"]
+    }
+  ],
+  "papers": ["qakbot-15-years", "qakbot-disruption-cisa"],
+  "sources": [
+    {
+      "id": "doj-2025",
+      "title": "Leader of Qakbot Malware Conspiracy Indicted for Involvement in Global Ransomware Scheme",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/leader-qakbot-malware-conspiracy-indicted-involvement-global-ransomware-scheme",
+      "published": "2025-05-22",
+      "kind": "government"
+    },
+    {
+      "id": "indictment-2025",
+      "title": "United States v. Gallyamov, Indictment",
+      "publisher": "U.S. District Court for the Central District of California",
+      "url": "https://www.justice.gov/opa/media/1401301/dl",
+      "published": "2025-05-02",
+      "kind": "government"
+    },
+    {
+      "id": "cisa-2023",
+      "title": "Identification and Disruption of QakBot Infrastructure (AA23-242A)",
+      "publisher": "CISA and FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-242a",
+      "published": "2023-08-30",
+      "kind": "government"
+    },
+    {
+      "id": "fbi-2023",
+      "title": "FBI, Partners Dismantle Qakbot Infrastructure in Multinational Cyber Takedown",
+      "publisher": "FBI",
+      "url": "https://www.fbi.gov/news/stories/fbi-partners-dismantle-qakbot-infrastructure-in-multinational-cyber-takedown",
+      "published": "2023-08-29",
+      "kind": "government"
+    },
+    {
+      "id": "attack",
+      "title": "QakBot, Software S0650",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0650/",
+      "kind": "attack"
+    },
+    {
+      "id": "attack-t1539",
+      "title": "Steal Web Session Cookie, Technique T1539",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/techniques/T1539/",
+      "kind": "attack"
+    },
+    {
+      "id": "kaspersky-2024",
+      "title": "QakBot attacks with Windows zero-day (CVE-2024-30051)",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/cve-2024-30051/112618/",
+      "published": "2024-05-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "zscaler-2024",
+      "title": "Tracking 15 Years of Qakbot Development",
+      "publisher": "Zscaler ThreatLabz",
+      "url": "https://www.zscaler.com/blogs/security-research/tracking-15-years-qakbot-development",
+      "published": "2024-01-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "kaspersky-2021",
+      "title": "QakBot technical analysis",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/qakbot-technical-analysis/103931/",
+      "published": "2021-09-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "dfir-2022",
+      "title": "Qbot Likes to Move It, Move It",
+      "publisher": "The DFIR Report",
+      "url": "https://thedfirreport.com/2022/02/07/qbot-likes-to-move-it-move-it/",
+      "published": "2022-02-07",
+      "kind": "research"
+    },
+    {
+      "id": "trend-2025",
+      "title": "Black Basta and Cactus Ransomware Groups Add BackConnect Malware to Their Arsenal",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/25/b/black-basta-cactus-ransomware-backconnect.html",
+      "published": "2025-03-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "trend-2022",
+      "title": "Black Basta Ransomware Gang Infiltrates Networks via QAKBOT, Brute Ratel, and Cobalt Strike",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/22/j/black-basta-infiltrates-networks-via-qakbot-brute-ratel-and-coba.html",
+      "published": "2022-10-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "walmart-2025",
+      "title": "Qbot is Back.Connect",
+      "publisher": "Walmart Global Tech",
+      "url": "https://medium.com/walmartglobaltech/qbot-is-back-connect-2d774052369f",
+      "published": "2025-01-20",
+      "kind": "research"
+    },
+    {
+      "id": "k7-2024",
+      "title": "Qakbot Returns",
+      "publisher": "K7 Labs",
+      "url": "https://labs.k7computing.com/index.php/qakbot-returns/",
+      "published": "2024-01-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "shadowserver-2023",
+      "title": "Qakbot Botnet Disruption",
+      "publisher": "The Shadowserver Foundation",
+      "url": "https://www.shadowserver.org/news/qakbot-botnet-disruption/",
+      "published": "2023-08",
+      "kind": "research"
+    },
+    {
+      "id": "bleeping-2023",
+      "title": "Qbot malware returns in campaign targeting hospitality industry",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/qbot-malware-returns-in-campaign-targeting-hospitality-industry/",
+      "published": "2023-12-17",
+      "kind": "press"
+    },
+    {
+      "id": "register-2023",
+      "title": "Qakbot's backbot: FBI-led takedown keeps crims at bay for just 3 months",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2023/12/19/qakbot_returns/",
+      "published": "2023-12-19",
+      "kind": "press"
+    },
+    {
+      "id": "thn-2023",
+      "title": "QakBot Malware Resurfaces with New Tactics, Targeting the Hospitality Industry",
+      "publisher": "The Hacker News",
+      "url": "https://thehackernews.com/2023/12/qakbot-malware-resurfaces-with-new.html",
+      "published": "2023-12-18",
+      "kind": "press"
+    },
+    {
+      "id": "docket-currency",
+      "title": "United States v. Virtual Currency, list of court filings",
+      "publisher": "U.S. District Court for the Central District of California, copy on CourtListener",
+      "url": "https://www.courtlistener.com/docket/70341311/united-states-v-virtual-currency/",
+      "published": "2026-04-03",
+      "kind": "government"
+    }
+  ],
+  "drafted": "2026-12-22",
+  "reviewed": null
+}

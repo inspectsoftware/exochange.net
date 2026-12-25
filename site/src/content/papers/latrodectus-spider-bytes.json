@@ -1,0 +1,11 @@
+{
+  "id": "latrodectus-spider-bytes",
+  "title": "Latrodectus: This Spider Bytes Like Ice",
+  "authors": ["Proofpoint Threat Research", "Team Cymru S2 Threat Research"],
+  "publisher": "Proofpoint",
+  "year": 2024,
+  "url": "https://www.proofpoint.com/us/blog/threat-insight/latrodectus-spider-bytes-ice",
+  "topics": ["loader", "reverse engineering"],
+  "families": ["latrodectus"],
+  "summary": "Joint report that shows Latrodectus is new malware and not a version of IcedID, though probably from the same developers. Combines code analysis with a map of its servers and how long each one lived."
+}
