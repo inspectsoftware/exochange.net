@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+type Props = { src: ImageMetadata; alt: string; onFirstScreen?: boolean };
+const { src, alt, onFirstScreen = false } = Astro.props;
+
+const TALLEST_BESIDE_TEXT = 100;
+const TALLEST_ON_A_PHONE = 56;
+const widthThatFills = (height: number) => `${Math.round((height * src.width) / src.height)}vh`;
+const sizes = [
+  `(min-width: 62rem) max(50vw, ${widthThatFills(TALLEST_BESIDE_TEXT)})`,
+  `max(100vw, ${widthThatFills(TALLEST_ON_A_PHONE)})`,
+].join(", ");
+---
+
+<Image
+  {src}
+  {alt}
+  {sizes}
+  widths={[480, 800, 1200, 1600, 1920]}
+  loading={onFirstScreen ? "eager" : "lazy"}
+  fetchpriority={onFirstScreen ? "high" : undefined}
+/>

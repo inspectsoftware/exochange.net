@@ -26,6 +26,16 @@ let {
 let hashText = $state("");
 let hashProblem = $state("");
 let hashField = $state<HTMLInputElement>();
+let picker = $state<HTMLInputElement>();
+let pickerInView = $state(true);
+
+function watchPicker(element: Element) {
+  const observer = new IntersectionObserver((changes) => {
+    pickerInView = changes.at(-1)?.isIntersecting ?? true;
+  });
+  observer.observe(element);
+  return () => observer.disconnect();
+}
 
 function choose({ currentTarget }: { currentTarget: HTMLInputElement }) {
   const [file] = currentTarget.files ?? [];
@@ -54,39 +64,44 @@ function lookUp(event: SubmitEvent) {
 }
 </script>
 
-<section class="desk start" class:dragging>
-  <h1 tabindex="-1" {@attach takesFocus && ((heading) => heading.focus())}>Is this file malware?</h1>
-  <div class="halves">
-    <div class="stack">
-      <div class="choose">
-        <input
-          id="file"
-          class="visually-hidden"
-          type="file"
-          aria-describedby="file-help"
-          onchange={choose}
-          onfocus={onfiletouched}
-        />
-        <label class="button" for="file" onpointerenter={onfiletouched}>Choose a file</label>
-        <p id="file-help"><span class="for-computers">Or drop it anywhere on this page.</span> Any type, up to 2 GB.</p>
-      </div>
-      <p>Email attachment? Save it without opening it, then choose it here.</p>
-      <p class="problem" role="alert">{fileProblem}</p>
-      <p>
-        {#if offline}
-          Nothing about your file is sent, so we won't check the known-malware lists. The page may still
-          download the scanner itself.
-        {:else}
-          The file stays on your device. We send only its fingerprint, a code worked out from its
-          contents, to look it up in lists of known malware.
-        {/if}
-      </p>
-      <label class="option">
-        <input type="checkbox" bind:checked={offline} onchange={onfiletouched} />
-        Offline check: send nothing about the file
-      </label>
+<section class="start" class:dragging>
+  <div class="stack">
+    <h1 tabindex="-1" {@attach takesFocus && ((heading) => heading.focus())}>Do not open that file.</h1>
+    <p class="lead">
+      Check it for malware here first. The scanner reads it inside your browser and never runs it.
+    </p>
+    <p>Already opened it? <a href="/guides/">What to do now</a></p>
+  </div>
+  <div class="stack">
+    <div class="choose" {@attach watchPicker}>
+      <input
+        id="file"
+        class="visually-hidden"
+        type="file"
+        aria-describedby="file-help"
+        bind:this={picker}
+        onchange={choose}
+        onfocus={onfiletouched}
+      />
+      <label class="button" for="file" onpointerenter={onfiletouched}>Choose a file</label>
+      <p id="file-help"><span class="for-computers">Or drop it anywhere on this page.</span> Any type, up to 2 GB.</p>
     </div>
-    <form class="stack" onsubmit={lookUp} novalidate>
+    <p class="problem" role="alert">{fileProblem}</p>
+    <p>
+      Email attachment? Save it without opening it, then choose it here.
+      {#if offline}
+        Nothing about your file is sent, so we won't check the known-malware lists. The page may still
+        download the scanner itself.
+      {:else}
+        The file stays on your device. We send only its fingerprint, a code worked out from its
+        contents, to look it up in lists of known malware.
+      {/if}
+    </p>
+    <label class="option">
+      <input type="checkbox" bind:checked={offline} onchange={onfiletouched} />
+      Offline check: send nothing about the file
+    </label>
+    <form onsubmit={lookUp} novalidate>
       <label for="hash">Or paste the file's fingerprint (MD5, SHA-1 or SHA-256)</label>
       <div class="row">
         <input
@@ -106,4 +121,16 @@ function lookUp(event: SubmitEvent) {
       <p class="problem" id="hash-problem" role="alert">{hashProblem}</p>
     </form>
   </div>
+  {#if !pickerInView}
+    <div class="dock">
+      <p>{fileProblem || "Is this file malware?"}</p>
+      <button
+        class="button"
+        type="button"
+        onpointerenter={onfiletouched}
+        onfocus={onfiletouched}
+        onclick={() => picker?.click()}>Choose a file</button
+      >
+    </div>
+  {/if}
 </section>

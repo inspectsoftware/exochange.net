@@ -17,6 +17,7 @@
   .top nav,
   .skip,
   .foot,
+  .pane,
   .button,
   button {
     display: none;
@@ -28,6 +29,10 @@
   }
 
   h1 {
+    font-size: 30pt;
+  }
+
+  .named h1 {
     font-size: 30pt;
   }
 

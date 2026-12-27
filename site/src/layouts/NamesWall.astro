@@ -1,0 +1,68 @@
+---
+import { type FamilySlug, guideFor } from "../../../shared/families.ts";
+import { kindLabels } from "../knowledge/labels.ts";
+import { families, familiesByKind, guides } from "../knowledge/library.ts";
+
+const linesThatFillTheWall: FamilySlug[][] = [
+  ["quasar", "lumma", "lockbit"],
+  ["xworm", "qakbot", "emotet"],
+  ["agent-tesla", "latrodectus"],
+  ["clop", "bumblebee", "stealc"],
+  ["asyncrat", "rhadamanthys"],
+  ["amadey", "remcos", "dcrat"],
+  ["akira", "formbook"],
+  ["vidar", "socgholish", "njrat"],
+  ["gootloader", "smoke-loader"],
+  ["raccoon", "redline"],
+];
+const order = linesThatFillTheWall.flat();
+const placeOf = (slug: FamilySlug) => (order.includes(slug) ? order.indexOf(slug) : order.length);
+const names = [...families].sort((a, b) => placeOf(a.slug) - placeOf(b.slug));
+
+const effects = familiesByKind.map(({ kind, families: ofKind }) => ({
+  kind,
+  count: ofKind.length,
+  guide: guides.find(({ slug }) => slug === guideFor(kind)),
+}));
+---
+
+<section class="wall concrete">
+  <div class="asking">
+    <h2 id="wall">What did it do to you?</h2>
+    <div class="effects" role="radiogroup" aria-labelledby="wall">
+      <span class="effect">
+        <input class="visually-hidden" type="radio" name="effect" id="effect-unknown" checked />
+        <label for="effect-unknown">I don't know</label>
+      </span>
+      {
+        effects.map(({ kind }) => (
+          <span class="effect">
+            <input class="visually-hidden" type="radio" name="effect" id={`effect-${kind}`} />
+            <label for={`effect-${kind}`}>{kindLabels[kind].happened}</label>
+          </span>
+        ))
+      }
+    </div>
+    <div class="effect-answers" aria-live="polite">
+      <p data-answer="unknown">These are {families.length} kinds of malware we know by name. Each has a page: how it gets in, what it does, what to do now.</p>
+      {
+        effects.map(({ kind, count, guide }) => (
+          <p data-answer={kind}>
+            {count} of the names below are known for this.{guide && <> <a href={`/guides/${guide.slug}/`}>What to do now</a></>}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+  <ul class="names-wall plain">
+    {
+      names.map(({ slug, name, kind, firstSeen }) => (
+        <li data-kind={kind}>
+          <a href={`/families/${slug}/`}>{name}</a>
+          <span>first seen {firstSeen.year}<br />{kindLabels[kind].short}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="wall-end"><a href="/families/">All families in one table</a></p>
+</section>

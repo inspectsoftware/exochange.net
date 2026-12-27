@@ -214,15 +214,38 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { level: 2 })).toHaveText(guideHeadings);
   });
 
-  test("home shows the families first, then the guides as a row of titles", async ({ page }) => {
+  test("home shows the names first, then what to do after opening a file", async ({ page }) => {
     await page.goto(`${site.origin}/`);
     const headings = page.locator("main > :not(#scanner) h2");
-    await expect(headings.nth(0)).toHaveText("Malware, by what it does to you");
-    await expect(headings.nth(1)).toHaveText("My computer may be infected. What now?");
-    await expect(page.locator(".situations li")).toHaveText([
+    await expect(headings.first()).toHaveText("What did it do to you?");
+    const guidesPart = page.locator("section").filter({ hasText: "Already opened it?" });
+    await expect(guidesPart.locator(".situations li")).toHaveText([
       "My passwords or accounts may be stolen",
       "My files are locked and I'm asked to pay",
     ]);
+  });
+
+  test("home marks the names that fit what happened, and leads to the guide", async ({ page }) => {
+    await page.goto(`${site.origin}/`);
+    const backgroundOf = (name: string) =>
+      page
+        .locator(".wall")
+        .getByRole("link", { name, exact: true })
+        .evaluate((link) => getComputedStyle(link).backgroundColor);
+    const unmarked = await backgroundOf("Lumma");
+    const nextStep = page.locator(".wall").getByRole("link", { name: "What to do now" });
+    await expect(nextStep).toBeHidden();
+
+    await page.getByText("Someone controls my computer").click();
+    expect(await backgroundOf("Remcos")).not.toBe(unmarked);
+    await expect(page.locator('[data-answer="remote-access"]')).toBeVisible();
+    await expect(nextStep).toHaveCount(0);
+
+    await page.getByText("It took my passwords").click();
+    expect(await backgroundOf("Remcos")).toBe(unmarked);
+    expect(await backgroundOf("Lumma")).not.toBe(unmarked);
+    await nextStep.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("My passwords may be stolen");
   });
 
   test("a guide and a family name the address to open on a phone", async ({ page }) => {

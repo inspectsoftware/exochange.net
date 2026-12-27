@@ -4,8 +4,10 @@ import "../styles/pages.css";
 import "../styles/print.css";
 import archivo from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 
-type Props = { title: string; description: string };
-const { title, description } = Astro.props;
+const toneColours = { black: "#090909", concrete: "#a3a6a3", act: "#e3df2e" };
+
+type Props = { title: string; description: string; tone?: keyof typeof toneColours };
+const { title, description, tone = "concrete" } = Astro.props;
 
 const sections = [
   { href: "/families/", label: "Families" },
@@ -32,7 +34,7 @@ const placeIn = (href: string) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#101312" />
+    <meta name="theme-color" content={toneColours[tone]} />
     <meta name="description" content={description} />
     <meta property="og:site_name" content="exochange" />
     <meta property="og:type" content="website" />
@@ -43,7 +45,7 @@ const placeIn = (href: string) => {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
+  <body data-tone={tone}>
     <a class="skip button" href="#content">Skip to content</a>
     <header class="top">
       <a class="wordmark" href="/" aria-current={placeIn("/")}>exochange</a>
@@ -54,8 +56,11 @@ const placeIn = (href: string) => {
       </nav>
     </header>
     <main id="content"><slot /></main>
-    <footer class="foot quarters">
-      <p class="foot-about">A free malware scanner that works inside your browser. The file never leaves your device.</p>
+    <footer class="foot">
+      <div class="stack">
+        <p class="foot-promise">The file never leaves your device.</p>
+        <p>exochange is a free malware scanner that works inside your browser.</p>
+      </div>
       <nav aria-label="Everything on this site">
         <ul>
           <li><a href="/">Check a file</a></li>

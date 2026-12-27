@@ -1,14 +1,34 @@
 import type { FamilyKind, GuideSlug } from "../../../shared/families.ts";
 import type { FamilyPage } from "./schema.ts";
 
-export const kindLabels: Record<FamilyKind, { effect: string; term: string }> = {
-  stealer: { effect: "Steals passwords and accounts", term: "Password stealer" },
+export const kindLabels: Record<
+  FamilyKind,
+  { effect: string; term: string; happened: string; short: string }
+> = {
+  stealer: {
+    effect: "Steals passwords and accounts",
+    term: "Password stealer",
+    happened: "It took my passwords",
+    short: "steals passwords",
+  },
   "remote-access": {
     effect: "Gives someone else control of your computer",
     term: "Remote access trojan",
+    happened: "Someone controls my computer",
+    short: "takes control",
   },
-  loader: { effect: "Brings in more malware", term: "Loader" },
-  ransomware: { effect: "Locks your files for ransom", term: "Ransomware" },
+  loader: {
+    effect: "Brings in more malware",
+    term: "Loader",
+    happened: "More malware came after it",
+    short: "lets others in",
+  },
+  ransomware: {
+    effect: "Locks your files for ransom",
+    term: "Ransomware",
+    happened: "It locked my files",
+    short: "locks files",
+  },
 };
 
 export const situations: Record<GuideSlug, string> = {

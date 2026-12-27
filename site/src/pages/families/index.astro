@@ -1,16 +1,18 @@
 ---
+import wall from "../../images/hot-lab-wall.webp";
 import { kindLabels } from "../../knowledge/labels.ts";
 import { families, familiesByKind } from "../../knowledge/library.ts";
 import Page from "../../layouts/Page.astro";
+import Photo from "../../layouts/Photo.astro";
 ---
 
 <Page
   title="Malware families"
   description="Common malware families in one table: other names, when each was first seen and whether it is still active."
 >
-  <div class="head">
-    <h1>Malware families</h1>
-    <div class="halves">
+  <div class="head pictured">
+    <div class="head-text">
+      <h1>Malware families</h1>
       <p class="lead">
         A family is malware built from the same code, often sold to many different criminals. Pick a name to see how it gets in, what it does and what to do now.
       </p>
@@ -18,6 +20,9 @@ import Page from "../../layouts/Page.astro";
         {familiesByKind.map(({ kind }) => <li><a href={`#${kind}`}>{kindLabels[kind].effect}</a></li>)}
       </ul>
     </div>
+    <figure class="pane">
+      <Photo src={wall} alt="A long row of mechanical arms along a white laboratory wall" onFirstScreen />
+    </figure>
   </div>
   {families.length === 0 && <p class="band">The first family pages are still being written.</p>}
   {

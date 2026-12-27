@@ -1,5 +1,5 @@
 import { samples } from "./samples.ts";
-import { expect, test } from "./scan-page.ts";
+import { expect, START_TITLE, test } from "./scan-page.ts";
 
 const { unknown, flagged, published, slow } = samples;
 const cannotTell = "Couldn't analyze";
@@ -27,7 +27,7 @@ test("pasted text starts no scan, even when it carries a picture", async ({ scan
   await scan.paste("body", { file: picture, text: "copied from a document" });
   await scan.paste("#hash", { file: picture });
   await scan.page.waitForTimeout(300);
-  await expect(scan.heading("Is this file malware?")).toBeVisible();
+  await expect(scan.heading(START_TITLE)).toBeVisible();
   await expect(scan.page.getByText("image.png")).toHaveCount(0);
 });
 
@@ -56,6 +56,28 @@ test("dragging a file shows where it can go", async ({ scan }) => {
   await expect(scan.page.locator(".dragging")).toHaveCSS("outline-style", "solid");
 });
 
+test("the bar that stays on screen opens the file picker, and both ways lead to the top", async ({
+  scan,
+}) => {
+  const { page } = scan;
+  await scan.open();
+  const bar = page.locator(".dock");
+  await expect(bar).toHaveCount(0);
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  const picking = page.waitForEvent("filechooser");
+  await bar.getByRole("button", { name: "Choose a file" }).click();
+  await (await picking).setFiles({
+    name: "notes.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from(unknown.contents),
+  });
+  await expect(scan.heading(cannotTell)).toBeInViewport();
+  await expect(bar).toHaveCount(0);
+  await page.getByRole("button", { name: "Check another file" }).click();
+  await expect(scan.heading(START_TITLE)).toBeFocused();
+  await expect(scan.heading(START_TITLE)).toBeInViewport();
+});
+
 test("the back button returns from a result to the start", async ({ scan }) => {
   await scan.open();
   await scan.choose({ name: "notes.txt", contents: unknown.contents });
@@ -63,7 +85,7 @@ test("the back button returns from a result to the start", async ({ scan }) => {
   const families = scan.page.getByRole("banner").getByRole("link", { name: "Families" });
   await expect(families).toHaveAttribute("target", "_blank");
   await scan.page.goBack();
-  await expect(scan.heading("Is this file malware?")).toBeFocused();
+  await expect(scan.heading(START_TITLE)).toBeFocused();
   await expect(families).not.toHaveAttribute("target", "_blank");
   expect(scan.page.url()).toMatch(/:8931\/$/);
 });

@@ -68,6 +68,11 @@ const showStart = () => {
 
 const visit = backButton(showStart);
 
+function openVisit() {
+  scrollTo({ top: 0, behavior: "instant" });
+  visit.opened();
+}
+
 const returnToStart = (problem = "") => {
   showStart();
   fileProblem = problem;
@@ -88,7 +93,7 @@ async function showUnlessReplaced(signal: AbortSignal, work: () => Promise<View>
 function startFile(file: File, skipped = 0) {
   const name = visibleName(file.name);
   const signal = begin({ at: "scanning", name });
-  visit.opened();
+  openVisit();
   const sendNothing = offline;
   const pageLoading = loadResultPage();
   return showUnlessReplaced(signal, async () => {
@@ -114,7 +119,7 @@ function startFile(file: File, skipped = 0) {
 
 function startHash(hash: string) {
   const signal = begin({ at: "asking" });
-  visit.opened();
+  openVisit();
   return showUnlessReplaced(signal, async () => {
     const [{ concludeHash, ResultPage: Page }, lookup] = await Promise.all([
       loadResultPage(),

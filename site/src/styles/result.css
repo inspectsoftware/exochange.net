@@ -1,31 +1,6 @@
-.start {
-  align-content: space-between;
-}
-
-.start h1,
 .progress h1 {
-  font-size: clamp(3.25rem, 1rem + 9.4vw, 10.5rem);
-  line-height: 0.92;
-}
-
-.start .halves {
-  align-items: start;
-  gap: 2.5rem var(--gap);
-}
-
-.start .button {
-  padding: 1.125rem 2rem;
-  font-size: 1.375rem;
-}
-
-.start form.stack {
-  justify-items: stretch;
-  gap: 0.5rem;
-  max-inline-size: none;
-}
-
-.start .option {
-  cursor: pointer;
+  font-size: clamp(4rem, 1rem + 13vw, 14rem);
+  line-height: 0.86;
 }
 
 .progress-steps {
@@ -54,8 +29,9 @@
 }
 
 .progress-steps span:first-child {
-  font-size: 1.625rem;
-  font-stretch: 72%;
+  font-size: 1.75rem;
+  font-stretch: 62%;
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -75,9 +51,9 @@ main:has(.progress) > :not(#scanner) {
   padding: 1.25rem var(--edge);
   background: var(--ink);
   color: var(--ground);
-  font-size: 1.625rem;
-  font-stretch: 72%;
-  font-weight: 700;
+  font-size: 2rem;
+  font-stretch: 62%;
+  font-weight: 800;
 }
 
 .result-answer {
@@ -86,8 +62,10 @@ main:has(.progress) > :not(#scanner) {
 }
 
 .result-answer h1 {
-  font-size: clamp(3.25rem, 1rem + 9.4vw, 10.5rem);
-  line-height: 0.88;
+  font-size: clamp(3.75rem, 1rem + 12vw, 14rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
 }
 
 .result-answer .halves {
@@ -122,11 +100,11 @@ main:has(.progress) > :not(#scanner) {
 }
 
 .findings h2 {
-  font-size: 2.5rem;
+  font-size: 3.25rem;
 }
 
 .findings h3 {
-  font-size: 1.625rem;
+  font-size: 1.875rem;
 }
 
 .next,
@@ -159,8 +137,8 @@ main:has(.progress) > :not(#scanner) {
 }
 
 .next li::marker {
-  font-stretch: 72%;
-  font-weight: 700;
+  font-stretch: 62%;
+  font-weight: 800;
 }
 
 .why {
@@ -198,7 +176,7 @@ main:has(.progress) > :not(#scanner) {
 
 .checks h3,
 .second-opinion h3 {
-  font-size: 1.375rem;
+  font-size: 1.625rem;
 }
 
 .checks,
@@ -350,7 +328,7 @@ h4 code {
 }
 
 .found-sections h3 {
-  font-size: 1.875rem;
+  font-size: 2.125rem;
 }
 
 .found-sections p {

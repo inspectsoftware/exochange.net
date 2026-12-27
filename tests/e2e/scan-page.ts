@@ -4,6 +4,7 @@ import { axe } from "./axe.ts";
 type Upload = { name: string; contents: string };
 type Sent = { method: string; url: string; headers: string; body: string | null };
 
+export const START_TITLE = "Do not open that file.";
 const QUIET_MS = 500;
 
 const isReadFromMemory = (url: string) => url.startsWith("blob:");

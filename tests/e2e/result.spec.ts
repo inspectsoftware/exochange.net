@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import type { Order } from "./fake-engine.ts";
 import { answerLookups } from "./fake-lists.ts";
-import { expect, type ScanPage, test } from "./scan-page.ts";
+import { expect, type ScanPage, START_TITLE, test } from "./scan-page.ts";
 
 test.use({ baseURL: "http://127.0.0.1:8933" });
 
@@ -282,7 +282,7 @@ test("the keyboard reaches every step in reading order", async ({ scan }) => {
   expect(await next()).toContain("guide for stolen passwords");
   expect(await next()).toBe(showProof);
   await scan.page.getByRole("button", { name: "Check another file" }).press("Enter");
-  await expect(scan.heading("Is this file malware?")).toBeFocused();
+  await expect(scan.heading(START_TITLE)).toBeFocused();
 });
 
 test("wide tables scroll inside themselves on a phone and take the keyboard", async ({ scan }) => {

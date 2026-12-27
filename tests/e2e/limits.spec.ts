@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import type { Route } from "@playwright/test";
 import { answerLookups } from "./fake-lists.ts";
 import { samples, windowsProgram } from "./samples.ts";
-import { expect, type ScanPage, test } from "./scan-page.ts";
+import { expect, type ScanPage, START_TITLE, test } from "./scan-page.ts";
 
 const testBuild = "http://127.0.0.1:8933";
 const engineBuilt = existsSync("site/src/engine/generated/manifest.json");
@@ -119,7 +119,7 @@ test.describe("with a test engine", () => {
     await expect(scan.text("second.exe")).toBeVisible();
     await expect.poll(() => scan.page.workers().length).toBe(1);
     await scan.page.getByRole("button", { name: "Stop" }).click();
-    await expect(scan.heading("Is this file malware?")).toBeFocused();
+    await expect(scan.heading(START_TITLE)).toBeFocused();
     await expect.poll(() => scan.page.workers().length).toBe(0);
     expect(countOf(scan)).toEqual([]);
   });
@@ -193,7 +193,7 @@ test.describe("with a test engine", () => {
     expect(scan.complaints.join()).toContain("our page broke");
     scan.complaints.length = 0;
     await scan.page.getByRole("button", { name: "Check another file" }).click();
-    await expect(scan.heading("Is this file malware?")).toBeFocused();
+    await expect(scan.heading(START_TITLE)).toBeFocused();
   });
 
   test("a blocked counter doesn't touch the result", async ({ scan }) => {
@@ -236,7 +236,7 @@ test.describe("with a test engine", () => {
     await scan.open();
     await drop(scan, "stealer");
     await expect(scan.text("Part of this page didn't load.")).toBeVisible();
-    await expect(scan.heading("Is this file malware?")).toBeFocused();
+    await expect(scan.heading(START_TITLE)).toBeFocused();
     scan.complaints.length = 0;
   });
 

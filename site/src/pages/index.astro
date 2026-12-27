@@ -1,70 +1,124 @@
 ---
+import arms from "../images/hot-cell-arms.webp";
+import cell from "../images/hot-cell-two.webp";
+import glass from "../images/hot-lab-window.webp";
+import { answers } from "../knowledge/answers.ts";
+import { harmlessFiles } from "../knowledge/harmless-files.ts";
 import { families, guides, papers } from "../knowledge/library.ts";
 import { byYear } from "../knowledge/paper-index.ts";
-import FamilyColumns from "../layouts/FamilyColumns.astro";
+import NamesWall from "../layouts/NamesWall.astro";
 import Page from "../layouts/Page.astro";
+import Photo from "../layouts/Photo.astro";
 import SituationTitles from "../layouts/SituationTitles.astro";
+import "../styles/home.css";
 
 const NEWEST_PAPERS = 6;
 const newest = byYear(papers)
   .flatMap(({ papers: ofYear }) => ofYear)
   .slice(0, NEWEST_PAPERS);
+
+const { answered, malicious, suspicious } = harmlessFiles;
+const clean = answered.toLocaleString("en-US");
+const suspiciousShare = (suspicious / answered).toLocaleString("en-US", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
 ---
 
 <Page
   title="Is this file malware?"
   description="Check a file for malware in your browser. The file never leaves your device."
+  tone="black"
 >
   <div id="scanner">
-    <section class="desk">
-      <h1>Is this file malware?</h1>
+    <section class="start">
+      <h1>Do not open that file.</h1>
       <p class="lead no-scanner">The scanner is loading. If this text stays here, your browser is too old or part of the page didn't load. Reload the page, or open it in an up-to-date Chrome, Edge, Firefox or Safari.</p>
       <noscript><p class="lead">The scanner runs inside your browser, so it needs JavaScript. Turn it on and reload this page. Everything below works without it.</p></noscript>
     </section>
   </div>
-  {
-    families.length > 0 && (
-      <section class="band">
-        <div class="halves opening">
-          <h2 class="big">Malware, by what it does to you</h2>
-          <p class="lead">
-            {families.length} families, each on one page: how it gets in, what it takes, what to do now, and the source for every claim. <a href="/families/">See them all in one table</a>.
-          </p>
-        </div>
-        <FamilyColumns />
-      </section>
-    )
-  }
+  <figure class="pane glass">
+    <Photo src={glass} alt="A mechanical arm works in front of a thick yellow window while an engineer watches from behind the glass" onFirstScreen />
+  </figure>
+  {families.length > 0 && <NamesWall />}
+  <section class="split">
+    <figure class="pane">
+      <Photo src={arms} alt="Two mechanical arms handle a small flask inside a sealed cell" />
+    </figure>
+    <div class="beside">
+      <h2 class="big">It is never run</h2>
+      <p class="say">Dangerous material is handled with mechanical arms, behind a wall. This works the same way.</p>
+      <p>Opening a file is how most malware starts. The scanner only reads what is inside and compares it with what is known about malware. A file that is only read can't do anything to you.</p>
+      <p>The file doesn't go to us either. It stays on your device, and only its fingerprint is sent, a code worked out from its contents.</p>
+      <p><a href="/privacy/">What leaves your device</a></p>
+      <p><a href="/how-it-works/">How the scanner decides, and what it can't see</a></p>
+    </div>
+  </section>
+  <section class="four">
+    <h2 class="big">You get one of four answers</h2>
+    <ul class="plain">
+      {
+        answers.map(({ level, name, meaning }) => (
+          <li class="answer" data-level={level}>
+            <h3>{name}</h3>
+            <p>{meaning}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
   {
     guides.length > 0 && (
-      <section class="band raised entries">
-        <h2>My computer may be infected. What now?</h2>
-        <SituationTitles />
+      <section class="split opened act">
+        <div class="beside">
+          <h2 class="big">Already opened it?</h2>
+          <p class="say">Disconnect that computer from the internet first: turn off Wi-Fi or pull the cable. Then pick what fits best.</p>
+          <SituationTitles />
+        </div>
+        <figure class="pane">
+          <Photo src={cell} alt="A sealed laboratory cell marked Cell 2, seen from the stairs" />
+        </figure>
       </section>
     )
   }
-  <section class="band surface halves">
-    <div class="stack">
-      <h2>How much can you trust the answer?</h2>
-      <p>The scanner looks for things known malware contains and does. It can miss new malware, and now and then it warns about a file that does no harm. It never runs your file.</p>
-      <p><a href="/how-it-works/">What the four answers mean, and what we can't see</a></p>
-      <p><a href="/privacy/">What leaves your device</a></p>
-      <p><a href="/disputes/">Dispute a result</a></p>
+  <section class="band trust">
+    <h2 class="big">How far can you trust it?</h2>
+    <dl>
+      <div>
+        <dt>{malicious} of {clean}</dt>
+        <dd>harmless files were called Malicious in our own test.</dd>
+      </div>
+      <div>
+        <dt>{suspiciousShare}</dt>
+        <dd>of them were called Suspicious. A warning is not a proof.</dd>
+      </div>
+      <div>
+        <dt>Not known</dt>
+        <dd>how much real malware it catches. We haven't measured that yet, so we don't claim a number.</dd>
+      </div>
+    </dl>
+    <div class="halves">
+      <p>It looks for things known malware contains and does. It can miss new malware, and now and then it warns about a file that does no harm.</p>
+      <ul class="plain inline">
+        <li><a href="/how-it-works/#measured">How we tested it</a></li>
+        <li><a href="/how-it-works/#limits">What it can't see</a></li>
+        <li><a href="/disputes/">Dispute a result</a></li>
+      </ul>
     </div>
-    {
-      newest.length > 0 && (
-        <div class="stack">
-          <h2>Read the research</h2>
-          <ul class="plain short-papers">
-            {newest.map(({ id, title, publisher, year }) => (
-              <li><a href={`/papers/#paper-${id}`}>{title}</a> <span class="aside">{publisher}, {year}</span></li>
-            ))}
-          </ul>
-          <p><a href="/papers/">All {papers.length} papers and reports</a></p>
-        </div>
-      )
-    }
   </section>
+  {
+    newest.length > 0 && (
+      <section class="band reading concrete">
+        <h2 class="big">Read the research</h2>
+        <ul class="plain">
+          {newest.map(({ id, title, publisher, year }) => (
+            <li><a class="report" href={`/papers/#paper-${id}`}>{title}</a> <span class="aside">{publisher}, {year}</span></li>
+          ))}
+        </ul>
+        <p><a href="/papers/">All {papers.length} papers and reports</a></p>
+      </section>
+    )
+  }
   <script>
     import "../scanner/start.ts";
   </script>

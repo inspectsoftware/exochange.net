@@ -62,11 +62,43 @@ const software = [
   { name: "Astro", licence: "MIT", url: "https://astro.build/", does: "Builds the pages" },
   { name: "Zod", licence: "MIT", url: "https://zod.dev/", does: "Checks data before we use it" },
 ];
+
+const commons = (file: string) =>
+  `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`;
+
+const pictures = [
+  {
+    title: "Inside the hot laboratory",
+    by: "NASA, about 1961",
+    terms: "No known copyright restrictions",
+    url: commons("View from inside the hot laboratory (9465041267).jpg"),
+  },
+  {
+    title: "Mechanical arms in a hot cell",
+    by: "US Department of Energy, Oak Ridge",
+    terms: "Public domain",
+    url: commons("Mechanical Arms Used in Hot Cells ORNL Oak Ridge (8740233905).jpg"),
+  },
+  {
+    title: "Hot laboratory",
+    by: "NASA, late 1960s",
+    terms: "Public domain",
+    url: commons("NASA 2003 00839.jpg"),
+  },
+  {
+    title: "Hot Cell Building, Cell 2, Idaho",
+    by: "Mike Crane, Historic American Engineering Record",
+    terms: "Public domain",
+    url: commons(
+      'HOT_CELL_BUILDING,_TRA-632,_INTERIOR._CONTEXTUAL_VIEW_OF_HOT_CELL_NO._2_FROM_STAIRWAY_ALONG_NORTH_WALL._OBSERVATION_WINDOW_ALONG_WEST_SIDE_BENEATH_"CELL_2"_SIGN._DOORWAY_IN_LEFT_OF_HAER_ID-33-G-84.tif',
+    ),
+  },
+];
 ---
 
 <Page
   title="Credits and licenses"
-  description="The people and projects exochange is built on: malware rules, lists of known files, ATT&CK, guidance, font and software."
+  description="The people and projects exochange is built on: malware rules, lists of known files, ATT&CK, guidance, pictures, font and software."
 >
   <div class="head">
     <h1>Credits and licenses</h1>
@@ -146,9 +178,22 @@ const software = [
       ))}
     </ul>
   </section>
+  <section class="band surface entries">
+    <h2 class="big" id="pictures">Pictures</h2>
+    <p class="measure">Laboratories where dangerous material is handled with mechanical arms, behind thick walls and glass. We cropped the photos and made them smaller. The people and institutions in them have nothing to do with this site.</p>
+    <ul class="rows plain">
+      {pictures.map(({ title, by, terms, url }) => (
+        <li class="quarters">
+          <a class="row-label" href={url} rel="noreferrer">{title}</a>
+          <span class="row-main">{by}</span>
+          <span class="row-side">{terms}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
   {
     licenceTexts.length > 0 && (
-      <section class="band surface entries">
+      <section class="band entries">
         <h2 class="big" id="license-texts">License texts</h2>
         <ul class="plain names">
           {licenceTexts.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}

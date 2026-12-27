@@ -41,7 +41,7 @@ const places = [
 ---
 
 <Page title={`${name}: what it does and what to do now`} description={family.oneLine}>
-  <div class="head">
+  <div class="head named">
     <h1>{name}</h1>
     <div class="halves">
       <div class="stack">
@@ -69,7 +69,7 @@ const places = [
       </section>
     ))}
   </div>
-  <section class="band raised halves">
+  <section class="band act halves">
     <div class="stack">
       <h2 class="big" id="what-to-do">What to do now</h2>
       {guide && <p class="lead">These are the first steps for anyone who has run a file like this. The guide has the rest, in order.</p>}
