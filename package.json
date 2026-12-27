@@ -12,6 +12,7 @@
     "build": "astro build --root site",
     "engine": "node tools/build-engine.ts && node tools/software-licences.ts && node tools/rulepack/build.ts",
     "rules": "node tools/rulepack/build.ts",
+    "icons": "node tools/icons.ts",
     "corpus": "node tools/corpus.ts",
     "malware-test": "node tools/malware-test.ts",
     "licence-texts": "node tools/software-licences.ts",

@@ -114,6 +114,22 @@ test("the build warns about a review that is too old, and only about that one", 
   expect(warnings).toEqual([expect.stringContaining(`emotet: the review of ${OLD_REVIEW}`)]);
 });
 
+for (const width of [992, 1024, 1100, 1200]) {
+  test(`the menu stays beside the name at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["/", "/families/", "/guides/", "/how-it-works/"]) {
+      await page.goto(site.origin + path);
+      const lines = await page.locator(".top a").evaluateAll((links) =>
+        links.map((link) => {
+          const { top, bottom } = link.getBoundingClientRect();
+          return Math.round((top + bottom) / 2 / 10);
+        }),
+      );
+      expect(Math.max(...lines) - Math.min(...lines), path).toBeLessThanOrEqual(1);
+    }
+  });
+}
+
 test("every link inside the site leads to a page and a place that exist", () => {
   const files = new Set(
     readdirSync(built.folder, { recursive: true, encoding: "utf8" }).map(pathOf),

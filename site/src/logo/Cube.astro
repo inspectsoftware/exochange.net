@@ -1,0 +1,22 @@
+---
+import { fullCube, plainCube, VIEW_BOX } from "./cube.ts";
+
+type Props = { kind: "full" | "plain" };
+const { kind } = Astro.props;
+---
+
+<svg class="cube" data-kind={kind} viewBox={VIEW_BOX} aria-hidden="true">
+  {
+    kind === "plain" ? (
+      <path fill="currentColor" fill-rule="evenodd" d={plainCube} />
+    ) : (
+      fullCube.map(({ name, paths }) => (
+        <g class={`cube-${name}`}>
+          {paths.map((path) => (
+            <path class={path.name && `cube-${path.name}`} fill={path.fill} d={path.d} />
+          ))}
+        </g>
+      ))
+    )
+  }
+</svg>

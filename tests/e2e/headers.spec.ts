@@ -25,6 +25,8 @@ const policy = [
   "trusted-types svelte-trusted-html scan-worker",
 ].join("; ");
 
+const SHARED_PICTURE = '<meta property="og:image" content="https://exochange.net/share.png">';
+
 const strictHeaders = {
   "content-security-policy": policy,
   "cross-origin-opener-policy": "same-origin",
@@ -46,7 +48,10 @@ test("every file carries the strict headers", async ({ request }) => {
 test("pages hold no inline scripts, inline styles or outside addresses", async ({ request }) => {
   for (const path of ["/", "/missing-page"]) {
     const html = await (await request.get(path)).text();
-    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=|https?:\/\//);
+    expect(html).toContain(SHARED_PICTURE);
+    expect(html.replace(SHARED_PICTURE, "")).not.toMatch(
+      /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=|https?:\/\//,
+    );
   }
 });
 

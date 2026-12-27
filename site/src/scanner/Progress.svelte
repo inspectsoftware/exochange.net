@@ -1,4 +1,5 @@
 <script lang="ts">
+import WorkingCube from "../logo/WorkingCube.svelte";
 import type { Hashes } from "./messages.ts";
 import type { ProgressStep } from "./progress-steps.ts";
 
@@ -26,6 +27,7 @@ let fingerprints = $derived(
 
 <section class="desk progress">
   <h1 tabindex="-1" {@attach (heading) => heading.focus()}>{title}</h1>
+  <WorkingCube />
   {#if subject}<p class="entry-name">{subject}</p>{/if}
   <progress aria-label={title} max="1" value={fraction}></progress>
   <div class="halves">
